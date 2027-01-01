@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="generator" content="script/build-docs.py">
+<title>Frontend User Manual · CDPT</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#d9e0ea;--paper:#fff;--bg:#f3f6fa;--navy:#0b2545;--blue:#0b4f8a;--cyan:#0e7490;--code:#eff4fb;--amber:#fff7e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--blue)}a:hover{color:var(--cyan)}.layout{max-width:1420px;margin:0 auto;display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px;padding:28px}
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.brand{font-weight:750;color:var(--navy);font-size:19px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.home{display:block;margin:16px 0 6px;font-size:13px;text-decoration:none}.nav-group{margin-top:17px}.nav-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}.nav-group a{display:block;text-decoration:none;border-radius:7px;padding:5px 9px;font-size:13px;color:#334155}.nav-group a:hover{background:#f1f5f9}.nav-group a.active{background:#e6f0fb;color:#0b4f8a;font-weight:650}
+main{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(15,23,42,.045);padding:40px 48px 56px;min-width:0}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;color:#0e7490}.doc-title{font-size:34px;line-height:1.25;color:#0b2545;margin:8px 0 6px;letter-spacing:-.01em}.page-kind{color:var(--muted);font-size:13px;margin-bottom:26px}
+article h1{display:none}article h2{font-size:25px;line-height:1.35;color:#0b2545;margin:42px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.01em;scroll-margin-top:20px}article h3{font-size:18px;color:#123b63;margin:28px 0 10px;scroll-margin-top:20px}article h4{font-size:15px;color:#1f3b57;margin:22px 0 8px}
+article p{margin:11px 0}article ul,article ol{padding-left:25px;margin:10px 0}article li{margin:5px 0}strong{font-weight:700;color:#0f2742}
+blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid #1a7ea1;background:#f0f8fc;border-radius:0 9px 9px 0;color:#344054}blockquote p{margin:3px 0}blockquote strong{color:#0b4f8a}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);color:#164e63;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:16px 0;background:#0c1b2a;color:#e5f2fa;border-radius:11px;padding:17px 20px;overflow:auto;line-height:1.6;border:1px solid #16334b}pre code{background:none;color:inherit;padding:0;font-size:13px;overflow-wrap:normal}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:13.5px;line-height:1.55;display:block;overflow-x:auto}thead,tr{width:100%}thead{background:#eef5fc}th{text-align:left;color:#123b63;font-weight:700;padding:11px 13px;border-bottom:2px solid #c7d8e8;vertical-align:top}td{padding:10px 13px;border-bottom:1px solid #e5eaf1;vertical-align:top}tbody tr:nth-child(even){background:#fafcff}td code{font-size:.9em}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}.doc-footer{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:44px}
+@media(max-width:900px){.layout{display:block;padding:14px}aside{position:static;max-height:none;margin-bottom:14px;padding:13px 16px}aside nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav-group{margin:0}.nav-title{display:none}.nav-group a{display:inline-block}.home{margin:4px 8px}.brand{display:inline-block}.brand small{display:inline;margin-left:8px}main{padding:25px 20px}.doc-title{font-size:27px}article h2{font-size:22px}}
+@media print{body{background:white}.layout{display:block;max-width:none;padding:0}aside{display:none}main{border:0;box-shadow:none;padding:0}.doc-footer{margin-top:25px}pre{white-space:pre-wrap}table{display:table;font-size:10px}article h2{break-after:avoid}article h3{break-after:avoid}}
+
+.toc-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin:23px 0 5px}.toc{border-top:1px solid var(--line);padding-top:12px;margin-top:17px}.toc a{display:block;text-decoration:none;color:#526174;font-size:12.5px;line-height:1.45;padding:3px 0 3px 9px}.toc a:hover{color:#0b4f8a}.toc a.toc-3{padding-left:22px;font-size:12px}.toc a.toc-2{font-weight:600}
+</style></head><body>
+<div class="layout">
+<aside><div class="brand">CDPT Docs<small>Engineering handbook</small></div>
+<a class="home" href="../../README.md">Repository README ↗</a>
+<div class="nav-group"><div class="nav-title">Backend</div><a href="../backend/architecture_EN.html">Architecture</a><a href="../backend/user-manual_EN.html">User manual</a></div><div class="nav-group"><div class="nav-title">Frontend</div><a href="architecture_EN.html">Architecture</a><a href="user-manual_EN.html" class="active" aria-current="page">User manual</a></div>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a class="toc-2" href="#sec-1">1. Getting to the application</a><a class="toc-2" href="#sec-2">2. Modes and navigation</a><a class="toc-2" href="#sec-3">3. Appearance, language and Preferences</a><a class="toc-2" href="#sec-4">4. Execution page (operator guide)</a><a class="toc-3" href="#sec-5">4.1 Header and state strip</a><a class="toc-3" href="#sec-6">4.2 Access and sign-in</a><a class="toc-3" href="#sec-7">4.3 Session, profiles and connection</a><a class="toc-3" href="#sec-8">4.4 Starting a test</a><a class="toc-3" href="#sec-9">4.5 While a test runs</a><a class="toc-3" href="#sec-10">4.6 Finishing, retrying, restoring and ownership</a><a class="toc-2" href="#sec-11">5. Results, logs and settings reference</a><a class="toc-3" href="#sec-12">5.1 Initial result headers</a><a class="toc-3" href="#sec-13">5.2 Generic result-table display</a><a class="toc-3" href="#sec-14">5.3 Run log level preference</a><a class="toc-3" href="#sec-15">5.4 Execution settings dialog</a><a class="toc-3" href="#sec-16">5.5 Repeated Steps and &quot;Show last cycle step result only&quot;</a><a class="toc-3" href="#sec-17">5.6 DUT preview rendering</a><a class="toc-2" href="#sec-18">6. Development page (authoring and debugging)</a><a class="toc-3" href="#sec-19">6.1 TapPlan lifecycle</a><a class="toc-3" href="#sec-20">6.2 Editing Steps and settings</a><a class="toc-3" href="#sec-21">6.3 Component Settings manager (Development)</a><a class="toc-3" href="#sec-22">6.4 Bench profiles (Development)</a><a class="toc-3" href="#sec-23">6.5 Debug tab</a><a class="toc-2" href="#sec-24">7. Messages and troubleshooting</a><a class="toc-2" href="#sec-25">8. FAQ and limitations</a><a class="toc-2" href="#sec-26">9. Verification</a><a class="toc-2" href="#sec-27">10. Frontend configuration options, fallback behavior and examples</a><a class="toc-3" href="#sec-28">10.1 Build-time variables</a><a class="toc-3" href="#sec-29">10.2 Packaged Node server variables</a><a class="toc-3" href="#sec-30">10.3 Browser-local preferences versus server configuration</a></nav>
+</aside>
+<main><div class="eyebrow">CDPT · Frontend documentation</div>
+<div class="doc-title">Frontend User Manual</div><div class="page-kind">Frontend user&#x27;s guide · v0.0.1-alpha.1 · 2026-12-31 · offline edition</div>
+<article><h1>CDPT Frontend — Operator and Authoring User Manual</h1>
+<p><strong>Product:</strong> CDPT — Common Development &amp; Production Test Platform<br />
+<strong>Version:</strong> v0.0.1-alpha.1<br />
+<strong>Date:</strong> 2026-12-31<br />
+<strong>Applies to:</strong> the SPA in <code>CDPT.Frontend</code> (served from <code>output/frontend</code> by <code>server/cdptServer.mjs</code>, or by <code>vite</code> in development).</p>
+<p>This is the step-by-step guide for people using the SPA: test operators on the <strong>Execution</strong> page and engineers on the <strong>Development</strong> (TapPlan authoring and debugging) page. The footer of every page shows the product version and the build commit (<code>v0.0.1-alpha.1 | Build: &lt;short sha | unknown&gt;</code>).</p>
+<h2 id="sec-1">1. Getting to the application</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default URL</td>
+<td><code>http://127.0.0.1:5173</code> after <code>powershell -File script\run.ps1</code> (custom port: <code>-FrontendPort</code>)</td>
+</tr>
+<tr>
+<td>Prerequisites</td>
+<td>A completed build (<code>script\build.ps1</code>), Node.js on PATH; backend services started by the same <code>run.ps1</code> call</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>Current Chromium-based browser recommended. The page uses <code>localStorage</code>, <code>sessionStorage</code>, WebSocket/SignalR and (optionally) the Web Locks API</td>
+</tr>
+<tr>
+<td>API routing</td>
+<td>The SPA calls same-origin <code>/execution-api</code> and <code>/authoring-api</code>; the Node server or a reverse proxy forwards them to the APIs. Endpoints are fixed at build/deployment time and cannot be edited in Settings</td>
+</tr>
+<tr>
+<td>Mode switch</td>
+<td>The header shows Mode only when the SPA was built for <code>multi</code>; <code>/execution</code> and <code>/development</code> are redirects when a mode is disabled at build time</td>
+</tr>
+</tbody>
+</table>
+<p>Browser storage used by the SPA (clearing site data resets these):</p>
+<table>
+<thead>
+<tr>
+<th>Store</th>
+<th>Key (current)</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>localStorage</td>
+<td><code>cdpt.frontend.settings.v2</code></td>
+<td><code>showLogs</code> (bool), <code>showLastCycleOnly</code> (bool), <code>logLevel</code> (<code>Trace</code>/<code>Debug</code>/<code>Information</code>/<code>Warning</code>/<code>Error</code>/<code>Critical</code>), <code>defaultProfileId</code> (string, optional). Legacy <code>lastCycleResult:true</code> is read once as <code>showLastCycleOnly</code>; removed/unknown fields are discarded on load and save</td>
+</tr>
+<tr>
+<td>sessionStorage</td>
+<td><code>cdpt.execution.access.v1</code></td>
+<td>Remote sign-in token <code>{token, username, expiresAt}</code> for the current tab only</td>
+</tr>
+<tr>
+<td>sessionStorage</td>
+<td><code>cdpt.execution.runtime.v1</code></td>
+<td>Per-tab recovery state: session id, owner token, selected profile/plan ids, pending-start intent (with idempotency key and DUT lookup snapshot) or the active run identity. Status, results and logs are re-fetched from the API</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>Web Locks (<code>cdpt.execution.session.&lt;sessionId&gt;</code>)</td>
+<td>Prevents two tabs from operating the same Execution session at once</td>
+</tr>
+</tbody>
+</table>
+<p>Language and theme are also browser-local preferences (see §3). Run status, results and logs are never persisted in the browser; they are owned by the Execution API and replayed through SignalR or polling.</p>
+<h2 id="sec-2">2. Modes and navigation</h2>
+<table>
+<thead>
+<tr>
+<th>Build/runtime mode</th>
+<th>Routes available</th>
+<th>Header / behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>multi</code> (default)</td>
+<td><code>/execution</code> and <code>/development</code>; <code>/</code> opens <code>/execution</code></td>
+<td>Mode selector visible; users can switch between Execution and Development</td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td><code>/execution</code> only; <code>/development</code> and <code>/</code> redirect to <code>/execution</code></td>
+<td>Mode selector hidden; Development UI unavailable</td>
+</tr>
+<tr>
+<td><code>development</code></td>
+<td><code>/development</code> only; <code>/execution</code> and <code>/</code> redirect to <code>/development</code></td>
+<td>Mode selector hidden; Execution UI unavailable</td>
+</tr>
+</tbody>
+</table>
+<p><code>/tapplan-editor</code> is a legacy route that always redirects to <code>/development</code>; the old placeholder editor is not functional. The mode is chosen when the frontend is built (<code>build.ps1 -Mode ...</code>), not at runtime.</p>
+<h2 id="sec-3">3. Appearance, language and Preferences</h2>
+<p>Open the <strong>Preferences</strong> dialog from the header (gear/theme control on the Execution and Development pages).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Options / default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td>English / Chinese (中文)</td>
+<td>Switches UI labels via vue-i18n; stored in the browser</td>
+</tr>
+<tr>
+<td>Theme</td>
+<td><code>cdpt-blue</code> Classic blue (default), <code>industrial</code> Industrial grey, <code>fresh</code> Sky blue, <code>orange</code> Light coral orange</td>
+<td>Applies the Vuetify theme; stored in the browser</td>
+</tr>
+<tr>
+<td>Results display → <strong>Show last cycle step result only</strong></td>
+<td>Off by default</td>
+<td>Browser-local preference for repeated Steps; see §5.5. Persisted per browser profile, never sent to the server</td>
+</tr>
+<tr>
+<td>Run logging → <strong>Show run log</strong></td>
+<td>On by default (<code>showLogs</code>)</td>
+<td>Requests run logs from the runner; when off the Run Log area is not populated for new runs</td>
+</tr>
+<tr>
+<td>Run logging → log level</td>
+<td><code>Information</code> default; <code>Trace</code>…<code>Critical</code></td>
+<td>Client-side minimum level filter for logs and the <code>minimumLogLevel</code> requested for new runs; the dropdown is disabled when Show run log is off</td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong>Close</strong> to dismiss. Changes save immediately to the browser; there is no Apply button. Invalid stored values are normalized to defaults on load.</p>
+<h2 id="sec-4">4. Execution page (operator guide)</h2>
+<p>The Execution page runs TapPlans for a selected Bench profile and shows progress, results and logs.</p>
+<h3 id="sec-5">4.1 Header and state strip</h3>
+<ul>
+<li><code>Execute Mode | Operation Mode: &lt;mode&gt; | State: &lt;state&gt; | Backend: &lt;connection&gt;</code> — Run state values include <code>Ready</code>, <code>Starting</code>, <code>Running</code>, <code>Aborting</code>, <code>Completed</code>, <code>Failed</code>, <code>Terminated</code>; Backend shows connection progress.</li>
+<li><strong>Start Testing</strong> — opens the Start Test dialog (disabled while a test is in progress).</li>
+<li><strong>Stop Testing</strong> — requests abort of the active run; the runner may complete as Terminated/Abort, with a kill fallback if it does not respond in time.</li>
+<li><strong>Close Test Plan</strong> — releases the operator session and clears the on-screen run; blocked while a test is running.</li>
+<li><strong>Settings</strong> — opens Execution settings (profile, component settings, run-log defaults). Changing profile or component settings is locked while a test is running or starting.</li>
+<li>On a narrow layout the same controls may wrap; buttons are disabled according to the same rules.</li>
+</ul>
+<h3 id="sec-6">4.2 Access and sign-in</h3>
+<ul>
+<li><strong>RemoteAuthenticated (default from <code>run.ps1</code>)</strong>: the page first checks <code>/api/v1/execution/access</code>. If no valid token exists in this tab, an <strong>Execution Sign In</strong> card appears. Enter your CDPT username and password (the same accounts as Development mode, stored in the shared <code>users.bin</code>). Invalid credentials show <em>Invalid username or password.</em> After success the token is kept in <code>sessionStorage</code> for this tab only. <strong>Logout</strong> clears it.</li>
+<li><strong>LocalTrusted (only when configured in <code>Execution:AccessMode</code> and via the runtime config)</strong>: no sign-in card. The API accepts loopback requests only and issues a session ownership capability; the page reloads into a fresh local session after an API restart.</li>
+<li>Token expiry or API rejection of the token returns you to the sign-in card with a message such as <em>Your session has expired. Sign in again.</em></li>
+<li>You cannot operate Execution with an account lacking the operator role; the API rejects the session request.</li>
+</ul>
+<h3 id="sec-7">4.3 Session, profiles and connection</h3>
+<ol>
+<li>After sign-in the page creates or reuses its Execution session (<code>POST /api/v1/sessions</code>). Each Execution session belongs to the browser tab that created it.</li>
+<li>The page loads the profile catalog and the authoritative <strong>current profile</strong> from the backend, plus settings overview (component settings and result-display defaults). The profile list is read-only on the Execution page.</li>
+<li>Profile selection: <strong>Settings → profile list</strong>. Selecting a profile updates the session profile and the backend's global current Bench profile, and remembers it as your browser default (<code>defaultProfileId</code>) for next time. It is disabled while a test is running.</li>
+<li>SignalR connections (<code>/hubs/execution</code>, <code>/hubs/execution/events</code>, <code>/hubs/execution/results</code>, <code>/hubs/execution/logs</code>) stream events. If they cannot connect, the page falls back to periodic status/results/logs polling and a snapshot on reconnect; transient stream failures do not invalidate a started run.</li>
+</ol>
+<h3 id="sec-8">4.4 Starting a test</h3>
+<ol>
+<li>Click <strong>Start Testing</strong>.</li>
+<li>Enter <strong>Serial Number</strong> and <strong>Product Code</strong>, then click <strong>Search TapPlans for Product</strong> (or the dialog's DUT lookup action). The page calls <code>POST /api/v1/dut-info/lookups</code> and consumes the standard single-use, immutable <strong>DUT snapshot</strong> response. With the default <code>OperatorInput</code> provider the snapshot reflects operator input (<code>Source: OperatorInput</code>); if an administrator configured the built-in <code>Http</code> adapter, the Execution API fetches that snapshot from the configured MES/WebAPI instead. The browser does not know or contact the upstream and uses the same preview, error codes and one-time ticket flow. The ticket expires after <code>Execution:DutInfo:LookupTtlSeconds</code> (default 300 s); configure the backend using the <a href="../backend/user-manual_EN.html">backend user manual</a>.</li>
+<li>Review the read-only <strong>DUT information preview</strong>: Source, Retrieved At, Upstream Revision, Lookup Expires At, and all Attributes (missing attributes render as <code>null</code>; arrays/objects as JSON). <em>No attributes were returned.</em> appears for an empty attribute bag. The preview states that starting the test references this lookup only.</li>
+<li>Click <strong>Search TapPlans for Product</strong> to list matching plans. Matching is server-side: every plan whose file name, plan name or ProductCodes metadata contains the product code (case-insensitive), limited by <code>RequireProductCodeInFileName</code>/<code>ProductCodePattern</code>. If nothing matches, the dialog suggests the demo code <code>DEMO-1000</code> where the demo plan is installed.</li>
+<li>Select a plan from the list. The dialog shows its file/name/step count as supplied by the catalog.</li>
+<li>Click <strong>Run Selected TapPlan</strong>. The page creates an idempotency key for this start intent. If the profile is missing it asks you to select one in Settings first.</li>
+<li>The Start Test dialog closes as soon as the API accepts the run; the run table on the page becomes the live view. A 5xx/network failure keeps an inline error with <strong>Retry</strong>: retrying reuses the same start intent and idempotency key so the run cannot be started twice. Expired/consumed lookups require a fresh lookup. A previous pending start must be retried or discarded before a different test can be started.</li>
+</ol>
+<p>Behind the scenes the API atomically reserves the run, binds the lookup to it, applies the selected profile, selects the plan (and optionally selected steps), starts a fresh Runner process and returns the run. If the Runner cannot start, the run is finalized as failed but the Execution session remains usable.</p>
+<h3 id="sec-9">4.5 While a test runs</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elapsed testing time</td>
+<td><code>mm:ss</code>-style elapsed time from the run's start; refreshed every second while the run is active</td>
+</tr>
+<tr>
+<td>Test-case progress</td>
+<td><code>{completed} / {total} test cases executed</code> (the total can be unknown until the plan metadata arrives). Test cases are plan leaf Steps, not StepRun executions</td>
+</tr>
+<tr>
+<td>Test Items</td>
+<td>Table of Steps: Step, Step Type, Status, Latest Result, result count; nested steps show indentation/depth. Statuses: Idle, Running, Pass, Fail, Abort, Inconclusive, NotSet. If no items are loaded yet: <em>No test items loaded yet. Start a test to import the TapPlan steps.</em></td>
+</tr>
+<tr>
+<td>Measurements / Results</td>
+<td>Generic result table rendered from the latest result snapshot (columns and rows come from the runner; see §5.5). Empty state: <em>No measurements yet.</em></td>
+</tr>
+<tr>
+<td>Run Log</td>
+<td>Virtualized log list for the current run, filtered by the selected log level. Collapse/Expand log and Autoscroll toggles; empty state: <em>No log messages at the selected level.</em></td>
+</tr>
+<tr>
+<td>Stop Testing</td>
+<td>Requests abort (<code>POST /sessions/{id}/runs/{runId}/abort</code>); the run ends Terminated/Abort once the runner acknowledges or is killed</td>
+</tr>
+</tbody>
+</table>
+<p>Pausing is <strong>not supported</strong> by the Execution runner. There is no pause control in the Execution UI; the backend's pause-toggle endpoint is a no-op that leaves the run unchanged.</p>
+<h3 id="sec-10">4.6 Finishing, retrying, restoring and ownership</h3>
+<ul>
+<li>A terminal run shows the final <strong>Verdict</strong> and <strong>Duration</strong> in the run summary. The same page keeps the last run's Test Items, results and logs visible until you start another run or close the test plan. If the Start dialog reports an inline failure before acceptance, use <strong>Retry</strong>.</li>
+<li><strong>Page reload / temporary disconnect</strong>: the tab keeps <code>sessionId</code>, owner token, selected ids and (when accepted) the run id in <code>sessionStorage</code>. On reload it reclaims the session lease, joins the run and calls a snapshot endpoint for state, Steps, recent logs and the last result sequence before resuming the stream. This works for the same browser tab on the same station while the Execution API still holds the in-memory session.</li>
+<li><strong>Closing the tab</strong>: the SignalR lease drops; after <code>ExecutionLease:GracePeriodSeconds</code> (default 8 s) the API aborts the active run (if the page did not return) — the run ends Terminated/Abort and the session returns to Ready. A new session is created next time the page is opened without a recoverable owner token.</li>
+<li><strong>Second tab / window</strong>: opening the Execution page in another tab creates a different session, so it does not disturb the first tab. Reusing/duplicating a tab that carries the same <code>sessionStorage</code> session is blocked by the Web Lock/lease: the duplicate cannot take ownership and shows <em>Execution page ownership was rejected…</em> or <em>Unable to establish exclusive ownership of this execution page</em>; the original tab keeps the session. Use one Execution tab per station.</li>
+<li><strong>API restart</strong>: all sessions and runs are in-memory and are lost. The page detects the invalidation (401/local-token rejection), clears its stored state and either returns to sign-in (remote) or provisions a fresh local session. Plans, accounts, artifacts and logs remain on disk.</li>
+<li><strong>Close Test Plan</strong>: aborts any active run of this session, deletes the session on the API and clears browser recovery state; it is disabled while the run is active until it stops.</li>
+</ul>
+<h2 id="sec-11">5. Results, logs and settings reference</h2>
+<h3 id="sec-12">5.1 Initial result headers</h3>
+<p>Before the first result snapshot of a run arrives, the Results table shows the runner-derived default headers from <code>GET /api/v1/settings</code> (<code>resultDisplay</code>), which is computed from <code>Runner:ResultDisplay</code> in the runner's <code>appsettings.json</code>. With the default configuration these are <strong>Result Name, Result, Low, High, Unit, Verdict</strong>; a custom <code>StandardMeasurement</code> rule or <code>Default: &quot;all&quot;</code> is reflected automatically. The SPA does not hardcode measurement columns for live results.</p>
+<h3 id="sec-13">5.2 Generic result-table display</h3>
+<p>When a result snapshot arrives it carries its renderer (<code>Measurement</code> or <code>Table</code>), display columns <code>{key, title, valueKind, unit?, role?}</code> and rows of typed cells. The table renders whatever comes: column titles, tooltips with units, numeric/text/date formatting, <code>—</code> for missing values, and colored verdict chips (pass/fail/abort/inconclusive). Wide tables scroll horizontally and long cell text is ellipsized with a title tooltip. The display configuration lives in the backend (§Backend manual §11) and is not editable in the SPA.</p>
+<h3 id="sec-14">5.3 Run log level preference</h3>
+<p>The Run Log shows only lines at or above the preference's level when Show run log is enabled. The preference is also sent to the runner when starting a run (<code>showLogs</code>, <code>minimumLogLevel</code>); it does not change NLog file logging on the server.</p>
+<h3 id="sec-15">5.4 Execution settings dialog</h3>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bench Profile</td>
+<td>List/detail of profiles returned by the backend (instruments, DUTs, connections; read-only in Execution). Selecting a profile is disabled while a test is running; &quot;Settings and profile selection are disabled while a test is running. Stop the test to change them.&quot;</td>
+</tr>
+<tr>
+<td>Component Settings</td>
+<td>Dynamic list from <code>GET /api/v1/settings/components</code> — whichever ComponentSettings types the loaded plugins expose (including types without a Settings XML file, when available). Each opens a generic editor built from the backend's parameter/resource descriptors and saves through <code>PUT /api/v1/settings/components/{typeName}</code>. <em>Loading component settings…</em> / <em>No component settings are available.</em> Empty state if none.</td>
+</tr>
+<tr>
+<td>Reload Settings</td>
+<td>Re-fetches profiles, overview, components and result display defaults</td>
+</tr>
+<tr>
+<td>Result defaults / logging</td>
+<td>The Results display and Run Logging preferences from Preferences also apply here (see §3)</td>
+</tr>
+</tbody>
+</table>
+<p>The Execution API endpoint is displayed as fixed configuration and cannot be edited in the UI.</p>
+<h3 id="sec-16">5.5 Repeated Steps and &quot;Show last cycle step result only&quot;</h3>
+<ul>
+<li>Test-case progress and the Test Items table are keyed by <strong>TapPlan Step</strong> (leaf steps); a Step that runs several times (e.g. inside a loop or retry) keeps one item with its latest result.</li>
+<li>The <strong>Measurements</strong> tables are additive per published result/StepRun. When the preference is <strong>on</strong>, each new StepRun for the same Step removes the previously displayed rows for that Step before adding its new rows; if a parent Step repeats, the whole subtree's previous results are removed. Late snapshots/results for old cycles cannot resurrect pruned rows. When <strong>off</strong>, rows accumulate for every cycle.</li>
+<li>With the preference <strong>on</strong>, the final verdict also uses the latest cycle when OpenTAP reports <code>Fail</code> from an earlier execution of a repeated Step. This only changes what is displayed; raw OpenTAP results and plan verdict semantics are unchanged.</li>
+<li>The preference is <strong>browser-local</strong> (<code>showLastCycleOnly</code> in <code>cdpt.frontend.settings.v2</code>); other browsers keep their own setting, and the backend always publishes every cycle.</li>
+</ul>
+<h3 id="sec-17">5.6 DUT preview rendering</h3>
+<p>Attributes are shown generically as key/value pairs: strings as-is, numbers and booleans as text, arrays/objects as compact JSON, <code>null</code> as <code>null</code>, in alphabetical/key order as returned by the backend. The preview is a snapshot; it is never edited. Unknown schema versions or a snapshot whose identity (serial number/product code) does not match the requested DUT are rejected and shown as errors.</p>
+<h2 id="sec-18">6. Development page (authoring and debugging)</h2>
+<p>Open <strong>Development</strong> from the header (available in <code>multi</code> and <code>development</code> builds). A <strong>Development Mode Sign In</strong> card appears; sign in with a CDPT account. The hint states that accounts are stored in the SQLite file shipped with the Authoring API, and that Execution mode remains available without login (when the API is in LocalTrusted mode). On success the page creates an Authoring session and loads step types, resource types, profiles, plans and settings.</p>
+<h3 id="sec-19">6.1 TapPlan lifecycle</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Plan</td>
+<td>Asks for file name/location in the plan directory; creates and saves an empty TapPlan via the API</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>Opens a server-side <code>.TapPlan</code> from the configured roots; lists files exposed by the file browser</td>
+</tr>
+<tr>
+<td>Save / Save As</td>
+<td>Saves the plan to <code>%TAP_PATH%\Tapplans</code> (or the configured <code>AuthoringPaths:TapplanDirectory</code>); validating header errors blocks saving and shows the issues banner</td>
+</tr>
+<tr>
+<td>Validate</td>
+<td>Re-checks the plan and reports issues/warnings</td>
+</tr>
+<tr>
+<td>Close</td>
+<td>If unsaved changes exist the prompt reads: <em>This TapPlan has unsaved changes. OK = save and close; Cancel = close without saving</em>; closing may switch the active session/global Bench profile</td>
+</tr>
+<tr>
+<td>Issue banner</td>
+<td>A red banner lists Steps with missing/invalid resource references; the banner's large X dismisses it for that plan/step/parameter/message signature only. The Step's red icon clears only after a valid resource selection and Apply; only a successful Apply (not Save) removes the issue and refreshes IssuesRevision</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-20">6.2 Editing Steps and settings</h3>
+<ul>
+<li>The plan tree lists Steps (name, type, indentation). Add Steps from the loaded step-type list, delete, move up/down or move-to, copy/paste XML, and expand to edit annotations.</li>
+<li>Selecting a Step shows its annotations grouped by category. The generic annotation editor handles text, numeric, boolean, enum, list, resource selection (<code>Instrument</code>, <code>Dut</code>, <code>Connection</code>), collection and multi-object fields.</li>
+<li>Resource selects show only compatible resources for the annotation's resource kind. Missing/unset resources appear as plan issues. Parameter annotations marked as resources keep both the serialized value and the resource reference in sync.</li>
+<li>Multi-step edit: select two or more Steps to open <strong>Multi-step Annotation Edit</strong>, which merges fields via OpenTAP multi-object annotations and flags where values differ.</li>
+<li><strong>Apply Step</strong> sends the edited annotations to the runner for validation (get/set annotations); the runner may reject unknown values or throw — the UI then restores the pre-write value and shows the error. Apply also refreshes the plan returned by the backend; edits are not persisted to the TapPlan until Save. Save is the only action that persists annotations/parameters to the plan XML.</li>
+<li>TapPlan-level parameters: create/edit/delete, and bind them to Step annotation parameters via the parameter manager (bind/unbind). Input/Output binding: I/O members expose available compatible outputs (scope/type filtered; incompatible outputs are hidden by the server); assign/unassign, and link <code>Input&lt;T&gt;</code> references. Both parameter and I/O annotations live in the plan XML.</li>
+<li>The legacy &quot;Export&quot;/&quot;Import&quot; labels on old editor surfaces are not part of the current Development page.</li>
+</ul>
+<h3 id="sec-21">6.3 Component Settings manager (Development)</h3>
+<ul>
+<li><strong>Component Settings</strong> lists the dynamic ComponentSettings catalog from the Authoring API: loaded types with XML files and types discovered in loaded DLLs without a Settings file. Component settings are dynamically managed, not a fixed list.</li>
+<li>Add Component lists types available without a Settings XML file; edit opens a generic parameter editor (§5.4) and saves via <code>PUT /api/v1/authoring/settings/components/{typeName}</code> with <code>{parameters, items}</code>.</li>
+<li>Saving a component with required resource parameters unset warns: <em>{count} required resource parameter(s) are not configured… Save anyway?</em> — unconfigured result listeners are skipped at run/debug time with a warning.</li>
+<li>The dialog shows the component's Settings file path when one exists.</li>
+</ul>
+<h3 id="sec-22">6.4 Bench profiles (Development)</h3>
+<ul>
+<li>Bench profiles (name, instruments, DUTs, connections) are stored as native OpenTAP settings under <code>%TAP_PATH%\Settings\Bench</code>; the UI lets you create, rename/copy, edit members, delete and set the current profile.</li>
+<li>Switching profile is guarded: it requires no open plan, no active debug session and no in-flight save; otherwise the selectors are disabled. Closing an open plan offers to switch the session profile and then the global Bench profile, with rollback if the switch fails.</li>
+<li>Saving a profile refreshes both the authoring runner and resource lists.</li>
+</ul>
+<h3 id="sec-23">6.5 Debug tab</h3>
+<p>The debug area runs the selected plan in the runner under debug control. Controls: Run, Run Selected, Pause, Resume, Step, Jump (to a chosen Step), Abort, plus breakpoint toggles and clearing breakpoints via right-click on a Step. <strong>Debug Status</strong> polls the runner periodically; measurements and logs show in their tables. Pausing shows the paused-at-Step marker. Apply is allowed when the debug run is paused or stopped and the Step passes annotation validation; Apply writes into the running debug session (not to the file) and reports <em>Step applied to runner (save the TapPlan to persist it).</em></p>
+<p>Debug DUT context comes from <code>Runner:RunContext:AuthoringDebug</code> in the runner's <code>appsettings.json</code>: if <code>UseConfiguredContext</code> is <code>false</code> (default shipped) debug runs have <strong>no</strong> DUT snapshot; if <code>true</code>, the configured <code>Context</code> is validated and passed to the plan. The UI does not edit this configuration.</p>
+<p>The debug log viewer uses the same Run Logging preferences as Execution. Unsupported engines show <em>Authoring engine {engine} is configured. This build provides the OpenTAP editor and debugger only.</em> Debug can be aborted; its state is independent of the Execution page.</p>
+<h2 id="sec-24">7. Messages and troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Message / symptom</th>
+<th>Cause and action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Unable to connect to the execution backend after 3 attempts…</em></td>
+<td>Execution API unreachable via <code>/execution-api</code> or <code>VITE_EXECUTION_API_BASE_URL</code>; check API process/port/proxy and refresh</td>
+</tr>
+<tr>
+<td><em>Invalid username or password.</em></td>
+<td>Wrong account, or accounts DB not shared/populated; check <code>users.bin</code> settings and credentials</td>
+</tr>
+<tr>
+<td><em>Your session has expired. Sign in again.</em> / <em>Your account cannot operate Execution. Sign in again.</em></td>
+<td>Token invalid/expired or account lacks Execution operator role; sign in again</td>
+</tr>
+<tr>
+<td><em>Unable to establish exclusive ownership of this execution page.</em> / <em>Execution page ownership is rejected…</em></td>
+<td>Same session is already owned by another tab; close duplicates and reload one tab</td>
+</tr>
+<tr>
+<td><em>Select a profile in Settings before starting the test.</em> / <em>Select a TapPlan before starting the test.</em></td>
+<td>Choose a profile and a plan in the Start Test dialog</td>
+</tr>
+<tr>
+<td><em>Serial number and product code are required.</em></td>
+<td>Fill both fields before DUT lookup</td>
+</tr>
+<tr>
+<td><em>DUT lookup has expired / is already bound / was not found…</em> (404/409/410)</td>
+<td>Lookup TTL elapsed or was consumed by a run; perform a new lookup</td>
+</tr>
+<tr>
+<td><em>A previous start is awaiting confirmation. Retry it from the execution page before starting another test.</em></td>
+<td>An earlier start was accepted-but-unconfirmed or failed transiently; click Retry (or close the plan) before starting a different test</td>
+</tr>
+<tr>
+<td><em>No TapPlan contains this product code…</em></td>
+<td>Check plan <code>ProductCodes</code> metadata/file name, or use <code>DEMO-1000</code> with the demo plan</td>
+</tr>
+<tr>
+<td><em>No profile selected. Open Settings first.</em></td>
+<td>Select a Bench profile in Settings</td>
+</tr>
+<tr>
+<td><em>The profile cannot be changed while a test is running.</em></td>
+<td>Stop the active run first</td>
+</tr>
+<tr>
+<td><em>Authoring engine {engine} is configured…</em></td>
+<td>Runner engine is not <code>opentap</code>; fix <code>AuthoringRunner:Engine</code>/runner configuration</td>
+</tr>
+<tr>
+<td><em>{count} TapPlan Step(s) have missing or invalid resource references…</em></td>
+<td>Select valid resources (or confirm on save); unconfigured resource annotations are skipped by the runner</td>
+</tr>
+<tr>
+<td>Profile switch controls disabled</td>
+<td>Close the open plan, end debugging and wait for any save to finish</td>
+</tr>
+<tr>
+<td>Results headers/columns look different from before</td>
+<td>Runner <code>Runner:ResultDisplay</code> config changed or a table-specific rule applied; the SPA renders the incoming layout</td>
+</tr>
+<tr>
+<td>Run log empty</td>
+<td>Show run log preference off, or log level filter hides messages, or runner not sending logs</td>
+</tr>
+<tr>
+<td>Old-cycle rows disappear when a Step repeats</td>
+<td>&quot;Show last cycle step result only&quot; is on; turn it off in Preferences to accumulate all cycles</td>
+</tr>
+<tr>
+<td>Start button/Stop disabled</td>
+<td>A start or stop operation is busy; wait for the state to settle. Stop is disabled when no active run id exists</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-25">8. FAQ and limitations</h2>
+<ul>
+<li><strong>One station per tab.</strong> Parallel runs from one browser are not supported; each tab owns its session, and recovering a run only works in the tab/station that created it while the API still holds the session.</li>
+<li><strong>No client-side result display editing.</strong> Column layout is backend configuration; the SPA is a generic renderer. Repeat behavior is browser-local and affects display only.</li>
+<li><strong>No pause for Execution runs.</strong> Only Authoring debug supports pause/resume/step/jump.</li>
+<li><strong>No API endpoint configuration.</strong> Endpoints and modes are fixed at build/deploy time; the footer shows version and build commit.</li>
+<li><strong>Result rendering is presentation-only.</strong> The SPA never recalculates verdicts; the only repeat-related verdict adjustment is the latest-cycle display described in §5.5.</li>
+<li><strong>In-memory server state.</strong> Reloading the browser recovers an active run only while the Execution API session survives; API restarts lose sessions/runs.</li>
+<li><strong>Screenshots / accessibility.</strong> Layout is responsive and labels are localized, but no formal WCAG audit is recorded for this alpha.</li>
+</ul>
+<h2 id="sec-26">9. Verification</h2>
+<p>Automated (from <code>CDPT.Frontend</code>):</p>
+<pre><code class="language-powershell">npm run type-check      # vue-tsc type check
+npm run test:unit       # node --test tests/unit/*.test.ts (result presentation, ledger, repeat preference, lease/auth, DUT parsing, settings, etc.)
+npm run test:browser    # Playwright operator workflow (requires the built frontend and running backend)
+</code></pre>
+<p>Manual operator checklist:</p>
+<ol>
+<li>Open <code>http://127.0.0.1:5173</code> in a <code>multi</code> build: header has Execution/Development, footer shows <code>v0.0.1-alpha.1</code> and a build id; in <code>production</code>/<code>development</code> builds the disabled route redirects.</li>
+<li>Sign in on Execution, select a profile in Settings, confirm component settings load/refresh; the selected profile persists as default after reload.</li>
+<li>Start Testing with serial number and product code; confirm the DUT preview shows Source/Retrieved At/Upstream Revision/Lookup Expires At/Attributes and a lookup expiry; search plans and run the demo plan.</li>
+<li>Observe elapsed time, progress, Test Items statuses, Measurements, and Run Log (toggle the log level and Show run log preference). Confirm the initial Results headers match the runner-derived defaults before results arrive.</li>
+<li>Turn on &quot;Show last cycle step result only&quot; and run a plan with a repeated Step: previous rows/subtree rows are replaced by the latest cycle; turn it off and confirm accumulation; reload the browser and confirm the preference persists.</li>
+<li>Stop a running test: state ends Terminated/Abort and Stop/Close are usable again. Reload the page mid-run and confirm the run is recovered; close the tab mid-run and confirm the API aborts it after the grace period.</li>
+<li>Open a second tab and confirm it creates a separate session; duplicate the tab with the same session and confirm ownership rejection. Sign out and confirm the sign-in card returns.</li>
+<li>In Development, sign in, create/open a TapPlan, add Steps, edit annotations, Apply, Save, validate issues; create/edit a component setting and save a Bench profile; run debug with breakpoint/pause/step/resume/abort and inspect measurements/logs; confirm <code>UseConfiguredContext</code> behavior for DUT context.</li>
+</ol>
+<h2 id="sec-27">10. Frontend configuration options, fallback behavior and examples</h2>
+<p>Frontend configuration has three independent layers: build-time Vite variables select SPA mode/API bases/notification durations; packaged Node server environment variables select listen/proxy targets; browser-local preferences hold appearance, language, log visibility and repeat display. Changing server variables alone cannot rewrite VITE values embedded in built assets: rebuild the frontend for those.</p>
+<h3 id="sec-28">10.1 Build-time variables</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Accepted values/examples</th>
+<th>Default, coercion and effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VITE_APP_MODE</code></td>
+<td>multi, production, development (trimmed, case-insensitive)</td>
+<td>Empty or any other value becomes multi. production enables only Execution; development only Development; multi enables both. Default route is /execution when Execution is enabled, else /development</td>
+</tr>
+<tr>
+<td><code>VITE_EXECUTION_API_BASE_URL</code></td>
+<td>URL prefix or absolute http(s) base such as /execution-api</td>
+<td>Empty/whitespace defaults to /execution-api. The Node server proxies REST and WebSocket under that prefix. An absolute cross-origin URL requires compatible API CORS/TLS/SignalR and must not contain query parameters</td>
+</tr>
+<tr>
+<td><code>VITE_AUTHORING_API_BASE_URL</code></td>
+<td>Same, e.g. /authoring-api</td>
+<td>Empty/whitespace defaults to /authoring-api. The frontend never substitutes the execution API when authoring is unavailable; Development shows a connection failure</td>
+</tr>
+<tr>
+<td><code>VITE_NOTIFICATION_INFO_DURATION_MS</code></td>
+<td>Positive finite milliseconds, e.g. 2000</td>
+<td>Default 2000. Empty/0/negative/NaN/Infinity falls back to default</td>
+</tr>
+<tr>
+<td><code>VITE_NOTIFICATION_WARNING_DURATION_MS</code></td>
+<td>Positive finite milliseconds, e.g. 10000</td>
+<td>Default 10000; invalid/absent uses default</td>
+</tr>
+<tr>
+<td><code>VITE_NOTIFICATION_ERROR_DURATION_MS</code></td>
+<td>Positive finite milliseconds, e.g. 10000</td>
+<td>Default 10000; invalid/absent uses default. Authentication transitions clear stale global error toasts; the compact login card keeps its inline reason</td>
+</tr>
+</tbody>
+</table>
+<p><code>script/build.ps1 -Mode multi|production|development</code>, <code>-ExecutionApiBaseUrl</code>, <code>-AuthoringApiBaseUrl</code> turn into these VITE variables. <code>build-frontend.ps1</code> also honours <code>-Configuration</code>. From the repository root:</p>
+<pre><code class="language-powershell"># Production surface: only execution API upstream + execution surface
+.\script\build.ps1 -Target frontend -Mode production `
+  -ExecutionApiBaseUrl 'https://cdpt.example.com/execution-api' `
+  -AuthoringApiBaseUrl 'https://cdpt.example.com/authoring-api'
+
+# Development-only surface
+.\script\build.ps1 -Target frontend -Mode development
+
+# Both surfaces using the same-origin proxy defaults
+.\script\build.ps1 -Target frontend -Mode multi
+</code></pre>
+<h3 id="sec-29">10.2 Packaged Node server variables</h3>
+<p><code>CDPT.Frontend/server/cdptServer.mjs</code> does not read JSON config; it reads only these four environment variables. The normal <code>script/run.ps1</code> sets the host/port defaults and upstream addresses.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Values / behavior</th>
+<th>Missing or upstream failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CDPT_FRONTEND_HOST</code></td>
+<td>127.0.0.1</td>
+<td>Local bind IP/hostname. Production commonly terminates TLS at a controlled reverse proxy and keeps this listener on loopback</td>
+<td>Blank uses default; an invalid address makes Node fail to bind</td>
+</tr>
+<tr>
+<td><code>CDPT_FRONTEND_PORT</code></td>
+<td>5173</td>
+<td>Numeric TCP port 1–65535; pair with <code>run.ps1 -FrontendPort</code></td>
+<td>Non-numeric/occupied/unauthorized port fails startup</td>
+</tr>
+<tr>
+<td><code>CDPT_EXECUTION_API</code></td>
+<td>http://127.0.0.1:5215</td>
+<td>http(s) base target for <code>/execution-api/*</code> REST and WebSocket reverse proxy</td>
+<td>Unreachable upstream yields HTTP 502 <code>{&quot;error&quot;:&quot;CDPT backend is unavailable.&quot;}</code>; no fallback port</td>
+</tr>
+<tr>
+<td><code>CDPT_AUTHORING_API</code></td>
+<td>http://127.0.0.1:5225</td>
+<td>http(s) target for <code>/authoring-api/*</code> REST and WebSocket proxy</td>
+<td>Same proxy error; invalid target surfaces at Development sign-in/loading</td>
+</tr>
+</tbody>
+</table>
+<p>Example after setting deployment values (the placeholders are supplied by the deployment; the path is derived from the repository in normal scripts):</p>
+<pre><code class="language-powershell">$env:CDPT_FRONTEND_HOST = '127.0.0.1'
+$env:CDPT_FRONTEND_PORT = '5173'
+$env:CDPT_EXECUTION_API = 'https://cdpt.example.com/execution-api'
+$env:CDPT_AUTHORING_API = 'https://cdpt.example.com/authoring-api'
+node '&lt;repo&gt;\CDPT.Frontend\server\cdptServer.mjs'
+</code></pre>
+<p>The server exposes <code>GET/HEAD /health</code> as <code>{&quot;status&quot;:&quot;ok&quot;,&quot;service&quot;:&quot;cdpt-frontend&quot;}</code>, returns 405 for non-GET/HEAD non-proxy paths, 404 for unknown WebSocket upgrades, serves SPA routes with index fallback. Proxy prefixes and VITE bases must agree: changing only one makes the SPA request a route with no API upstream or have the proxy wait for requests that are never sent. HTTPS termination/certificates/Nginx routing are deployment responsibilities; this Node listener is HTTP and defaults to loopback, it does not terminate TLS.</p>
+<h3 id="sec-30">10.3 Browser-local preferences versus server configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Preference</th>
+<th>Scope</th>
+<th>Values/fallback</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td>Local browser storage</td>
+<td>Supported UI language code; missing/invalid uses default</td>
+<td>Current browser only</td>
+</tr>
+<tr>
+<td>Theme</td>
+<td>Local browser storage</td>
+<td>Preset theme list; invalid falls back</td>
+<td>Current browser only</td>
+</tr>
+<tr>
+<td>Show run log / log level</td>
+<td>Local browser, and sent as the run's showLogs/logLevel</td>
+<td>Boolean and server-recognized levels; unknown uses default</td>
+<td>Affects visible log stream; does not change NLog file rules</td>
+</tr>
+<tr>
+<td>Show last cycle step result only</td>
+<td>Local browser</td>
+<td>Boolean default false; legacy key migrates</td>
+<td>Changes only repeated-Step result presentation and stale-event handling. Runner still executes and persists every repeat; verdicts and other tabs are unaffected</td>
+</tr>
+</tbody>
+</table>
+<p>Preferences are not server-wide settings. Different tabs may use different appearance/display preferences. Use build-time/Node variables above and the backend manual for actual API/proxy/logging/runtime configuration; browser preferences cannot change them.</p>
+</article>
+<div class="doc-footer"><span>CDPT · Generated from Markdown · offline edition</span><span>CDPT docs generator</span></div>
+</main></div></body></html>

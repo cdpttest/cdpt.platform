@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="generator" content="script/build-docs.py">
+<title>Backend User Manual · CDPT</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#d9e0ea;--paper:#fff;--bg:#f3f6fa;--navy:#0b2545;--blue:#0b4f8a;--cyan:#0e7490;--code:#eff4fb;--amber:#fff7e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--blue)}a:hover{color:var(--cyan)}.layout{max-width:1420px;margin:0 auto;display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px;padding:28px}
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.brand{font-weight:750;color:var(--navy);font-size:19px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.home{display:block;margin:16px 0 6px;font-size:13px;text-decoration:none}.nav-group{margin-top:17px}.nav-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}.nav-group a{display:block;text-decoration:none;border-radius:7px;padding:5px 9px;font-size:13px;color:#334155}.nav-group a:hover{background:#f1f5f9}.nav-group a.active{background:#e6f0fb;color:#0b4f8a;font-weight:650}
+main{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(15,23,42,.045);padding:40px 48px 56px;min-width:0}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;color:#0e7490}.doc-title{font-size:34px;line-height:1.25;color:#0b2545;margin:8px 0 6px;letter-spacing:-.01em}.page-kind{color:var(--muted);font-size:13px;margin-bottom:26px}
+article h1{display:none}article h2{font-size:25px;line-height:1.35;color:#0b2545;margin:42px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.01em;scroll-margin-top:20px}article h3{font-size:18px;color:#123b63;margin:28px 0 10px;scroll-margin-top:20px}article h4{font-size:15px;color:#1f3b57;margin:22px 0 8px}
+article p{margin:11px 0}article ul,article ol{padding-left:25px;margin:10px 0}article li{margin:5px 0}strong{font-weight:700;color:#0f2742}
+blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid #1a7ea1;background:#f0f8fc;border-radius:0 9px 9px 0;color:#344054}blockquote p{margin:3px 0}blockquote strong{color:#0b4f8a}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);color:#164e63;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:16px 0;background:#0c1b2a;color:#e5f2fa;border-radius:11px;padding:17px 20px;overflow:auto;line-height:1.6;border:1px solid #16334b}pre code{background:none;color:inherit;padding:0;font-size:13px;overflow-wrap:normal}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:13.5px;line-height:1.55;display:block;overflow-x:auto}thead,tr{width:100%}thead{background:#eef5fc}th{text-align:left;color:#123b63;font-weight:700;padding:11px 13px;border-bottom:2px solid #c7d8e8;vertical-align:top}td{padding:10px 13px;border-bottom:1px solid #e5eaf1;vertical-align:top}tbody tr:nth-child(even){background:#fafcff}td code{font-size:.9em}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}.doc-footer{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:44px}
+@media(max-width:900px){.layout{display:block;padding:14px}aside{position:static;max-height:none;margin-bottom:14px;padding:13px 16px}aside nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav-group{margin:0}.nav-title{display:none}.nav-group a{display:inline-block}.home{margin:4px 8px}.brand{display:inline-block}.brand small{display:inline;margin-left:8px}main{padding:25px 20px}.doc-title{font-size:27px}article h2{font-size:22px}}
+@media print{body{background:white}.layout{display:block;max-width:none;padding:0}aside{display:none}main{border:0;box-shadow:none;padding:0}.doc-footer{margin-top:25px}pre{white-space:pre-wrap}table{display:table;font-size:10px}article h2{break-after:avoid}article h3{break-after:avoid}}
+
+.toc-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin:23px 0 5px}.toc{border-top:1px solid var(--line);padding-top:12px;margin-top:17px}.toc a{display:block;text-decoration:none;color:#526174;font-size:12.5px;line-height:1.45;padding:3px 0 3px 9px}.toc a:hover{color:#0b4f8a}.toc a.toc-3{padding-left:22px;font-size:12px}.toc a.toc-2{font-weight:600}
+</style></head><body>
+<div class="layout">
+<aside><div class="brand">CDPT Docs<small>Engineering handbook</small></div>
+<a class="home" href="../../README.md">Repository README ↗</a>
+<div class="nav-group"><div class="nav-title">Backend</div><a href="architecture_EN.html">Architecture</a><a href="user-manual_EN.html" class="active" aria-current="page">User manual</a></div><div class="nav-group"><div class="nav-title">Frontend</div><a href="../frontend/architecture_EN.html">Architecture</a><a href="../frontend/user-manual_EN.html">User manual</a></div>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a class="toc-2" href="#sec-1">1. Components at a glance</a><a class="toc-2" href="#sec-2">2. Repository and output layout</a><a class="toc-2" href="#sec-3">3. Prerequisites</a><a class="toc-2" href="#sec-4">4. Build and run</a><a class="toc-3" href="#sec-5">4.1 Build — script/build.ps1</a><a class="toc-3" href="#sec-6">4.2 Run — script/run.ps1</a><a class="toc-2" href="#sec-7">5. Runtime configuration bridge (output/runtime/appsettings.Local.json)</a><a class="toc-2" href="#sec-8">6. Configuration reference (all source appsettings*.json)</a><a class="toc-3" href="#sec-9">6.1 Authoring API — CDPT.Authoring.Api/appsettings.json</a><a class="toc-3" href="#sec-10">6.2 Execution API — CDPT.Execution.Api/appsettings.json</a><a class="toc-3" href="#sec-11">6.3 Runner Host — CDPT.Runner.Host/appsettings.json (staged to both runner folders)</a><a class="toc-3" href="#sec-12">6.4 Complete example JSON</a><a class="toc-2" href="#sec-13">7. Runner runtimes (net8 / net48) and run parameters</a><a class="toc-2" href="#sec-14">8. Authentication, JWT and access control</a><a class="toc-2" href="#sec-15">9. Ports, URLs and deployment topology</a><a class="toc-2" href="#sec-16">10. Execution data, artifacts and retention</a><a class="toc-2" href="#sec-17">11. Result display configuration</a><a class="toc-2" href="#sec-18">12. Logging (NLog and .NET)</a><a class="toc-2" href="#sec-19">13. DUT context SDK and NuGet feed</a><a class="toc-2" href="#sec-20">14. Optional Test Library plugin</a><a class="toc-2" href="#sec-21">15. Operations: backup, upgrade, recovery</a><a class="toc-2" href="#sec-22">16. Troubleshooting</a><a class="toc-2" href="#sec-23">17. Verification</a><a class="toc-2" href="#sec-24">18. Configuration choices, fallback behavior and worked examples</a><a class="toc-3" href="#sec-25">18.1 When validation happens</a><a class="toc-3" href="#sec-26">18.2 Access, authentication and combinations</a><a class="toc-3" href="#sec-27">18.3 Build/run modes, runtimes and timeouts</a><a class="toc-3" href="#sec-28">18.4 Result display: rule resolution and recipes</a><a class="toc-3" href="#sec-29">18.5 DUT information providers: OperatorInput, built-in HTTP, custom extension</a><a class="toc-3" href="#sec-30">18.6 Logging and retained data</a></nav>
+</aside>
+<main><div class="eyebrow">CDPT · Backend documentation</div>
+<div class="doc-title">Backend User Manual</div><div class="page-kind">Backend operator&#x27;s guide · v0.0.1-alpha.1 · 2026-12-31 · offline edition</div>
+<article><h1>CDPT Backend — Administrator and Operator Manual</h1>
+<p><strong>Product:</strong> CDPT — Common Development &amp; Production Test Platform<br />
+<strong>Version:</strong> v0.0.1-alpha.1<br />
+<strong>Date:</strong> 2026-12-31<br />
+<strong>Applies to:</strong> <code>CDPT.Backend</code> (Authoring API, Execution API, Runner Host net8/net48, DUT Context Contracts/SDK) and <code>script/</code> build and run tooling.</p>
+<p>This manual is the operational reference for installing, configuring, running and troubleshooting the backend. It describes the current source tree and operating configuration; the code and this manual are authoritative for current behaviour.</p>
+<h2 id="sec-1">1. Components at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Project / output</th>
+<th>Runtime</th>
+<th>Default listener</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authoring API</td>
+<td><code>CDPT.Authoring.Api</code> → <code>output/backend/AuthoringApi</code></td>
+<td>.NET 8 (ASP.NET Core)</td>
+<td><code>http://127.0.0.1:5225</code></td>
+<td>TapPlan authoring, bench profiles, component settings, accounts/JWT, debug control</td>
+</tr>
+<tr>
+<td>Execution API</td>
+<td><code>CDPT.Execution.Api</code> → <code>output/backend/ExecutionApi</code></td>
+<td>.NET 8 (ASP.NET Core)</td>
+<td><code>http://127.0.0.1:5215</code></td>
+<td>Operator sessions, profiles/catalog, run orchestration, DUT lookup, SignalR streaming</td>
+</tr>
+<tr>
+<td>Runner Host (net8)</td>
+<td><code>CDPT.Runner.Host</code> → <code>output/backend/Runner/net8/CDPT.Runner.Host.exe</code></td>
+<td>.NET 8</td>
+<td>none (stdio JSON lines)</td>
+<td>Loads and runs OpenTAP plans as a child process</td>
+</tr>
+<tr>
+<td>Runner Host (net48)</td>
+<td><code>CDPT.Runner.Host.Net48</code> → <code>output/backend/Runner/net48/CDPT.Runner.Host.Net48.exe</code></td>
+<td>.NET Framework 4.8</td>
+<td>none (stdio JSON lines)</td>
+<td>Same engine/protocol for net48-only test libraries</td>
+</tr>
+<tr>
+<td>NuGet packages</td>
+<td><code>CDPT.DutContext.Contracts</code>, <code>CDPT.DutContext.Sdk</code> → <code>output/nuget</code></td>
+<td>netstandard/net8/net48-compatible</td>
+<td>—</td>
+<td>Versioned read-only DUT context contract and SDK for TestStep authors</td>
+</tr>
+<tr>
+<td>Frontend server (optional proxy)</td>
+<td><code>CDPT.Frontend</code> → <code>output/frontend</code></td>
+<td>Node</td>
+<td><code>http://127.0.0.1:5173</code></td>
+<td>Static SPA plus <code>/execution-api</code> and <code>/authoring-api</code> reverse proxy</td>
+</tr>
+</tbody>
+</table>
+<p><code>Runner</code> code is shared: the net48 executable is produced from the same sources/protocol, compiled for .NET Framework 4.8.</p>
+<h2 id="sec-2">2. Repository and output layout</h2>
+<p>Scripts derive the repository root from their own location. Build outputs and runtime state live under <code>&lt;repo&gt;/output/</code>; OpenTAP is an external installation.</p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;repo&gt;/</code></td>
+<td>This repository: <code>CDPT.Backend</code>, <code>CDPT.Frontend</code>, <code>docs</code>, <code>script</code>, <code>README.md</code>, <code>README_CN.md</code>, <code>LICENSE</code>, <code>LICENSES</code>, <code>THIRD_PARTY_NOTICES.md</code></td>
+</tr>
+<tr>
+<td><code>&lt;TAP_PATH&gt;/</code></td>
+<td>The external OpenTAP installation, supplied by <code>TAP_PATH</code> or <code>-TapPath</code>. Contains <code>OpenTap.dll</code>, <code>Tapplans/</code>, <code>Settings/</code>, <code>Packages/CDPT</code>, <code>Dependencies</code></td>
+</tr>
+<tr>
+<td><code>&lt;repo&gt;/output/backend/</code></td>
+<td>Built APIs and runners (replaced on build)</td>
+</tr>
+<tr>
+<td><code>&lt;repo&gt;/output/frontend/</code></td>
+<td>Built SPA plus <code>server/cdptServer.mjs</code></td>
+</tr>
+<tr>
+<td><code>&lt;repo&gt;/output/nuget/</code></td>
+<td>Built NuGet packages (<code>CDPT.DutContext.Contracts.&lt;ver&gt;.nupkg</code>, <code>CDPT.DutContext.Sdk.&lt;ver&gt;.nupkg</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;repo&gt;/output/runtime/</code></td>
+<td>Local runtime state: <code>appsettings.Local.json</code>, <code>data/users.bin</code>, <code>artifacts/</code>, <code>testlogs/</code>, <code>logs/{authoring,execution,runner}/</code>, <code>pids/</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>&lt;repo&gt;</code> is the checkout folder itself, so its name is not fixed. Scripts locate it from their own path and accept explicit path parameters. <code>output/</code> is repository-local and ignored by Git; <code>TAP_PATH</code> identifies OpenTAP separately. Nothing under <code>output/runtime</code> should be committed or packaged.</p>
+<h2 id="sec-3">3. Prerequisites</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows + PowerShell</td>
+<td>Build and run scripts are PowerShell; <code>run.ps1</code> starts <code>/health</code> verification</td>
+</tr>
+<tr>
+<td>.NET 8 SDK (build) / ASP.NET Core 8 Runtime (run)</td>
+<td>Also needed for <code>dotnet</code> launching the APIs and net8 runner</td>
+</tr>
+<tr>
+<td>.NET Framework 4.8</td>
+<td>Only required to run the net48 runner and net48 test libraries</td>
+</tr>
+<tr>
+<td>Node.js and npm</td>
+<td>Build frontend; <code>run.ps1</code> needs <code>node</code> to serve the SPA</td>
+</tr>
+<tr>
+<td>OpenTAP installation</td>
+<td>A valid <code>TAP_PATH</code> containing <code>OpenTap.dll</code>; <code>run.ps1</code> refuses to start otherwise</td>
+</tr>
+<tr>
+<td>OpenTAP Editor (optional)</td>
+<td>Authoring works through the API/Runner; no local editor executable is started</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-4">4. Build and run</h2>
+<h3 id="sec-5">4.1 Build — <code>script/build.ps1</code></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Target</code></td>
+<td><code>all</code></td>
+<td><code>all</code>, <code>backend</code>, <code>frontend</code></td>
+</tr>
+<tr>
+<td><code>-Configuration</code></td>
+<td><code>Release</code></td>
+<td>Backend build configuration (<code>Release</code>/<code>Debug</code>)</td>
+</tr>
+<tr>
+<td><code>-Mode</code></td>
+<td><code>multi</code></td>
+<td>Frontend capability mode baked at build time: <code>multi</code>, <code>production</code>, <code>development</code></td>
+</tr>
+<tr>
+<td><code>-TapPath</code></td>
+<td><code>$env:TAP_PATH</code></td>
+<td>OpenTAP install; backend build copies <code>OpenTap.dll</code>/<code>OpenTap.Package.dll</code> from it</td>
+</tr>
+<tr>
+<td><code>-BackendOutputDirectory</code></td>
+<td><code>&lt;repo&gt;\output\backend</code></td>
+<td>Staging destination</td>
+</tr>
+<tr>
+<td><code>-FrontendOutputDirectory</code></td>
+<td><code>&lt;repo&gt;\output\frontend</code></td>
+<td>Staging destination</td>
+</tr>
+<tr>
+<td><code>-NuGetDirectory</code></td>
+<td><code>&lt;repo&gt;\output\nuget</code></td>
+<td>SDK package output</td>
+</tr>
+<tr>
+<td><code>-ExecutionApiBaseUrl</code>, <code>-AuthoringApiBaseUrl</code></td>
+<td>empty</td>
+<td>Optional absolute frontend API base URLs (otherwise same-origin proxy paths)</td>
+</tr>
+<tr>
+<td><code>-NoInstall</code></td>
+<td>off</td>
+<td>Skip frontend <code>npm install</code></td>
+</tr>
+</tbody>
+</table>
+<p>Typical commands (from <code>&lt;repo&gt;</code>; set <code>TAP_PATH</code> for your machine):</p>
+<pre><code class="language-powershell"># The script and its child builds inherit TAP_PATH. Replace the example with the local installation.
+$env:TAP_PATH = '&lt;OpenTAP install directory&gt;'
+powershell -File script\build.ps1 -Target all -Mode multi
+powershell -File script\build.ps1 -Target backend -Configuration Release
+powershell -File script\build.ps1 -Target frontend -Mode production
+</code></pre>
+<p>A backend build: restores/builds the solution into <code>output/backend/{ExecutionApi,AuthoringApi,Runner/net8,Runner/net48}</code>; packs and copies <code>CDPT.DutContext.Contracts.dll</code> and <code>CDPT.DutContext.Sdk.dll</code> beside both runners; copies <code>OpenTap.dll</code>, <code>OpenTap.Package.dll</code> into both runner folders; copies the net8 <code>nlog.config</code> to net48; rewrites NLog <code>logDir</code> in staged configs to <code>&lt;repo&gt;/output/runtime/logs/{authoring,execution,runner}</code>; then replaces <code>output/backend</code>. Version comes from <code>CDPT.Backend/Directory.Build.props</code> (<code>0.0.1-alpha.1</code>).</p>
+<h3 id="sec-6">4.2 Run — <code>script/run.ps1</code></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Mode</code></td>
+<td><code>multi</code></td>
+<td><code>multi</code> = Execution + Authoring + frontend; <code>production</code> = Execution + frontend (no Authoring API); <code>development</code> = Authoring + frontend (no Execution API)</td>
+</tr>
+<tr>
+<td><code>-TapPath</code></td>
+<td><code>$env:TAP_PATH</code> (required to start)</td>
+<td>OpenTAP installation passed as <code>TAP_PATH</code>; startup fails when it is absent</td>
+</tr>
+<tr>
+<td><code>-BackendDirectory</code></td>
+<td><code>&lt;repo&gt;\output\backend</code></td>
+<td>Built backend; exported as <code>CDPT_PATH</code></td>
+</tr>
+<tr>
+<td><code>-FrontendDirectory</code></td>
+<td><code>&lt;repo&gt;\output\frontend</code></td>
+<td>Built SPA</td>
+</tr>
+<tr>
+<td><code>-ExecutionPort</code></td>
+<td><code>5215</code></td>
+<td>Bound to <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>-AuthoringPort</code></td>
+<td><code>5225</code></td>
+<td>Bound to <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>-FrontendPort</code></td>
+<td><code>5173</code></td>
+<td>Bound to <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>-Stop</code></td>
+<td>—</td>
+<td>Stops only PIDs recorded under <code>output/runtime/pids</code></td>
+</tr>
+</tbody>
+</table>
+<p>Behaviour:</p>
+<ol>
+<li>Verifies <code>ExecutionApi/CDPT.Execution.Api.dll</code>, <code>AuthoringApi/CDPT.Authoring.Api.dll</code>, <code>frontend/index.html</code>, <code>frontend/server/cdptServer.mjs</code>, and presence of <code>dotnet</code>, <code>node</code>, <code>TAP_PATH/OpenTap.dll</code>.</li>
+<li>Stops previously recorded PIDs for <code>frontend</code>, <code>execution</code>, <code>authoring</code> (it does not kill unrelated port owners).</li>
+<li>Calls <code>Initialize-CdptRuntime</code> and <code>Set-CdptRuntimeEnvironment</code> (see §5).</li>
+<li>Starts <code>dotnet CDPT.Execution.Api.dll</code> and/or <code>dotnet CDPT.Authoring.Api.dll</code> and <code>node server\cdptServer.mjs</code> as hidden processes; stdout/stderr go to <code>output/runtime/logs/{name}-process.log</code> and <code>.err</code>.</li>
+<li>Polls <code>/health</code> up to 80 × 0.5 s per started service and prints the URLs; failure prints <code>CDPT startup timed out: &lt;url&gt;</code> and points to runtime logs.</li>
+</ol>
+<p>Build the frontend with a <code>-Mode</code> compatible with what you run (the SPA bakes <code>VITE_APP_MODE</code> at build time). Changing runtime <code>-Mode</code> alone does not change which UI modes are exposed.</p>
+<h2 id="sec-7">5. Runtime configuration bridge (<code>output/runtime/appsettings.Local.json</code>)</h2>
+<p><code>Initialize-CdptRuntime</code> creates <code>&lt;repo&gt;/output/runtime/</code> and, on first run only, generates <code>appsettings.Local.json</code> with a fresh 48-byte random Base64 <code>Auth.JwtKey</code>, <code>Auth.DatabasePath = &lt;runtime&gt;/data/users.bin</code>, <code>Auth.TokenHours = 8</code>, <code>Runner.ArtifactsDirectory = &lt;runtime&gt;/artifacts</code>, <code>Runner.TestLogDirectory = &lt;runtime&gt;/testlogs</code>, <code>OpenTapPaths.TapPath = &lt;TapPath&gt;</code>, <code>OpenTapPaths.CdptPath = &lt;BackendDirectory&gt;</code>. Paths in the generated file are resolved for the current machine from the selected startup options. The key must be at least 32 characters; startup fails otherwise. If <code>data/users.bin</code> is missing, the launcher initializes the account database.</p>
+<p><code>run.ps1</code> does not load the JSON into the APIs as a file. It reads it and <strong>bridges values as process environment variables</strong> inherited by both APIs and their runner child processes (ASP.NET Core configuration uses <code>__</code> as the section separator and environment variables override <code>appsettings*.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Environment variable</th>
+<th>Source / set by <code>run.ps1</code></th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TAP_PATH</code></td>
+<td><code>-TapPath</code></td>
+<td>OpenTAP install used by <code>%TAP_PATH%</code> expansion, SDK/plugin paths</td>
+</tr>
+<tr>
+<td><code>CDPT_PATH</code></td>
+<td><code>-BackendDirectory</code></td>
+<td>Root for runner executables and default artifacts/test logs when not overridden</td>
+</tr>
+<tr>
+<td><code>Auth__JwtKey</code></td>
+<td><code>Auth.JwtKey</code> (Local JSON)</td>
+<td>HS256 signing key shared by both APIs; never stored in source/compiled output</td>
+</tr>
+<tr>
+<td><code>Auth__DatabasePath</code></td>
+<td><code>Auth.DatabasePath</code> literal moved under runtime</td>
+<td>SQLite accounts file for both APIs</td>
+</tr>
+<tr>
+<td><code>Auth__TokenHours</code></td>
+<td><code>Auth.TokenHours</code></td>
+<td>Access-token lifetime</td>
+</tr>
+<tr>
+<td><code>Runner__ArtifactsDirectory</code></td>
+<td><code>Runner.ArtifactsDirectory</code></td>
+<td>Overrides Execution API <code>Runner:ArtifactsDirectory</code></td>
+</tr>
+<tr>
+<td><code>Runner__TestLogDirectory</code></td>
+<td><code>Runner.TestLogDirectory</code></td>
+<td>Overrides Execution API <code>Runner:TestLogDirectory</code></td>
+</tr>
+<tr>
+<td><code>Kestrel__Endpoints__Http__Url</code>, <code>ASPNETCORE_URLS</code></td>
+<td><code>-ExecutionPort</code>; Authoring port for the Authoring process</td>
+<td>Overrides <code>Kestrel:Endpoints:Http:Url</code></td>
+</tr>
+<tr>
+<td><code>Execution__AccessMode</code></td>
+<td><code>Auth.AccessMode</code> if present in Local JSON, else <code>RemoteAuthenticated</code></td>
+<td>Overrides <code>Execution:AccessMode</code></td>
+</tr>
+<tr>
+<td><code>CDPT_EXECUTION_API</code>, <code>CDPT_AUTHORING_API</code></td>
+<td><code>-ExecutionPort</code> / <code>-AuthoringPort</code></td>
+<td>Used by <code>cdptServer.mjs</code> proxy targets</td>
+</tr>
+<tr>
+<td><code>CDPT_FRONTEND_HOST</code>, <code>CDPT_FRONTEND_PORT</code></td>
+<td><code>127.0.0.1</code>, <code>-FrontendPort</code></td>
+<td>Built SPA server listener</td>
+</tr>
+</tbody>
+</table>
+<p><code>appsettings.Local.json</code> is not an ASP.NET configuration file name loaded automatically; only the variables above are bridged. To change runtime ports, JWT key, DB path, artifacts or test-log roots permanently, edit <code>output/runtime/appsettings.Local.json</code> and restart with <code>run.ps1</code> (ports can also be passed as parameters). For the generated file below, <code>.NET</code> would normally also read <code>Runner</code> and <code>OpenTapPaths</code> if the runner runs with this file as <code>appsettings.json</code>; here they take effect through the environment variables listed above and the Runner's own staged <code>appsettings.json</code>. The placeholders show structure only: the generated file contains resolved paths, while <code>%TAP_PATH%</code> and <code>%CDPT_PATH%</code> may be used in manually maintained settings to reference the active directories.</p>
+<pre><code class="language-json">{
+  &quot;Auth&quot;: { &quot;JwtKey&quot;: &quot;&lt;48 random bytes, Base64&gt;&quot;, &quot;DatabasePath&quot;: &quot;&lt;repo&gt;\\output\\runtime\\data\\users.bin&quot;, &quot;TokenHours&quot;: 8 },
+  &quot;Runner&quot;: { &quot;ArtifactsDirectory&quot;: &quot;&lt;repo&gt;\\output\\runtime\\artifacts&quot;, &quot;TestLogDirectory&quot;: &quot;&lt;repo&gt;\\output\\runtime\\testlogs&quot; },
+  &quot;OpenTapPaths&quot;: { &quot;TapPath&quot;: &quot;&lt;OpenTAP directory&gt;&quot;, &quot;CdptPath&quot;: &quot;&lt;repo&gt;\\output\\backend&quot; }
+}
+</code></pre>
+<p>An optional <code>&quot;AccessMode&quot;</code> under <code>&quot;Auth&quot;</code> in this file selects <code>Execution:AccessMode</code> when starting via <code>run.ps1</code>.</p>
+<h2 id="sec-8">6. Configuration reference (all source <code>appsettings*.json</code>)</h2>
+<p>ASP.NET Core precedence: <code>appsettings.json</code> → <code>appsettings.{Environment}.json</code> → environment variables → command line. The Runner reads its own staged <code>appsettings.json</code> from its executable folder. Keys marked <em>(code)</em> are read by options classes but not present in the shipped file; keys marked <em>(env)</em> are supplied only via environment/runtime config. <code>%VAR%</code> values are environment-expanded; empty/omitted paths resolve relative to the application base directory (or the documented literal default).</p>
+<h3 id="sec-9">6.1 Authoring API — <code>CDPT.Authoring.Api/appsettings.json</code></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type / default</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenTapPaths:TapPath</code></td>
+<td>string, <code>%TAP_PATH%</code></td>
+<td>OpenTAP install for plugin scanning and resource settings</td>
+<td><code>%TAP_PATH%</code></td>
+</tr>
+<tr>
+<td><code>OpenTapPaths:CdptPath</code></td>
+<td>string, <code>%CDPT_PATH%</code></td>
+<td>CDPT runtime root for <code>%CDPT_PATH%</code> expansion</td>
+<td><code>%CDPT_PATH%</code></td>
+</tr>
+<tr>
+<td><code>Kestrel:Endpoints:Http:Url</code></td>
+<td>string, <code>http://127.0.0.1:5225</code></td>
+<td>Listen URL (overridden by <code>run.ps1</code>)</td>
+<td><code>http://0.0.0.0:5225</code></td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:TapplanDirectory</code></td>
+<td>string, <code>%TAP_PATH%\\Tapplans</code></td>
+<td>TapPlan folder browsed/opened/saved</td>
+<td><code>%TAP_PATH%\\Tapplans</code></td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:ProfileDirectory</code></td>
+<td>string, <code>%TAP_PATH%\\Settings\\Bench</code></td>
+<td>Bench profile metadata folder</td>
+<td><code>%TAP_PATH%\\Settings\\Bench</code></td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:PackageDirectory</code></td>
+<td>string, <code>%TAP_PATH%\\Packages\\CDPT</code></td>
+<td>CDPT package folder searched for test-step/resource plugins</td>
+<td><code>%TAP_PATH%\\Packages\\CDPT</code></td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:PluginDirectories</code></td>
+<td>string[], <code>[&quot;%TAP_PATH%\\Dependencies&quot;]</code></td>
+<td>Additional plugin directories</td>
+<td><code>[&quot;%TAP_PATH%\\Dependencies&quot;]</code></td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:SettingsDirectory</code></td>
+<td>string, <code>%TAP_PATH%\\Settings</code></td>
+<td>OpenTAP ComponentSettings XML root</td>
+<td><code>%TAP_PATH%\\Settings</code></td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:FilePathRoots</code> <em>(code)</em></td>
+<td>string[], <code>[&quot;%TAP_PATH%&quot;]</code></td>
+<td>Roots the file browser may list; non-existing roots ignored, falls back to TapplanDirectory</td>
+<td><code>[&quot;%TAP_PATH%&quot;]</code></td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Runtime</code></td>
+<td>string, <code>net8</code></td>
+<td>Runner runtime key to use</td>
+<td><code>net48</code></td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Runtimes:net8</code></td>
+<td>string, <code>%CDPT_PATH%\\Runner\\net8\\CDPT.Runner.Host.exe</code></td>
+<td>net8 runner executable</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Runtimes:net48</code></td>
+<td>string, <code>%CDPT_PATH%\\Runner\\net48\\CDPT.Runner.Host.Net48.exe</code></td>
+<td>net48 runner executable</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Engine</code></td>
+<td>string, <code>opentap</code></td>
+<td>Only <code>opentap</code> is implemented</td>
+<td><code>opentap</code></td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:OpenTapInstallDirectory</code></td>
+<td>string, <code>%TAP_PATH%</code></td>
+<td>OpenTAP passed to runner as <code>--opentap-dir</code></td>
+<td><code>%TAP_PATH%</code></td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:ProcessStartTimeoutSeconds</code></td>
+<td>int, <code>60</code></td>
+<td>Wait for runner <code>runnerReady</code></td>
+<td><code>90</code></td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:CommandTimeoutSeconds</code></td>
+<td>int, <code>60</code></td>
+<td>Timeout for runner commands</td>
+<td><code>120</code></td>
+</tr>
+<tr>
+<td><code>Auth:DatabasePath</code></td>
+<td>string, <code>users.bin</code> (relative to API dir)</td>
+<td>SQLite accounts DB; overridden by runtime <code>Auth__DatabasePath</code></td>
+<td><code>..\\data\\users.bin</code></td>
+</tr>
+<tr>
+<td><code>Auth:TokenHours</code></td>
+<td>int, <code>8</code></td>
+<td>Issued JWT lifetime in hours</td>
+<td><code>12</code></td>
+</tr>
+<tr>
+<td><code>Auth:Issuer</code></td>
+<td>string, <code>CDPT</code></td>
+<td>JWT <code>iss</code> and validation issuer</td>
+<td><code>CDPT</code></td>
+</tr>
+<tr>
+<td><code>Auth:JwtKey</code> <em>(env; code default <code>&quot;&quot;</code>)</em></td>
+<td>string, <strong>required ≥32 bytes</strong></td>
+<td>HS256 signing key; not shipped in source appsettings</td>
+<td>set via <code>Auth__JwtKey</code></td>
+</tr>
+<tr>
+<td><code>Cors:AllowedOrigins</code></td>
+<td>string[], <code>[]</code></td>
+<td>Allowed browser origins for cross-origin API access; empty = no CORS headers</td>
+<td><code>[&quot;https://cdpt.example&quot;]</code></td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Default</code></td>
+<td>string, <code>Information</code></td>
+<td>.NET logging filter default</td>
+<td><code>Warning</code></td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Microsoft.AspNetCore</code></td>
+<td>string, <code>Warning</code></td>
+<td>ASP.NET Core category filter</td>
+<td><code>Warning</code></td>
+</tr>
+<tr>
+<td><code>AllowedHosts</code></td>
+<td>string, <code>*</code></td>
+<td>ASP.NET Core host filtering</td>
+<td><code>localhost;cdpt.example</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>CDPT.Authoring.Api/appsettings.Development.json</code> (loaded when <code>ASPNETCORE_ENVIRONMENT=Development</code>, which <code>run.ps1</code> does not set):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type / default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Logging:LogLevel:Default</code></td>
+<td>string, <code>Information</code></td>
+<td>Development override</td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Microsoft.AspNetCore</code></td>
+<td>string, <code>Warning</code></td>
+<td>Development override</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-10">6.2 Execution API — <code>CDPT.Execution.Api/appsettings.json</code></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type / default</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenTapPaths:TapPath</code>, <code>OpenTapPaths:CdptPath</code></td>
+<td>string, <code>%TAP_PATH%</code>, <code>%CDPT_PATH%</code></td>
+<td>As for Authoring</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Execution:AccessMode</code></td>
+<td>string, <code>RemoteAuthenticated</code></td>
+<td><code>RemoteAuthenticated</code> (CDPT account login) or <code>LocalTrusted</code> (loopback-only, session owner token). <code>run.ps1</code> may override from Local JSON</td>
+<td><code>LocalTrusted</code></td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Provider</code></td>
+<td>string, <code>OperatorInput</code></td>
+<td>DUT lookup provider name; built-in <code>OperatorInput</code> echoes SN/ProductCode, <code>Http</code> posts the query to a configured MES/WebAPI</td>
+<td><code>Http</code></td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:LookupTtlSeconds</code></td>
+<td>int, <code>300</code></td>
+<td>Validity of a lookup ticket (clamped 1–86400); single-use</td>
+<td><code>600</code></td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Http:BaseUrl</code></td>
+<td>string, empty</td>
+<td>Required when Provider=<code>Http</code>: absolute http/https upstream base URL; deployment path prefix allowed; no credentials/query/fragment</td>
+<td><code>http://mes-middleware:8080</code></td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Http:LookupPath</code></td>
+<td>string, <code>/api/v1/dut-info/lookups</code></td>
+<td>Upstream query path; must start <code>/</code>, no query/fragment/backslash</td>
+<td><code>/api/v1/dut-info/lookups</code></td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Http:TimeoutSeconds</code></td>
+<td>int, <code>5</code></td>
+<td>One upstream HTTP attempt timeout, integers1–120; independent of ticket TTL</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>Auth:DatabasePath</code></td>
+<td>string, <code>..\\AuthoringApi\\users.bin</code></td>
+<td>Shared accounts DB, relative to Execution API base dir unless rooted; overridden by runtime bridge</td>
+<td><code>&lt;repo&gt;\\output\\runtime\\data\\users.bin</code></td>
+</tr>
+<tr>
+<td><code>Auth:TokenHours</code></td>
+<td>int, <code>8</code></td>
+<td>JWT lifetime</td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>Auth:Issuer</code></td>
+<td>string, <code>CDPT</code></td>
+<td>JWT issuer</td>
+<td><code>CDPT</code></td>
+</tr>
+<tr>
+<td><code>Auth:JwtKey</code> <em>(env; default <code>&quot;&quot;</code>)</em></td>
+<td>string, <strong>required ≥32 bytes</strong></td>
+<td>Shared HS256 secret (must equal Authoring's)</td>
+<td>via <code>Auth__JwtKey</code></td>
+</tr>
+<tr>
+<td><code>Kestrel:Endpoints:Http:Url</code></td>
+<td>string, <code>http://127.0.0.1:5215</code></td>
+<td>Listen URL</td>
+<td><code>http://127.0.0.1:5215</code></td>
+</tr>
+<tr>
+<td><code>Runner:Runtime</code></td>
+<td>string, <code>net8</code></td>
+<td>Runner runtime key for execution</td>
+<td><code>net48</code></td>
+</tr>
+<tr>
+<td><code>Runner:Runtimes:net8</code>, <code>Runner:Runtimes:net48</code></td>
+<td>string, <code>%CDPT_PATH%\\Runner\\net8\\CDPT.Runner.Host.exe</code>, <code>%CDPT_PATH%\\Runner\\net48\\CDPT.Runner.Host.Net48.exe</code></td>
+<td>Runner executables; relative values are tried against API base dir and <code>runner/</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>Runner:Engine</code></td>
+<td>string, <code>opentap</code></td>
+<td>Only <code>opentap</code> implemented</td>
+<td><code>opentap</code></td>
+</tr>
+<tr>
+<td><code>Runner:OpenTapInstallDirectory</code></td>
+<td>string, <code>%TAP_PATH%</code></td>
+<td>OpenTAP install passed to runner</td>
+<td><code>%TAP_PATH%</code></td>
+</tr>
+<tr>
+<td><code>Runner:ArtifactsDirectory</code></td>
+<td>string, <code>%CDPT_PATH%\\Artifacts</code></td>
+<td>Root for per-run artifacts: <code>&lt;root&gt;/&lt;sessionIdN&gt;/&lt;runIdN&gt;</code>; overridden by <code>Runner__ArtifactsDirectory</code></td>
+<td><code>%CDPT_PATH%\\Artifacts</code></td>
+</tr>
+<tr>
+<td><code>Runner:ProcessStartTimeoutSeconds</code></td>
+<td>int, <code>30</code></td>
+<td>Runner startup (<code>runnerReady</code>) timeout</td>
+<td><code>30</code></td>
+</tr>
+<tr>
+<td><code>Runner:AbortTimeoutSeconds</code></td>
+<td>int, <code>15</code></td>
+<td>Abort delivery timeout; on expiry process is killed (min 1)</td>
+<td><code>15</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunTimeoutSeconds</code></td>
+<td>int, <code>3600</code></td>
+<td>Inactivity watchdog (no runner activity for N s → Failed); <code>&lt;=0</code> disables</td>
+<td><code>7200</code></td>
+</tr>
+<tr>
+<td><code>Runner:TestLogDirectory</code></td>
+<td>string, <code>%CDPT_PATH%\\TestLogs</code></td>
+<td>Per-run test log files; overridden by <code>Runner__TestLogDirectory</code></td>
+<td><code>%CDPT_PATH%\\TestLogs</code></td>
+</tr>
+<tr>
+<td><code>Runner:TestLogFileNamePattern</code></td>
+<td>string, <code>{SN}_{Timestamp}.log</code></td>
+<td>Tokens <code>{SN}</code>, <code>{ProductCode}</code>, <code>{RunId}</code>, <code>{SessionId}</code>, <code>{Timestamp}</code>; <code>.log</code> appended if no extension</td>
+<td><code>{SN}_{ProductCode}_{RunId}.log</code></td>
+</tr>
+<tr>
+<td><code>Runner:ArtifactsRetentionDays</code></td>
+<td>int, <code>30</code></td>
+<td>Delete top-level artifact dirs older than this; <code>&lt;=0</code> disables. Service runs at API startup and every 6 h</td>
+<td><code>30</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:TapplanDirectory</code></td>
+<td>string, <code>%TAP_PATH%\\Tapplans</code></td>
+<td>TapPlans searched for operator runs</td>
+<td><code>%TAP_PATH%\\Tapplans</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:ProfileDirectory</code></td>
+<td>string, <code>%TAP_PATH%\\Settings\\Bench</code></td>
+<td>Bench profiles</td>
+<td><code>%TAP_PATH%\\Settings\\Bench</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:PackageDirectory</code></td>
+<td>string, <code>%TAP_PATH%\\Packages\\CDPT</code></td>
+<td>CDPT plugin folder passed to runner</td>
+<td><code>%TAP_PATH%\\Packages\\CDPT</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:PluginDirectories</code></td>
+<td>string[], <code>[&quot;%TAP_PATH%\\Dependencies&quot;]</code></td>
+<td>Extra runner plugin dirs</td>
+<td><code>[&quot;%TAP_PATH%\\Dependencies&quot;]</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:SettingsDirectory</code></td>
+<td>string, <code>%TAP_PATH%\\Settings</code></td>
+<td>OpenTAP ComponentSettings</td>
+<td><code>%TAP_PATH%\\Settings</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:RequireProductCodeInFileName</code></td>
+<td>bool, <code>true</code></td>
+<td>Require product code token in TapPlan file names for catalog matching</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:ProductCodePattern</code></td>
+<td>string, <code>[A-Za-z0-9]+-[A-Za-z0-9]+</code></td>
+<td>Regex for product codes in file names</td>
+<td><code>[A-Z0-9]+-[A-Z0-9]+</code></td>
+</tr>
+<tr>
+<td><code>Cors:AllowedOrigins</code></td>
+<td>string[], <code>[]</code></td>
+<td>Cross-origin browser origins</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>ExecutionLease:GracePeriodSeconds</code></td>
+<td>double, <code>8</code></td>
+<td>Grace before an owner's disconnect aborts the active run</td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Default</code></td>
+<td>string, <code>Information</code></td>
+<td>.NET logging filter</td>
+<td><code>Information</code></td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Microsoft.AspNetCore</code></td>
+<td>string, <code>Warning</code></td>
+<td>ASP.NET filter</td>
+<td><code>Warning</code></td>
+</tr>
+<tr>
+<td><code>AllowedHosts</code></td>
+<td>string, <code>*</code></td>
+<td>Host filtering</td>
+<td><code>*</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>CDPT.Execution.Api/appsettings.Development.json</code>: <code>Logging:LogLevel:Default = Information</code>, <code>Logging:LogLevel:Microsoft.AspNetCore = Warning</code> (same meaning as above).</p>
+<h3 id="sec-11">6.3 Runner Host — <code>CDPT.Runner.Host/appsettings.json</code> (staged to both runner folders)</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type / default</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Runner:ResultDisplay:Default</code></td>
+<td>string, <code>standard-measurement</code></td>
+<td>Default display mode: <code>standard-measurement</code> (standard columns only) or <code>all</code> (every source column). Invalid values fail runner config load</td>
+<td><code>all</code></td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay:Tables</code></td>
+<td>object map, default one rule <code>StandardMeasurement</code></td>
+<td>Per-table rules keyed by native OpenTAP result-table name; <code>StandardMeasurement</code> is the fallback rule for standard measurement tables. Names are case-insensitive; duplicates invalid</td>
+<td><code>&quot;StandardMeasurement&quot;: {...}</code></td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay:Tables:&lt;name&gt;:Columns</code></td>
+<td>array, required ≥1</td>
+<td>Ordered visible columns; each entry <code>{ &quot;Source&quot;: &quot;&lt;native column name&gt;&quot;, &quot;Title&quot;: &quot;&lt;header&gt;&quot; }</code>. <code>Source</code> required/non-empty/unique per rule; <code>Title</code> optional/non-empty (defaults to native name). Comment role is available via <code>Source: &quot;Result comment&quot;</code></td>
+<td><code>{ &quot;Source&quot;: &quot;Result comment&quot;, &quot;Title&quot;: &quot;Comment&quot; }</code></td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay:Tables:&lt;name&gt;:Columns[].Source</code></td>
+<td>string, required</td>
+<td>Native source-column name: <code>Result name</code>, <code>Result value</code>, <code>Lower limit</code>, <code>Higher limit</code>, <code>Result unit</code>, <code>Result verdict</code>, <code>Result comment</code>, or any raw table column</td>
+<td><code>Result value</code></td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay:Tables:&lt;name&gt;:Columns[].Title</code></td>
+<td>string, optional</td>
+<td>Display header; <code>Result comment</code> maps to role Comment and is hidden from the default six</td>
+<td><code>Comment</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:UseConfiguredContext</code></td>
+<td>bool, <code>false</code></td>
+<td>When <code>true</code>, Authoring debug runs parse and use <code>Context</code> as the DUT snapshot; when <code>false</code>, debug runs carry no DUT context (<code>null</code>) and <code>Context</code> stays inert</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:schemaVersion</code></td>
+<td>string, <code>&quot;1.0&quot;</code></td>
+<td>DUT context schema version; must equal <code>DutContextContract.SchemaVersion</code> (<code>1.0</code>)</td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:snapshotId</code></td>
+<td>string, <code>&quot;authoring-debug-default&quot;</code></td>
+<td>Snapshot identity</td>
+<td><code>debug-1</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:serialNumber</code></td>
+<td>string, <code>&quot;DEBUG-SN&quot;</code></td>
+<td>Debug serial number</td>
+<td><code>DEBUG-001</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:productCode</code></td>
+<td>string, <code>&quot;DEBUG&quot;</code></td>
+<td>Debug product code</td>
+<td><code>DEMO-1000</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:source</code></td>
+<td>string, <code>&quot;AuthoringDebugConfig&quot;</code></td>
+<td>Provenance label</td>
+<td><code>AuthoringDebugConfig</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:upstreamRevision</code></td>
+<td>string or null, <code>null</code></td>
+<td>Optional upstream revision</td>
+<td><code>rev-42</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:retrievedAt</code></td>
+<td>ISO-8601 UTC string, <code>2026-12-30T00:00:00Z</code></td>
+<td>Retrieval timestamp</td>
+<td><code>2026-12-31T08:00:00Z</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:attributes</code></td>
+<td>object, 8 sample keys</td>
+<td>Arbitrary string/null/number/bool/object values read by steps through the SDK</td>
+<td><code>{ &quot;LotNo&quot;: &quot;N/A&quot; }</code></td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:attributes:LotNo</code>, <code>:StationType</code>, <code>:TesterId</code>, <code>:ProductRevision</code>, <code>:WorkOrderNo</code>, <code>:SwVersion</code>, <code>:SlotId</code>, <code>:Comment</code></td>
+<td>string samples: <code>N/A</code>, <code>Debug</code>, <code>DEBUG</code>, <code>N/A</code>, <code>N/A</code>, <code>N/A</code>, <code>N/A</code>, <code>Authoring debug</code></td>
+<td>Sample debug attributes only; not interpreted by the runner or written anywhere</td>
+<td><code>&quot;LotNo&quot;: &quot;LOT-7&quot;</code></td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Default</code></td>
+<td>string, <code>Information</code></td>
+<td>Runner .NET logging filter</td>
+<td><code>Warning</code></td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Microsoft.Hosting.Lifetime</code></td>
+<td>string, <code>Information</code></td>
+<td>Lifetime category filter</td>
+<td><code>Warning</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>CDPT.Runner.Host/appsettings.Development.json</code>: <code>Logging:LogLevel:Default = Information</code>, <code>Logging:LogLevel:Microsoft.Hosting.Lifetime = Information</code>.</p>
+<p>The Runner uses the current run-context options only: each Execution run receives its immutable DUT snapshot in the run command, while Authoring Debug is configured under <code>RunContext:AuthoringDebug</code>. Context data is carried as documented run parameters and result metadata.</p>
+<h3 id="sec-12">6.4 Complete example JSON</h3>
+<p><code>CDPT.Authoring.Api/appsettings.json</code> (merged; runtime overrides supplied by env):</p>
+<pre><code class="language-json">{
+  &quot;OpenTapPaths&quot;: { &quot;TapPath&quot;: &quot;%TAP_PATH%&quot;, &quot;CdptPath&quot;: &quot;%CDPT_PATH%&quot; },
+  &quot;Kestrel&quot;: { &quot;Endpoints&quot;: { &quot;Http&quot;: { &quot;Url&quot;: &quot;http://127.0.0.1:5225&quot; } } },
+  &quot;AuthoringPaths&quot;: { &quot;TapplanDirectory&quot;: &quot;%TAP_PATH%\\Tapplans&quot;, &quot;ProfileDirectory&quot;: &quot;%TAP_PATH%\\Settings\\Bench&quot;, &quot;PackageDirectory&quot;: &quot;%TAP_PATH%\\Packages\\CDPT&quot;, &quot;PluginDirectories&quot;: [ &quot;%TAP_PATH%\\Dependencies&quot; ], &quot;SettingsDirectory&quot;: &quot;%TAP_PATH%\\Settings&quot;, &quot;FilePathRoots&quot;: [ &quot;%TAP_PATH%&quot; ] },
+  &quot;AuthoringRunner&quot;: { &quot;Runtime&quot;: &quot;net8&quot;, &quot;Engine&quot;: &quot;opentap&quot;, &quot;OpenTapInstallDirectory&quot;: &quot;%TAP_PATH%&quot;, &quot;ProcessStartTimeoutSeconds&quot;: 60, &quot;CommandTimeoutSeconds&quot;: 60, &quot;Runtimes&quot;: { &quot;net8&quot;: &quot;%CDPT_PATH%\\Runner\\net8\\CDPT.Runner.Host.exe&quot;, &quot;net48&quot;: &quot;%CDPT_PATH%\\Runner\\net48\\CDPT.Runner.Host.Net48.exe&quot; } },
+  &quot;Auth&quot;: { &quot;DatabasePath&quot;: &quot;users.bin&quot;, &quot;TokenHours&quot;: 8, &quot;Issuer&quot;: &quot;CDPT&quot; },
+  &quot;Cors&quot;: { &quot;AllowedOrigins&quot;: [] },
+  &quot;Logging&quot;: { &quot;LogLevel&quot;: { &quot;Default&quot;: &quot;Information&quot;, &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot; } },
+  &quot;AllowedHosts&quot;: &quot;*&quot;
+}
+</code></pre>
+<p><code>CDPT.Execution.Api/appsettings.json</code> (merged):</p>
+<pre><code class="language-json">{
+  &quot;OpenTapPaths&quot;: { &quot;TapPath&quot;: &quot;%TAP_PATH%&quot;, &quot;CdptPath&quot;: &quot;%CDPT_PATH%&quot; },
+  &quot;Execution&quot;: { &quot;AccessMode&quot;: &quot;RemoteAuthenticated&quot;, &quot;DutInfo&quot;: { &quot;Provider&quot;: &quot;OperatorInput&quot;, &quot;LookupTtlSeconds&quot;: 300 } },
+  &quot;Auth&quot;: { &quot;DatabasePath&quot;: &quot;..\\AuthoringApi\\users.bin&quot;, &quot;TokenHours&quot;: 8, &quot;Issuer&quot;: &quot;CDPT&quot; },
+  &quot;Kestrel&quot;: { &quot;Endpoints&quot;: { &quot;Http&quot;: { &quot;Url&quot;: &quot;http://127.0.0.1:5215&quot; } } },
+  &quot;Runner&quot;: { &quot;Runtime&quot;: &quot;net8&quot;, &quot;Engine&quot;: &quot;opentap&quot;, &quot;OpenTapInstallDirectory&quot;: &quot;%TAP_PATH%&quot;, &quot;Runtimes&quot;: { &quot;net8&quot;: &quot;%CDPT_PATH%\\Runner\\net8\\CDPT.Runner.Host.exe&quot;, &quot;net48&quot;: &quot;%CDPT_PATH%\\Runner\\net48\\CDPT.Runner.Host.Net48.exe&quot; }, &quot;ArtifactsDirectory&quot;: &quot;%CDPT_PATH%\\Artifacts&quot;, &quot;ProcessStartTimeoutSeconds&quot;: 30, &quot;AbortTimeoutSeconds&quot;: 15, &quot;RunTimeoutSeconds&quot;: 3600, &quot;ArtifactsRetentionDays&quot;: 30, &quot;TestLogDirectory&quot;: &quot;%CDPT_PATH%\\TestLogs&quot;, &quot;TestLogFileNamePattern&quot;: &quot;{SN}_{Timestamp}.log&quot; },
+  &quot;ExecutionPaths&quot;: { &quot;TapplanDirectory&quot;: &quot;%TAP_PATH%\\Tapplans&quot;, &quot;ProfileDirectory&quot;: &quot;%TAP_PATH%\\Settings\\Bench&quot;, &quot;PackageDirectory&quot;: &quot;%TAP_PATH%\\Packages\\CDPT&quot;, &quot;PluginDirectories&quot;: [ &quot;%TAP_PATH%\\Dependencies&quot; ], &quot;SettingsDirectory&quot;: &quot;%TAP_PATH%\\Settings&quot;, &quot;RequireProductCodeInFileName&quot;: true, &quot;ProductCodePattern&quot;: &quot;[A-Za-z0-9]+-[A-Za-z0-9]+&quot; },
+  &quot;Cors&quot;: { &quot;AllowedOrigins&quot;: [] },
+  &quot;ExecutionLease&quot;: { &quot;GracePeriodSeconds&quot;: 8 },
+  &quot;Logging&quot;: { &quot;LogLevel&quot;: { &quot;Default&quot;: &quot;Information&quot;, &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot; } },
+  &quot;AllowedHosts&quot;: &quot;*&quot;
+}
+</code></pre>
+<p><code>CDPT.Runner.Host/appsettings.json</code> (merged, shortened by <code>...</code> only for the six extra sample attributes):</p>
+<pre><code class="language-json">{
+  &quot;Runner&quot;: {
+    &quot;ResultDisplay&quot;: {
+      &quot;Default&quot;: &quot;standard-measurement&quot;,
+      &quot;Tables&quot;: { &quot;StandardMeasurement&quot;: { &quot;Columns&quot;: [
+        { &quot;Source&quot;: &quot;Result name&quot;, &quot;Title&quot;: &quot;Result Name&quot; }, { &quot;Source&quot;: &quot;Result value&quot;, &quot;Title&quot;: &quot;Result&quot; },
+        { &quot;Source&quot;: &quot;Lower limit&quot;, &quot;Title&quot;: &quot;Low&quot; }, { &quot;Source&quot;: &quot;Higher limit&quot;, &quot;Title&quot;: &quot;High&quot; },
+        { &quot;Source&quot;: &quot;Result unit&quot;, &quot;Title&quot;: &quot;Unit&quot; }, { &quot;Source&quot;: &quot;Result verdict&quot;, &quot;Title&quot;: &quot;Verdict&quot; }
+      ] } }
+    },
+    &quot;RunContext&quot;: { &quot;AuthoringDebug&quot;: {
+      &quot;UseConfiguredContext&quot;: false,
+      &quot;Context&quot;: {
+        &quot;schemaVersion&quot;: &quot;1.0&quot;, &quot;snapshotId&quot;: &quot;authoring-debug-default&quot;, &quot;serialNumber&quot;: &quot;DEBUG-SN&quot;,
+        &quot;productCode&quot;: &quot;DEBUG&quot;, &quot;source&quot;: &quot;AuthoringDebugConfig&quot;, &quot;upstreamRevision&quot;: null,
+        &quot;retrievedAt&quot;: &quot;2026-12-30T00:00:00Z&quot;,
+        &quot;attributes&quot;: { &quot;LotNo&quot;: &quot;N/A&quot;, &quot;StationType&quot;: &quot;Debug&quot;, &quot;TesterId&quot;: &quot;DEBUG&quot;, &quot;ProductRevision&quot;: &quot;N/A&quot;,
+          &quot;WorkOrderNo&quot;: &quot;N/A&quot;, &quot;SwVersion&quot;: &quot;N/A&quot;, &quot;SlotId&quot;: &quot;N/A&quot;, &quot;Comment&quot;: &quot;Authoring debug&quot; }
+      }
+    } }
+  },
+  &quot;Logging&quot;: { &quot;LogLevel&quot;: { &quot;Default&quot;: &quot;Information&quot;, &quot;Microsoft.Hosting.Lifetime&quot;: &quot;Information&quot; } }
+}
+</code></pre>
+<h2 id="sec-13">7. Runner runtimes (net8 / net48) and run parameters</h2>
+<ul>
+<li><code>Runner:Runtime</code> / <code>AuthoringRunner:Runtime</code> select the key from the matching <code>Runtimes</code> map. The API always stays on .NET 8; only the child Runner executable changes. Both runners speak the same line-delimited JSON protocol on stdin/stdout and load OpenTAP plugins; choose the runtime whose TFM matches the test library that hosts the plan's steps (legacy net48 libraries need <code>net48</code>). A mismatched library is not loaded and the plan fails to resolve its steps.</li>
+<li>Each Execution run starts a <strong>fresh Runner process</strong> (<code>--session</code>, <code>--engine</code>, <code>--opentap-dir</code>, <code>--test-log-dir</code>, <code>--test-log-pattern</code>, <code>--tapplan-dir</code>, <code>--plugin-dir</code> for the package directory and every configured plugin directory) and destroys it after the terminal state. The Runner resolves the executable from <code>Runtimes:&lt;Runtime&gt;</code> (absolute, or API base dir / <code>runner/</code> relative, with <code>%VAR%</code> expansion) and reports <code>CDPT.Runner.Host was not found...</code> with tried paths when missing.</li>
+<li>The <code>run</code> command JSON carries <code>runId</code>, <code>planPath</code>, <code>profileName</code>, <code>dutContext</code> (immutable snapshot: <code>schemaVersion</code>, <code>snapshotId</code>, <code>serialNumber</code>, <code>productCode</code>, <code>source</code>, <code>upstreamRevision</code>, <code>retrievedAt</code>, <code>attributes</code>), <code>showLogs</code>, <code>minimumLogLevel</code>, <code>artifactsDirectory</code> (<code>&lt;root&gt;/&lt;sessionIdN&gt;/&lt;runIdN&gt;</code>) and optional <code>selectedSteps</code>. The Runner validates schema <code>1.0</code>, SN/ProductCode presence and path scope before loading the plan.</li>
+<li>The engine activates the Bench profile, loads the TapPlan, applies step selection, attaches listeners, executes <code>plan.ExecuteAsync(listeners, metadata, null, cancellationToken)</code> and maps OpenTAP verdicts: Pass→Completed/Pass, Fail→Failed/Fail, Aborted→Terminated/Abort, Error→Terminated/Abort, Inconclusive/other→Completed/Inconclusive. Cancellation yields Terminated/Abort.</li>
+<li>DUT context reaches steps as in-memory run data: <code>RunContextApplier</code> sets TestPlanRun parameters <code>CDPT.DutContext</code> (JSON snapshot), <code>CDPT.SerialNumber</code>, <code>CDPT.ProductCode</code>, and adds result metadata <code>SerialNumber</code>/<code>ProductCode</code> under group <code>CDPT</code>. Steps read them through <code>RunDutContext.For(PlanRun)</code> from the SDK. These run parameters and result metadata are the only persistence for the snapshot.</li>
+</ul>
+<h2 id="sec-14">8. Authentication, JWT and access control</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Current behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accounts</td>
+<td>Shared SQLite <code>users.bin</code>: <code>users(username TEXT PRIMARY KEY COLLATE NOCASE, password_hash, salt, role, created_at)</code>. PBKDF2-SHA256, 120 000 iterations, 32-byte hash, 16-byte random salt, Base64, fixed-time compare</td>
+</tr>
+<tr>
+<td>Provisioning</td>
+<td>No user CRUD API and no default credentials in code. Create users offline in the DB (e.g. SQLite tool + PBKDF2 helper per the schema) or seed via an existing DB; replacement of the DB file replaces the accounts</td>
+</tr>
+<tr>
+<td>Login</td>
+<td><code>POST /api/v1/auth/login</code> on Authoring API (<code>api/v1/auth</code>, also <code>api/v1/execution/access/login</code> on Execution API) with <code>{username,password}</code>; Invalid → <code>401 {&quot;error&quot;:&quot;Invalid username or password.&quot;}</code></td>
+</tr>
+<tr>
+<td>Token</td>
+<td>HS256 JWT via <code>CdptTokens.Issue(username, role, key, issuer, audience, hours, out expires)</code>; claims: subject/name (<code>Username</code>), role, audience <code>cdpt-authoring</code> or <code>cdpt-execution</code>, issuer <code>CDPT</code>, expiry <code>TokenHours</code> (default 8); <code>MapInboundClaims=false</code>, clock skew 1 min. Key = <code>Auth:JwtKey</code> (≥32 bytes). Both APIs share key, issuer and account DB, but each validates only its own audience, so a Development sign-in token is not accepted by Execution and vice versa; sign in once per surface</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td><code>Authorization: Bearer &lt;token&gt;</code> for HTTP; <code>access_token</code> query string accepted by SignalR only for <code>/hubs*</code> paths. Browser stores token in <code>sessionStorage</code> per tab</td>
+</tr>
+<tr>
+<td>Authoring API authorization</td>
+<td>Controllers use <code>[Authorize]</code> plus <code>[AllowAnonymous]</code> on login. Although role policies exist, Authoring endpoints do not enforce a specific role — any valid account can author/debug</td>
+</tr>
+<tr>
+<td>Execution API authorization</td>
+<td>Sessions and DUT/settings endpoints use <code>[Authorize(Policy = &quot;ExecutionOperator&quot;)]</code>; the authenticated principal name must own the session (owner subject recorded on session creation) or the call is forbidden. Run/session mutations require the operator role</td>
+</tr>
+<tr>
+<td>Access modes</td>
+<td><code>RemoteAuthenticated</code>: requires account sign-in. <code>LocalTrusted</code>: API only accepts loopback requests and issues a per-session owner capability (<code>OwnerToken</code>, returned once to the creating page, stored server-side only as a hash); no login UI. <code>run.ps1</code> defaults to <code>RemoteAuthenticated</code></td>
+</tr>
+<tr>
+<td>Hub access</td>
+<td>SignalR hubs require authentication in Remote mode; Local mode claims <code>ClaimLease</code> using the hashed owner token bound to connection + generation; the frontend also sends <code>X-CDPT-Local-Request: 1</code></td>
+</tr>
+<tr>
+<td>Signing-key rotation</td>
+<td>Stop APIs, replace <code>Auth.JwtKey</code> in <code>output/runtime/appsettings.Local.json</code> (≥32 chars), restart; all existing tokens become invalid and users sign in again</td>
+</tr>
+<tr>
+<td>Size limits</td>
+<td><code>[RequestSizeLimit(10MB)]</code> on plan XML/create endpoints; JWT key validated at startup</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-15">9. Ports, URLs and deployment topology</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execution API local</td>
+<td><code>http://127.0.0.1:5215</code> — <code>/health</code>, <code>/api/v1/execution/access</code>, <code>/api/v1/catalog/{profiles,plans}</code>, <code>/api/v1/settings*</code>, <code>/api/v1/dut-info/lookups</code>, <code>/api/v1/sessions*</code>, <code>/hubs/execution</code>, <code>/hubs/execution/events</code>, <code>/hubs/execution/results</code>, <code>/hubs/execution/logs</code></td>
+</tr>
+<tr>
+<td>Authoring API local</td>
+<td><code>http://127.0.0.1:5225</code> — <code>/health</code>, <code>/api/v1/auth/login</code>, <code>/api/v1/authoring/*</code> (sessions, settings, bench profiles, components, files, plans, steps, parameters, input-output, annotations, profiles, debug, events)</td>
+</tr>
+<tr>
+<td>Frontend server</td>
+<td><code>http://127.0.0.1:5173</code> — static SPA; proxies <code>/execution-api/*</code> → <code>CDPT_EXECUTION_API</code> (default <code>http://127.0.0.1:5215</code>) and <code>/authoring-api/*</code> → <code>CDPT_AUTHORING_API</code> (default <code>http://127.0.0.1:5225</code>), incl. WebSocket upgrades; <code>/health</code> on the SPA server</td>
+</tr>
+</tbody>
+</table>
+<p>Production topology: browser → HTTPS reverse proxy / <code>cdptServer.mjs</code> → static SPA + proxied API paths. The APIs bind to loopback by default; publish them only behind the reverse proxy (TLS termination, authentication policy, request-size limits). If the SPA is served from a different origin than the APIs, set <code>Cors:AllowedOrigins</code> on the APIs and build the frontend with absolute <code>VITE_EXECUTION_API_BASE_URL</code> / <code>VITE_AUTHORING_API_BASE_URL</code> (or <code>build.ps1 -ExecutionApiBaseUrl/-AuthoringApiBaseUrl</code>). In that case the built SPA must itself tolerate cross-origin SignalR (CORS with credentials and WebSockets). API endpoints are baked into the SPA; there is no in-UI endpoint editor. The <code>/hubs</code> paths must be reachable through the proxy with WebSocket support (fallback is polling snapshot/status/results/logs).</p>
+<h2 id="sec-16">10. Execution data, artifacts and retention</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Owner / location</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accounts</td>
+<td><code>output/runtime/data/users.bin</code></td>
+<td>SQLite, shared by both APIs, not in repo</td>
+</tr>
+<tr>
+<td>DUT lookup tickets</td>
+<td>Execution API memory</td>
+<td>Single-use, expiring (<code>LookupTtlSeconds</code>); consumed by run start; after binding only identity is kept and the full snapshot lives only in the active run</td>
+</tr>
+<tr>
+<td>Sessions / runs / events / logs</td>
+<td>Execution API memory</td>
+<td>Lost on API restart; sessions removed on explicit delete; run history not persisted</td>
+</tr>
+<tr>
+<td>Run artifacts</td>
+<td><code>&lt;Runner:ArtifactsDirectory&gt;/&lt;sessionIdN&gt;/&lt;runIdN&gt;</code></td>
+<td>Created per run; top-level dirs older than <code>ArtifactsRetentionDays</code> removed at startup and every 6 h (by last write time); <code>&lt;=0</code> disables</td>
+</tr>
+<tr>
+<td>Test logs</td>
+<td><code>&lt;Runner:TestLogDirectory&gt;/&lt;pattern&gt;</code></td>
+<td>One detailed OpenTAP test log per run; name tokens expanded; <code>.log</code> appended if absent</td>
+</tr>
+<tr>
+<td>Application logs</td>
+<td><code>output/runtime/logs/*</code></td>
+<td>NLog files + per-process stdout/stderr logs</td>
+</tr>
+<tr>
+<td>TapPlans / Settings / Bench profiles / packages</td>
+<td><code>TAP_PATH</code> (<code>Tapplans</code>, <code>Settings</code>, <code>Packages/CDPT</code>, <code>Dependencies</code>)</td>
+<td>Native OpenTAP files; shared between authoring and execution</td>
+</tr>
+<tr>
+<td>NuGet packages</td>
+<td><code>output/nuget</code></td>
+<td>Built per version; restore as a local feed for test libraries</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-17">11. Result display configuration</h2>
+<p>The Runner controls how Execution and Authoring measure result tables are displayed; the display never changes source measurements or verdicts.</p>
+<ul>
+<li><strong>Default mode</strong> (<code>Runner:ResultDisplay:Default</code>): <code>standard-measurement</code> shows only standard measurement columns for standard measurement tables; <code>all</code> shows every source column. Any other value is rejected at runner config load (<code>Runner:ResultDisplay configuration is invalid...</code>).</li>
+<li><strong>Rule selection</strong> per published table: exact native table-name rule (case-insensitive) first; otherwise, if the table is a standard measurement table (has <code>Result name</code> + <code>Result value</code>), rule key <code>StandardMeasurement</code>; if a rule lists sources absent from the table, those columns are skipped with a warning; if a rule matches none of the table's columns the projector falls back to all source columns with a warning. Non-standard tables without a rule show all columns.</li>
+<li><strong>Standard source roles</strong>: <code>Result name</code> (Name / title &quot;Result Name&quot;), <code>Result value</code> (Value / &quot;Result&quot;), <code>Lower limit</code> (LowerLimit / &quot;Low&quot;), <code>Higher limit</code> (UpperLimit / &quot;High&quot;), <code>Result unit</code> (Unit / &quot;Unit&quot;), <code>Result verdict</code> (Verdict / &quot;Verdict&quot;), <code>Result comment</code> (Comment / &quot;Comment&quot;). Built-in default (when no <code>StandardMeasurement</code> rule exists): Result Name, Result, Low, High, Unit, Verdict.</li>
+<li><strong>Renderer</strong>: the result snapshot carries a renderer (<code>Measurement</code> for standard measurement tables, <code>Table</code> otherwise) plus <code>display</code> columns and rows. The SPA renders whatever columns/rows arrive (generic result table); it no longer hardcodes measurement table columns.</li>
+<li><strong>Initial headers</strong>: before a run publishes results, the Execution page shows the runner-derived default columns exposed through <code>GET /api/v1/settings</code> (<code>resultDisplay</code>: default mode + default columns computed from the <code>StandardMeasurement</code> rule or built-in default; empty for <code>all</code>).</li>
+<li><strong>Example custom rule</strong>:</li>
+</ul>
+<pre><code class="language-json">&quot;Runner&quot;: {
+  &quot;ResultDisplay&quot;: {
+    &quot;Default&quot;: &quot;standard-measurement&quot;,
+    &quot;Tables&quot;: {
+      &quot;MyFixtureTable&quot;: {
+        &quot;Columns&quot;: [
+          { &quot;Source&quot;: &quot;Result name&quot;, &quot;Title&quot;: &quot;Measurement&quot; },
+          { &quot;Source&quot;: &quot;Result value&quot;, &quot;Title&quot;: &quot;Measured&quot; },
+          { &quot;Source&quot;: &quot;Result unit&quot; },
+          { &quot;Source&quot;: &quot;Result verdict&quot;, &quot;Title&quot;: &quot;Verdict&quot; }
+        ]
+      }
+    }
+  }
+}
+</code></pre>
+<ul>
+<li><strong>Where to edit</strong>: staged <code>output/backend/Runner/net8/appsettings.json</code> (and <code>net48</code> if used) for a local deployment, or the source file before <code>build.ps1</code>. Each run spawns a new Runner process, so staged edits take effect on the next run; Authoring debug runner processes are spawned per debug session. Invalid JSON/values make new runner processes fail with a configuration error (check <code>output/runtime/logs/runner</code>).</li>
+<li><strong>Repeat display preference</strong>: “show last cycle only” is a browser-local preference of the SPA (not a backend key); backend result events always carry every cycle.</li>
+</ul>
+<h2 id="sec-18">12. Logging (NLog and .NET)</h2>
+<p>Each component has its own <code>nlog.config</code> (Runner, Execution API, Authoring API siblings) sharing the schema: targets write <code>${var:logDir}/&lt;name&gt;-${shortdate}.log</code> plus archives in <code>${var:logDir}/archive/&lt;name&gt;-{#}.log</code>; <code>archiveAboveSize</code> 2,097,152 bytes; <code>archiveEvery=&quot;Day&quot;</code>; <code>archiveNumbering=&quot;Sequence&quot;</code>; <code>maxArchiveFiles=10</code>; <code>concurrentWrites=true</code>; <code>keepFileOpen=false</code>; UTF-8; layout <code>${longdate}|${level:uppercase=true}|${logger}|${message} ${exception:format=tostring}</code>; <code>autoReload=false</code> (restart to pick up edits). Rules write categories <code>CDPT.Business.*</code>→<code>business</code>, <code>CDPT.Request.*</code>→<code>request</code>, <code>CDPT.External.*</code>→<code>external</code>, <code>CDPT.Exception.*</code>→<code>exception</code> (Error+), <code>CDPT.Debug.*</code>→<code>debug</code> (Debug+), and <code>*</code> Error+→<code>exception</code>.</p>
+<p>Staged log directories (rewritten by <code>build-backend.ps1</code>): Authoring API <code>output/runtime/logs/authoring</code>, Execution API <code>output/runtime/logs/execution</code>, both Runners <code>output/runtime/logs/runner</code>. Process-level stdout/stderr from <code>run.ps1</code>: <code>output/runtime/logs/{execution,authoring,frontend}-process.log</code> and <code>.err</code>. .NET <code>Logging:LogLevel</code> filters only the Microsoft logging pipeline; NLog file levels are controlled by the rules above. The SPA has no server log configuration; its run-log visibility/level is a browser preference that also becomes the run's <code>showLogs</code> / <code>minimumLogLevel</code>.</p>
+<h2 id="sec-19">13. DUT context SDK and NuGet feed</h2>
+<ul>
+<li>Build produces <code>CDPT.DutContext.Contracts.&lt;version&gt;.nupkg</code> and <code>CDPT.DutContext.Sdk.&lt;version&gt;.nupkg</code> in <code>output/nuget</code>; add that folder as a NuGet source (e.g. <code>dotnet nuget add source &lt;repo&gt;\output\nuget -n CDPT-local</code>) and reference <code>CDPT.DutContext.Sdk</code> version <code>0.0.1-alpha.1</code>. For a private feed, push both packages to your NuGet server instead.</li>
+<li>The SDK targets net8 and net48 test libraries, restores matching <code>CDPT.DutContext.Contracts</code> and OpenTAP build assets, and contains no <code>OpenTAP.dll</code> runtime copy. Both DLLs are also deployed beside each runner by the build script.</li>
+<li>API: <code>DutContextValueException</code>; <code>RunDutContext.For(TestPlanRun)</code> throws when no context/malformed JSON/unsupported schema; properties <code>SerialNumber</code>, <code>ProductCode</code>, <code>SnapshotId</code>, <code>SchemaVersion</code>, <code>Source</code>, <code>UpstreamRevision</code>, <code>RetrievedAt</code>, <code>Attributes</code>; <code>Required&lt;T&gt;(name)</code> / <code>RequiredString(name)</code> (missing → “Required DUT context property '…' is missing.”, null → “… is null.”, incompatible → “DUT context property '…' is not compatible with …”); <code>Optional&lt;T&gt;(name)</code>; <code>TryGet&lt;T&gt;(name, out T? value)</code> returning false for absent/blank values and throwing on type mismatch.</li>
+</ul>
+<pre><code class="language-csharp">var dut = RunDutContext.For(PlanRun);
+var serial = dut.SerialNumber;
+var lot = dut.Optional&lt;string&gt;(&quot;LotNo&quot;);
+</code></pre>
+<ul>
+<li>The snapshot is immutable and read-only. It is never written back into DUT resources, ComponentSettings or the provider response. Schema compatibility is governed by <code>DutContextContract.SchemaVersion</code> (<code>1.0</code>), independent of the package version.</li>
+</ul>
+<h2 id="sec-20">14. Optional Test Library plugin</h2>
+<p>The platform ships no test-step library of its own and starts without one. A Test Library is an optional OpenTAP plugin/package (e.g. your <code>CDPT.Test.*</code> assembly or an OpenTAP-installed package) that provides TestSteps for TapPlans. Deploy it where the Runner scans plugins: <code>Packages/CDPT</code> (<code>PackageDirectory</code>, recursively) and <code>Dependencies</code> (<code>PluginDirectories</code>) under <code>TAP_PATH</code>, or another configured <code>PluginDirectories</code> entry; install/verify it with OpenTAP tooling for the chosen runtime. The Runner adds the package directory and configured plugin directories (and their subdirectories) to the OpenTAP plugin search before loading plugins/steps. If the library is absent, the platform UI/APIs still start and plans using other steps still work; plans referencing steps/types from the missing library fail to load or resolve those steps (the UI surfaces plan step issues). Libraries that read DUT data reference the SDK package above.</p>
+<h2 id="sec-21">15. Operations: backup, upgrade, recovery</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backup</td>
+<td>Copy <code>TAP_PATH</code> (<code>Tapplans</code>, <code>Settings</code>, <code>Packages/CDPT</code>, <code>Dependencies</code>), <code>output/runtime/data/users.bin</code>, <code>output/runtime/appsettings.Local.json</code> (secret), and important <code>artifacts/</code>/<code>testlogs/</code>. Run history lives in API memory and is not backed up</td>
+</tr>
+<tr>
+<td>Restore</td>
+<td>Stop with <code>script\run.ps1 -Stop</code>; restore those directories keeping paths consistent; start with compatible <code>-Mode</code>/ports/<code>-TapPath</code></td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Back up; replace build outputs (<code>build.ps1</code>); keep <code>output/runtime</code> state; for SDK version changes update test library package references; migrations are one-time for accounts only</td>
+</tr>
+<tr>
+<td>Change runner runtime</td>
+<td>Edit <code>Runner:Runtime</code> (Execution) and/or <code>AuthoringRunner:Runtime</code> (Authoring) to <code>net48</code>/<code>net8</code>; confirm the corresponding <code>Runtimes:&lt;key&gt;</code> executable exists and library TFM matches; restart the API</td>
+</tr>
+<tr>
+<td>Clean run state</td>
+<td><code>run.ps1 -Stop</code>; optionally delete <code>output/runtime/data/users.bin</code> (accounts lost), <code>artifacts/</code>, <code>testlogs/</code>, and <code>appsettings.Local.json</code> (regenerates a new JWT key, invalidating tokens)</td>
+</tr>
+<tr>
+<td>API crash</td>
+<td>In-memory sessions/runs are lost; plan files, accounts, artifacts and test logs persist. Operators must reload the page and start a new test</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-22">16. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause / action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Build output is missing: ...</code></td>
+<td>Run <code>script\build.ps1</code> first (correct <code>-Target</code>/output dirs)</td>
+</tr>
+<tr>
+<td><code>TAP_PATH is not an OpenTAP installation</code></td>
+<td>Pass <code>-TapPath</code> or set <code>TAP_PATH</code> to the folder containing <code>OpenTap.dll</code></td>
+</tr>
+<tr>
+<td><code>dotnet</code>/<code>node</code> not found</td>
+<td>Install on PATH; <code>run.ps1</code> checks both</td>
+</tr>
+<tr>
+<td>Startup times out at <code>/health</code></td>
+<td>Inspect <code>output/runtime/logs/{name}-process.log(.err)</code>; port in use by unrelated process (<code>run.ps1</code> only stops recorded PIDs) or bad config</td>
+</tr>
+<tr>
+<td>401 from API after restart</td>
+<td>Runtime JWT key changed/removed — sign in again; ensure <code>output/runtime/appsettings.Local.json</code> has <code>Auth.JwtKey</code> ≥32 chars and both APIs share it</td>
+</tr>
+<tr>
+<td><code>CDPT.Runner.Host was not found. Configured path: '...'</code></td>
+<td>Wrong <code>Runner:Runtimes:&lt;Runtime&gt;</code> or runtime not built; rebuild or fix path</td>
+</tr>
+<tr>
+<td>Runner fails with <code>Unknown runner argument</code> / missing <code>--session</code></td>
+<td>Bridge/runner command mismatch or wrong executable; use built runner and correct Runtime</td>
+</tr>
+<tr>
+<td><code>The selected test steps do not exist in this TapPlan.</code></td>
+<td>Step selection refers to absent step ids/paths; re-select steps</td>
+</tr>
+<tr>
+<td><code>Run command is missing the DUT context snapshot.</code> / <code>Unsupported DUT context schemaVersion</code></td>
+<td>Bridge sent no/invalid context; check API/runner versions agree on schema <code>1.0</code></td>
+</tr>
+<tr>
+<td>Results show unexpected columns</td>
+<td>Check <code>Runner:ResultDisplay</code>; fallback warnings (“showing all source columns”) appear when a rule has no matching columns. Invalid config surfaces when starting a run (logs under <code>output/runtime/logs/runner</code>)</td>
+</tr>
+<tr>
+<td>DUT lookup 404/409/410 (<code>dut_lookup_expired</code>, <code>dut_lookup_bound</code>…)</td>
+<td>Lookup TTL elapsed or already consumed: query DUT information again in the Start dialog</td>
+</tr>
+<tr>
+<td>Provider error 503 <code>dut_provider_unavailable</code></td>
+<td><code>Execution:DutInfo:Provider</code> names an unknown provider, or built-in Http cannot reach/times out/gets non-2xx; check Http BaseUrl, network, TimeoutSeconds and upstream status</td>
+</tr>
+<tr>
+<td>Provider error 502 <code>dut_provider_invalid_response</code></td>
+<td>Built-in Http upstream returned bad/oversized JSON, invalid snapshot fields or did not echo SN/ProductCode; inspect MES/WebAPI response contract</td>
+</tr>
+<tr>
+<td><code>Run timed out after N s without runner activity.</code></td>
+<td>Runner hung/inactive beyond <code>Runner:RunTimeoutSeconds</code>; process is terminated and run fails — inspect test log/runner logs</td>
+</tr>
+<tr>
+<td>Abort timeout</td>
+<td>Runner did not acknowledge abort within <code>Runner:AbortTimeoutSeconds</code>; process is killed and run ends Terminated/Abort</td>
+</tr>
+<tr>
+<td>Plans not found for product code</td>
+<td>Product code must match plan metadata/file naming; check <code>RequireProductCodeInFileName</code>, <code>ProductCodePattern</code>, and that plan files are under <code>ExecutionPaths:TapplanDirectory</code></td>
+</tr>
+<tr>
+<td>NLog files not appearing where expected</td>
+<td><code>nlog.config</code> <code>logDir</code> is staged by build; check the staged file and that the process account can write <code>output/runtime/logs/*</code></td>
+</tr>
+<tr>
+<td>Authoring login fails for all accounts</td>
+<td><code>users.bin</code> path (runtime bridge), PBKDF2/SHA-256 hash format, or file missing/permissions; users are managed outside the app</td>
+</tr>
+<tr>
+<td>Development mode in SPA missing</td>
+<td>SPA built with <code>VITE_APP_MODE=production</code>; rebuild with <code>-Mode multi</code> or <code>development</code></td>
+</tr>
+<tr>
+<td>Frontend reports <code>Cannot reach the execution backend</code> / network errors</td>
+<td>API unreachable at <code>/execution-api</code> or <code>/authoring-api</code>; verify proxy targets <code>CDPT_EXECUTION_API</code>/<code>CDPT_AUTHORING_API</code> and hub WebSocket support</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-23">17. Verification</h2>
+<p>Automated (from the repo root or <code>CDPT.Frontend</code>):</p>
+<pre><code class="language-powershell">dotnet test CDPT.Backend\CDPT.Backend.sln -c Release          # backend: Authoring/Execution unit+integration, Contracts tests
+cd CDPT.Frontend
+npm run type-check ; npm run test:unit ; npm run test:browser  # SPA types, node:test units, Playwright operator workflow
+</code></pre>
+<p>Manual backend checklist after deployment:</p>
+<ol>
+<li><code>Invoke-WebRequest http://127.0.0.1:5215/health</code> and <code>http://127.0.0.1:5225/health</code> (and frontend <code>/health</code>) return 200; process logs show no errors.</li>
+<li><code>POST /api/v1/auth/login</code> with a valid account returns <code>{token,username,expiresAt}</code>; invalid password returns 401 <code>Invalid username or password.</code></li>
+<li>Execution <code>GET /api/v1/execution/access</code> matches the configured <code>AccessMode</code>; in <code>RemoteAuthenticated</code>, unauthenticated <code>/api/v1/catalog/profiles</code> is rejected.</li>
+<li><code>POST /api/v1/dut-info/lookups</code> with a serial number and product code returns a lookup id, expiry and snapshot; reusing a bound/expired lookup returns 409/410/404 as documented.</li>
+<li>Start a run in the SPA with a demo plan; confirm <code>output/runtime/logs/runner</code> activity, a test log under <code>testlogs/</code>, artifacts under <code>artifacts/&lt;session&gt;/&lt;run&gt;/</code>, streamed step results and a terminal run state; stop/abort returns Terminated/Abort even when the runner must be killed.</li>
+<li>Edit <code>Runner:ResultDisplay:Tables</code> in the staged runner <code>appsettings.json</code>, start another run, and confirm the Results headers follow the rule (and <code>Default: &quot;all&quot;</code> shows all source columns).</li>
+<li>Confirm <code>output/runtime/appsettings.Local.json</code> contains no secrets in logs, and <code>Auth__JwtKey</code> never appears in <code>appsettings.json</code> files or build output.</li>
+<li>Kill an Execution API process during a run and restart: frontend recovers with a new session; plans, accounts, logs and artifacts remain on disk.</li>
+</ol>
+<h2 id="sec-24">18. Configuration choices, fallback behavior and worked examples</h2>
+<p>This appendix complements the key tables in §6–§11 with value domains, what happens for unsupported values, and multi-option recipes. Key names and defaults remain those listed in §6.</p>
+<h3 id="sec-25">18.1 When validation happens</h3>
+<table>
+<thead>
+<tr>
+<th>Setting or operation</th>
+<th>Accepted values and check time</th>
+<th>Unsupported/unavailable behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Execution:AccessMode</code></td>
+<td>Read before the API is built; case-insensitive <code>RemoteAuthenticated</code> or <code>LocalTrusted</code> only</td>
+<td>Startup fails: <code>Execution:AccessMode must be 'RemoteAuthenticated' or 'LocalTrusted'.</code> No fallback from an unknown mode</td>
+</tr>
+<tr>
+<td><code>Auth:JwtKey</code> / LocalTrusted</td>
+<td>Authoring always requires at least 32 UTF-8 bytes. Remote Execution requires it; LocalTrusted Execution does not validate a user-JWT key</td>
+<td>Authoring or remote Execution fails startup with <code>Auth:JwtKey is missing or shorter than 32 UTF-8 bytes...</code></td>
+</tr>
+<tr>
+<td><code>Kestrel:Endpoints:*:Url</code>, <code>Cors:AllowedOrigins</code></td>
+<td>Loopback constraints apply only to LocalTrusted. Multiple Kestrel endpoints are allowed. Each CORS entry must be an absolute http/https origin without userinfo, path other than <code>/</code>, query, or fragment</td>
+<td>Remote mode permits the deployment's chosen binding. LocalTrusted fails startup for any non-loopback endpoint or CORS origin. A trailing <code>/</code> is stripped and duplicates are removed case-insensitively; an invalid entry reports <code>Cors:AllowedOrigins contains an invalid origin</code></td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Runtime</code>, <code>Runner:Runtime</code></td>
+<td>A key in the corresponding <code>Runtimes</code> dictionary; the map is not limited by code to two keys. Templates ship <code>net8</code>, <code>net48</code></td>
+<td>A missing key fails API startup while resolving Runner settings. A configured but absent executable fails process start. No silent flavor fallback</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Engine</code>, <code>Runner:Engine</code></td>
+<td>Only <code>opentap</code> is implemented; Authoring trims and lowercases the name</td>
+<td>Authoring Runner fails with <code>Authoring engine '&lt;name&gt;' is not implemented. Supported engine: opentap.</code> and exit code 3. Execution reports a failure event. There is no alternate engine</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:ProcessStartTimeoutSeconds</code>, <code>CommandTimeoutSeconds</code>; <code>Runner:ProcessStartTimeoutSeconds</code>, <code>AbortTimeoutSeconds</code>, <code>RunTimeoutSeconds</code></td>
+<td>Integer seconds; small positive values clamp to minimum 1/5/1/1s as described in §6. <code>RunTimeoutSeconds &lt;= 0</code> disables the inactivity watchdog; it is not a total-duration limit</td>
+<td>Timeout produces the documented failure/cleanup. Positive in-range values retain their meaning</td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:ProductCodePattern</code></td>
+<td>Any .NET regular expression; not validated during API startup</td>
+<td>A bad pattern throws when the execution catalog is first constructed, rather than as a friendly configuration diagnostic</td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Provider</code></td>
+<td>Trimmed, case-insensitive match against a registered <code>IDutInfoProvider.Name</code>. Built-in <code>OperatorInput</code> and <code>Http</code></td>
+<td>Unknown provider name: API starts, lookup returns503 and never falls back. Provider=Http validates Http settings at startup; invalid values fail startup</td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay</code></td>
+<td>Read once when the Runner starts; strict JSON. Default accepts only <code>standard-measurement</code> / <code>all</code>, case-insensitive</td>
+<td>Invalid JSON/default, empty Columns, duplicate rules/sources, empty Title and similar errors produce Runner stderr <code>Runner options error</code> and normally exit code 2</td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug</code></td>
+<td><code>UseConfiguredContext</code> is a boolean defaulting to false. Context is parsed only when true</td>
+<td>With false, Context content is ignored. With true, missing fields/bad version/date fail only Debug with <code>Authoring debug DUT context is invalid: ...</code>; Execution is unaffected</td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:*</code></td>
+<td>Standard .NET values <code>Trace</code>, <code>Debug</code>, <code>Information</code>, <code>Warning</code>, <code>Error</code>, <code>Critical</code>, <code>None</code>, case-insensitive</td>
+<td>Filters the Microsoft logging pipeline only. NLog file rules and levels remain independent; Runner does not bind Logging. Set file categories in <code>nlog.config</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>OpenTapPaths:TapPath</code> and <code>CdptPath</code> expand <code>%VAR%</code>; a nonblank result that still contains <code>%</code> is not applied as an environment override. Other path values containing <code>%TAP_PATH%</code>/<code>%CDPT_PATH%</code> use the final environment values. Blank paths resolve to the process base directory; relative paths resolve against each API/Runner directory, not the caller's working directory.</p>
+<h3 id="sec-26">18.2 Access, authentication and combinations</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>API settings</th>
+<th>Browser behavior</th>
+<th>Important boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default remote authentication</td>
+<td>Execution <code>AccessMode=RemoteAuthenticated</code>; same <code>Auth:JwtKey</code> and <code>Auth:Issuer</code> on both APIs; shared account DB; Execution operators need Admin or ExecutionOperator</td>
+<td>Execution asks for sign-in, keeps credentials in per-tab storage, and returns to the compact sign-in card on expired/401/403 access</td>
+<td><code>TokenHours &lt;= 0</code> behaves as 1h. Changing the signing key invalidates all existing tokens. Tokens are audienced separately for Authoring/Execution</td>
+</tr>
+<tr>
+<td>Explicit local workstation</td>
+<td>Execution <code>AccessMode=LocalTrusted</code>; every Kestrel endpoint and any CORS origin must be loopback</td>
+<td>No login/Logout; per-session capability token and Web Lock block cloned-tab takeover</td>
+<td>Controlled local convenience, not remote authentication. Never expose LocalTrusted through a non-loopback reverse proxy. Authoring still requires JWT</td>
+</tr>
+<tr>
+<td>Authoring with local Execution</td>
+<td>Authoring remains authenticated; Execution independently uses LocalTrusted</td>
+<td>Development still signs in. Returning to Execution follows local access rules</td>
+<td><code>run.ps1</code> exports <code>Execution__AccessMode</code> from the runtime JSON's <strong>Auth.AccessMode</strong>. Direct API launch uses Execution:AccessMode</td>
+</tr>
+</tbody>
+</table>
+<p>Example local override in an API's optional <code>appsettings.Local.json</code> beside the executable:</p>
+<pre><code class="language-json">{
+  &quot;Execution&quot;: { &quot;AccessMode&quot;: &quot;LocalTrusted&quot; },
+  &quot;Kestrel&quot;: { &quot;Endpoints&quot;: { &quot;Http&quot;: { &quot;Url&quot;: &quot;http://127.0.0.1:5215&quot; } } },
+  &quot;Cors&quot;: { &quot;AllowedOrigins&quot;: [ &quot;http://127.0.0.1:5173&quot; ] }
+}
+</code></pre>
+<p>Using <code>run.ps1</code>, put <code>&quot;Auth&quot;: { &quot;AccessMode&quot;: &quot;LocalTrusted&quot; }</code> in <code>output/runtime/appsettings.Local.json</code> instead; the launcher translates it to the child API environment variable. The page must also be reached as loopback without a proxy rewriting Host.</p>
+<h3 id="sec-27">18.3 Build/run modes, runtimes and timeouts</h3>
+<pre><code class="language-powershell"># Repository root; provide the installation through the environment.
+$env:TAP_PATH = '&lt;OpenTAP installation&gt;'
+.\script\build.ps1 -Target all -Configuration Release -Mode multi
+.\script\run.ps1 -Mode multi -ExecutionPort 5215 -AuthoringPort 5225 -FrontendPort 5173
+
+# RunContext: select the 32-bit-compatible runner flavor when required
+$env:Runner__Runtime = 'net48'
+$env:AuthoringRunner__Runtime = 'net48'
+.\script\run.ps1 -Mode multi
+</code></pre>
+<p><code>multi</code> serves both operator and authoring surfaces; <code>production</code> exposes production execution without starting Authoring; <code>development</code> is the authoring/development entry. Use <code>run.ps1</code> startup parameters <code>-ExecutionPort</code>, <code>-AuthoringPort</code>, <code>-FrontendPort</code>, <code>-BackendDirectory</code>, <code>-FrontendDirectory</code>, <code>-TapPath</code> for deployment-specific locations/ports; only <code>-TapPath</code> needs an OpenTAP location. The repository root is derived from the script's own location, not from a hardcoded drive or parent-folder name. <code>build.ps1 -Target backend|frontend|all</code> is independent of <code>-Mode</code>; the mode controls the SPA API bases and which surface the launcher starts, not the engine.</p>
+<h3 id="sec-28">18.4 Result display: rule resolution and recipes</h3>
+<p>Resolution order: <strong>exact table-name rule</strong> → reserved <code>StandardMeasurement</code> rule for a standard measurement table → <code>Default</code>. <code>Default=standard-measurement</code> gives an unruled standard table six columns (Result Name, Result, Low, High, Unit, Verdict); <code>Default=all</code> gives it every raw column. A table without explicit rules uses the built-in six-column fallback when its name is unpredictable per run; explicit <code>StandardMeasurement</code> can reorder/hide native columns or add Comment. Any stable plugin table name can map arbitrary raw columns. Missing sources are skipped with a warning; if no column of the rule matches, the projector falls back to all raw columns. <code>Title</code> is presentation only. Hiding <code>Result verdict</code> does not change semantic verdicts, final verdict, limits, or persisted data.</p>
+<pre><code class="language-json">// A: compact standard table plus a custom plugin table
+{
+  &quot;Runner&quot;: {
+    &quot;ResultDisplay&quot;: {
+      &quot;Default&quot;: &quot;standard-measurement&quot;,
+      &quot;Tables&quot;: {
+        &quot;StandardMeasurement&quot;: { &quot;Columns&quot;: [
+          { &quot;Source&quot;: &quot;Result name&quot;, &quot;Title&quot;: &quot;Measurement&quot; },
+          { &quot;Source&quot;: &quot;Result value&quot;, &quot;Title&quot;: &quot;Measured&quot; },
+          { &quot;Source&quot;: &quot;Lower limit&quot;, &quot;Title&quot;: &quot;Low&quot; },
+          { &quot;Source&quot;: &quot;Higher limit&quot;, &quot;Title&quot;: &quot;High&quot; },
+          { &quot;Source&quot;: &quot;Result unit&quot;, &quot;Title&quot;: &quot;Unit&quot; },
+          { &quot;Source&quot;: &quot;Result verdict&quot;, &quot;Title&quot;: &quot;Verdict&quot; }
+        ] },
+        &quot;MySpectrumTable&quot;: { &quot;Columns&quot;: [
+          { &quot;Source&quot;: &quot;Frequency&quot;, &quot;Title&quot;: &quot;Frequency (Hz)&quot; },
+          { &quot;Source&quot;: &quot;Amplitude&quot;, &quot;Title&quot;: &quot;Amplitude&quot; }
+        ] }
+      }
+    }
+  }
+}
+</code></pre>
+<pre><code class="language-json">// B: every native column for unruled tables, including unknown plugin tables
+{ &quot;Runner&quot;: { &quot;ResultDisplay&quot;: { &quot;Default&quot;: &quot;all&quot;, &quot;Tables&quot;: {} } } }
+</code></pre>
+<pre><code class="language-json">// C: compact standard columns subset; add Comment on one plugin table
+{
+  &quot;Runner&quot;: { &quot;ResultDisplay&quot;: { &quot;Default&quot;: &quot;standard-measurement&quot;, &quot;Tables&quot;: {
+    &quot;StandardMeasurement&quot;: { &quot;Columns&quot;: [
+      { &quot;Source&quot;: &quot;Result name&quot; }, { &quot;Source&quot;: &quot;Result value&quot; },
+      { &quot;Source&quot;: &quot;Result unit&quot; }, { &quot;Source&quot;: &quot;Result verdict&quot; }
+    ] },
+    &quot;MyFixtureTable&quot;: { &quot;Columns&quot;: [
+      { &quot;Source&quot;: &quot;Result name&quot;, &quot;Title&quot;: &quot;Measurement&quot; },
+      { &quot;Source&quot;: &quot;Result value&quot;, &quot;Title&quot;: &quot;Measured&quot; },
+      { &quot;Source&quot;: &quot;Result comment&quot;, &quot;Title&quot;: &quot;Comment&quot; }
+    ] }
+  } } }
+}
+</code></pre>
+<p>The effective file is under the selected Runner directory (<code>output/backend/Runner/net8</code> or <code>net48</code>). The long-lived Authoring/control Runner reads it at startup; restart APIs after changing rules. Each Execution run reads its new Runner's file. Display projection never changes raw semantic measurement data or verdict computation.</p>
+<h3 id="sec-29">18.5 DUT information providers: OperatorInput, built-in HTTP, custom extension</h3>
+<p><code>Execution:DutInfo:Provider</code> defaults to <code>OperatorInput</code>; <code>Http</code> is the other built-in value and calls a configured MES/WebAPI. Both return the same read-only snapshot to the SPA. CDPT always allocates its own lookupId/TTL and enforces single-use binding; an upstream cannot change DUT resources, Bench, ComponentSettings or test verdicts. An unregistered provider name does not fall back: the API still starts, but lookup returns503 <code>dut_provider_unavailable</code>. With Provider=Http, invalid Http settings fail options validation at API startup.</p>
+<p><strong>Built-in Http configuration</strong></p>
+<pre><code class="language-json">{
+  &quot;Execution&quot;: {
+    &quot;DutInfo&quot;: {
+      &quot;Provider&quot;: &quot;Http&quot;,
+      &quot;LookupTtlSeconds&quot;: 300,
+      &quot;Http&quot;: {
+        &quot;BaseUrl&quot;: &quot;http://mes-middleware:8080&quot;,
+        &quot;LookupPath&quot;: &quot;/api/v1/dut-info/lookups&quot;,
+        &quot;TimeoutSeconds&quot;: 5
+      }
+    }
+  }
+}
+</code></pre>
+<ul>
+<li><code>BaseUrl</code>: required for Http, absolute <code>http://</code> or <code>https://</code> URL with optional deployment path prefix; credentials, query and fragment are rejected. Use plain HTTP only inside a trusted network; HTTPS protects production/cross-network traffic.</li>
+<li><code>LookupPath</code>: default <code>/api/v1/dut-info/lookups</code>; must start <code>/</code>, no query/fragment/backslash.</li>
+<li><code>TimeoutSeconds</code>: default5, integer1–120, for one upstream HTTP attempt only. <code>LookupTtlSeconds</code> independently controls the issued CDPT ticket (clamped1–86400).</li>
+<li>No upstream auth header, automatic retry, redirect-following, polling or concurrency limiter. Each operator lookup sends at most one POST. Use a controlled HTTPS gateway or a custom provider for protected/complex upstream integrations.</li>
+</ul>
+<p><strong>Upstream request implemented by MES/WebAPI</strong></p>
+<p>CDPT sends <code>POST {BaseUrl}{LookupPath}</code>, <code>Content-Type: application/json</code>:</p>
+<pre><code class="language-json">{ &quot;serialNumber&quot;: &quot;SN-001&quot;, &quot;productCode&quot;: &quot;DEMO-1000&quot; }
+</code></pre>
+<p><strong>Upstream success response</strong></p>
+<p>Any HTTP2xx JSON body up to1MiB:</p>
+<pre><code class="language-json">{
+  &quot;snapshot&quot;: {
+    &quot;schemaVersion&quot;: &quot;1.0&quot;,
+    &quot;snapshotId&quot;: &quot;mes-record-2026-0001&quot;,
+    &quot;serialNumber&quot;: &quot;SN-001&quot;,
+    &quot;productCode&quot;: &quot;DEMO-1000&quot;,
+    &quot;source&quot;: &quot;MES&quot;,
+    &quot;upstreamRevision&quot;: &quot;REV-42&quot;,
+    &quot;retrievedAt&quot;: &quot;2026-12-31T12:00:00+08:00&quot;,
+    &quot;attributes&quot;: { &quot;lotNo&quot;: &quot;L001&quot;, &quot;stationType&quot;: &quot;ICT&quot; }
+  }
+}
+</code></pre>
+<p><code>schemaVersion</code> must be exactly <code>&quot;1.0&quot;</code>; <code>snapshotId</code> and <code>source</code> nonblank; <code>serialNumber</code> and <code>productCode</code> must ordinally echo the request; <code>retrievedAt</code> must be a valid non-default ISO-8601 timestamp; <code>upstreamRevision</code> may be omitted/null/string; <code>attributes</code> must be an object (empty allowed; null/array/scalar rejected). Only <code>snapshot</code> is consumed. Any upstream lookupId/expiresAt is ignored; CDPT issues its own <code>{lookupId,expiresAt,snapshot}</code> and uses LookupTtlSeconds. The snapshot's source/snapshotId/upstreamRevision/retrievedAt/attributes are preserved after validation.</p>
+<p><strong>Errors and extension boundary</strong></p>
+<ul>
+<li>HTTP non2xx including3xx, connection/TLS/transport error or timeout &gt;TimeoutSeconds →503 <code>dut_provider_unavailable</code>; upstream body/secrets are not echoed. Caller cancellation propagates rather than becoming503.</li>
+<li>Bad JSON, body &gt;1MiB, null snapshot, invalid schema/id/source/timestamp/attributes, or mismatched identity →502 <code>dut_provider_invalid_response</code>.</li>
+<li>For a different protocol or OAuth/mTLS/signing/retry/rate limiting, register a custom <code>IDutInfoProvider</code> in the Execution API composition root and configure its name. It only supplies a snapshot; CDPT handles tickets and Run binding. Custom provider ordinary exceptions become503; caller cancellation propagates. The SDK makes no network calls itself.</li>
+</ul>
+<p><code>Runner:RunContext:AuthoringDebug.Context</code> uses the same snapshot shape: required <code>schemaVersion=&quot;1.0&quot;</code>, <code>snapshotId</code>, <code>serialNumber</code>, <code>productCode</code>, <code>source</code>, <code>retrievedAt</code>; <code>attributes</code> must be an object; <code>upstreamRevision</code> optional string/null. When <code>UseConfiguredContext=false</code>, Context is inert; when true, invalid data prevents Debug only. This static config serves Authoring Debug; Execution context must be bound through a lookup ticket.</p>
+<h3 id="sec-30">18.6 Logging and retained data</h3>
+<p>For example, <code>&quot;Logging&quot;: { &quot;LogLevel&quot;: { &quot;Default&quot;: &quot;Information&quot;, &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot; } }</code> filters only Microsoft logging. NLog file outputs are controlled by <code>nlog.config</code> in the deployed directory: separate business/request/external/exception/debug targets, rules and rotation. Changing <code>Logging</code> levels does not change NLog business-file thresholds. <code>Runner:ArtifactsRetentionDays</code> defaults to 30; <code>&lt;=0</code> disables cleanup; startup and every six hours remove top-level run directories whose latest write time is older than the threshold. Truncating streaming logs does not remove original artifacts on disk.</p>
+</article>
+<div class="doc-footer"><span>CDPT · Generated from Markdown · offline edition</span><span>CDPT docs generator</span></div>
+</main></div></body></html>

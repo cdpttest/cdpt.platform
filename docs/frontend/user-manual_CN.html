@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="generator" content="script/build-docs.py">
+<title>前端使用手册 · CDPT</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#d9e0ea;--paper:#fff;--bg:#f3f6fa;--navy:#0b2545;--blue:#0b4f8a;--cyan:#0e7490;--code:#eff4fb;--amber:#fff7e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--blue)}a:hover{color:var(--cyan)}.layout{max-width:1420px;margin:0 auto;display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px;padding:28px}
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.brand{font-weight:750;color:var(--navy);font-size:19px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.home{display:block;margin:16px 0 6px;font-size:13px;text-decoration:none}.nav-group{margin-top:17px}.nav-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}.nav-group a{display:block;text-decoration:none;border-radius:7px;padding:5px 9px;font-size:13px;color:#334155}.nav-group a:hover{background:#f1f5f9}.nav-group a.active{background:#e6f0fb;color:#0b4f8a;font-weight:650}
+main{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(15,23,42,.045);padding:40px 48px 56px;min-width:0}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;color:#0e7490}.doc-title{font-size:34px;line-height:1.25;color:#0b2545;margin:8px 0 6px;letter-spacing:-.01em}.page-kind{color:var(--muted);font-size:13px;margin-bottom:26px}
+article h1{display:none}article h2{font-size:25px;line-height:1.35;color:#0b2545;margin:42px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.01em;scroll-margin-top:20px}article h3{font-size:18px;color:#123b63;margin:28px 0 10px;scroll-margin-top:20px}article h4{font-size:15px;color:#1f3b57;margin:22px 0 8px}
+article p{margin:11px 0}article ul,article ol{padding-left:25px;margin:10px 0}article li{margin:5px 0}strong{font-weight:700;color:#0f2742}
+blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid #1a7ea1;background:#f0f8fc;border-radius:0 9px 9px 0;color:#344054}blockquote p{margin:3px 0}blockquote strong{color:#0b4f8a}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);color:#164e63;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:16px 0;background:#0c1b2a;color:#e5f2fa;border-radius:11px;padding:17px 20px;overflow:auto;line-height:1.6;border:1px solid #16334b}pre code{background:none;color:inherit;padding:0;font-size:13px;overflow-wrap:normal}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:13.5px;line-height:1.55;display:block;overflow-x:auto}thead,tr{width:100%}thead{background:#eef5fc}th{text-align:left;color:#123b63;font-weight:700;padding:11px 13px;border-bottom:2px solid #c7d8e8;vertical-align:top}td{padding:10px 13px;border-bottom:1px solid #e5eaf1;vertical-align:top}tbody tr:nth-child(even){background:#fafcff}td code{font-size:.9em}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}.doc-footer{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:44px}
+@media(max-width:900px){.layout{display:block;padding:14px}aside{position:static;max-height:none;margin-bottom:14px;padding:13px 16px}aside nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav-group{margin:0}.nav-title{display:none}.nav-group a{display:inline-block}.home{margin:4px 8px}.brand{display:inline-block}.brand small{display:inline;margin-left:8px}main{padding:25px 20px}.doc-title{font-size:27px}article h2{font-size:22px}}
+@media print{body{background:white}.layout{display:block;max-width:none;padding:0}aside{display:none}main{border:0;box-shadow:none;padding:0}.doc-footer{margin-top:25px}pre{white-space:pre-wrap}table{display:table;font-size:10px}article h2{break-after:avoid}article h3{break-after:avoid}}
+
+.toc-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin:23px 0 5px}.toc{border-top:1px solid var(--line);padding-top:12px;margin-top:17px}.toc a{display:block;text-decoration:none;color:#526174;font-size:12.5px;line-height:1.45;padding:3px 0 3px 9px}.toc a:hover{color:#0b4f8a}.toc a.toc-3{padding-left:22px;font-size:12px}.toc a.toc-2{font-weight:600}
+</style></head><body>
+<div class="layout">
+<aside><div class="brand">CDPT Docs<small>Engineering handbook</small></div>
+<a class="home" href="../../README_CN.md">仓库 README ↗</a>
+<div class="nav-group"><div class="nav-title">后端</div><a href="../backend/architecture_CN.html">架构</a><a href="../backend/user-manual_CN.html">使用手册</a></div><div class="nav-group"><div class="nav-title">前端</div><a href="architecture_CN.html">架构</a><a href="user-manual_CN.html" class="active" aria-current="page">使用手册</a></div>
+<nav class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a class="toc-2" href="#sec-1">1. 访问入口与运行模式</a><a class="toc-2" href="#sec-2">2. 登录、账号与角色</a><a class="toc-3" href="#sec-3">2.1 Execution 工作区</a><a class="toc-3" href="#sec-4">2.2 Development 工作区</a><a class="toc-2" href="#sec-5">3. 顶栏、Preferences 与全局通知</a><a class="toc-2" href="#sec-6">4. Execution 工作区操作指南</a><a class="toc-3" href="#sec-7">4.1 页面布局总览</a><a class="toc-3" href="#sec-8">4.2 启动一次测试（完整流程）</a><a class="toc-3" href="#sec-9">4.3 运行中的结果表与显示</a><a class="toc-3" href="#sec-10">4.4 Repeat 显示偏好（仅显示最后周期）</a><a class="toc-3" href="#sec-11">4.5 运行日志</a><a class="toc-3" href="#sec-12">4.6 停止、刷新/切换与断线恢复</a><a class="toc-3" href="#sec-13">4.7 启动失败/错误提示速查</a><a class="toc-2" href="#sec-14">5. Development 工作区操作指南</a><a class="toc-3" href="#sec-15">5.1 登录与初始加载</a><a class="toc-3" href="#sec-16">5.2 计划文件与 Bench/组件选择（工具栏）</a><a class="toc-3" href="#sec-17">5.3 Bench 配置编辑器（Bench Details）</a><a class="toc-3" href="#sec-18">5.4 TapPlan 编辑器：步骤树与属性</a><a class="toc-3" href="#sec-19">5.5 Annotation 渲染与写入（属性面板内）</a><a class="toc-3" href="#sec-20">5.6 参数化与 TapPlan 参数管理器</a><a class="toc-3" href="#sec-21">5.7 Input/Output 绑定与 Input&lt;T&gt; 引用</a><a class="toc-3" href="#sec-22">5.8 调试（Debug 标签）</a><a class="toc-3" href="#sec-23">5.9 资源问题、计划警告与保存确认</a><a class="toc-2" href="#sec-24">6. Settings（动态 ComponentSettings）与安装/卸载插件</a><a class="toc-3" href="#sec-25">6.1 入口与两种模式差异</a><a class="toc-3" href="#sec-26">6.2 组件设置对话框（通用编辑器）</a><a class="toc-2" href="#sec-27">7. 常见问题与排障</a><a class="toc-2" href="#sec-28">8. 构建、启动与验证（前端相关）</a><a class="toc-2" href="#sec-29">9. 相关文档</a><a class="toc-2" href="#sec-30">10. 前端相关配置选项、回退行为与组合示例</a><a class="toc-3" href="#sec-31">10.1 构建期变量</a><a class="toc-3" href="#sec-32">10.2 生产 Node 服务环境变量</a><a class="toc-3" href="#sec-33">10.3 浏览器本地偏好与运行服务端配置的区别</a></nav>
+</aside>
+<main><div class="eyebrow">CDPT · 前端文档</div>
+<div class="doc-title">前端使用手册</div><div class="page-kind">Frontend user&#x27;s guide · v0.0.1-alpha.1 · 2026-12-31 · offline edition</div>
+<article><h1>CDPT 前端使用手册</h1>
+<blockquote>
+<p>产品版本：<strong>v0.0.1-alpha.1</strong> · 更新：2026-12-31 · 适用页面：浏览器 SPA（Execution 工作区与 Development 工作区）。
+界面支持英文（<code>en</code>）与中文（<code>zh-CN</code>）；下文中英文按钮名以“中文 / English”并列表述，实际以当前语言为准。后端/部署问题见 <a href="../backend/user-manual_CN.html">后端使用手册</a> 与 <a href="../backend/architecture_CN.html">后端架构</a>；前端内部设计见 <a href="architecture_CN.html">前端架构</a>。</p>
+</blockquote>
+<h2 id="sec-1">1. 访问入口与运行模式</h2>
+<p>浏览器访问前端地址：本机默认 <code>http://127.0.0.1:5173</code>（<code>script\run.ps1</code> 启动的 Node 静态/代理服务）；生产由运维经 Nginx HTTPS 暴露同一前端与 <code>/execution-api</code>、<code>/authoring-api</code> 前缀。页面不加载外部 CDN/字体，所需资源均来自同源已构建产物。</p>
+<table>
+<thead>
+<tr>
+<th>前端构建/运行 Mode</th>
+<th>可见工作区</th>
+<th>默认入口与路由行为</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>multi</code>（默认）</td>
+<td>Execution + Development</td>
+<td><code>/</code> → <code>/execution</code>；顶栏显示 <strong>模式 / Mode</strong> 菜单可切换</td>
+<td>本机开发/演示；<code>run.ps1 -Mode multi</code> 同时启动两 API 与前端</td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td>仅 Execution</td>
+<td><code>/</code> → <code>/execution</code>；无 Mode 菜单；访问 <code>/development</code> 自动重定向 <code>/execution</code></td>
+<td>现场产线；<code>run.ps1 -Mode production</code> 不启动 Authoring API；Development 不可用</td>
+</tr>
+<tr>
+<td><code>development</code></td>
+<td>仅 Development</td>
+<td><code>/</code> → <code>/development</code>；无 Mode 菜单；访问 <code>/execution</code> 自动重定向 <code>/development</code></td>
+<td>仅编辑/调试；<code>run.ps1 -Mode development</code> 不启动 Execution API</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>旧链接 <code>/tapplan-editor</code> 始终重定向 <code>/development</code>。Mode 由前端<strong>构建期</strong> <code>VITE_APP_MODE</code> 决定：改变 Mode/API 基址需重新运行 <code>script\build.ps1 -Target frontend -Mode &lt;mode&gt;</code>，仅修改 <code>run.ps1 -Mode</code> 而不重新构建前端会造成页面指向未启动的 API。</li>
+<li>页脚固定显示平台名 <code>CDPT Platform</code>、<code>v&lt;package.json 版本&gt;</code> 与 <code>Build: &lt;git 短提交或 CDPT_GIT_COMMIT&gt;</code>；源码树无 git 提交且未设置 <code>CDPT_GIT_COMMIT</code> 时 Build 显示 <code>unknown</code>，属正常现象。产品版本标签为 v0.0.1-alpha.1（以实际构建的 package.json 为准）。</li>
+<li>两个工作区共用顶栏组件 <code>PageHeader</code>（左侧平台标题，中间 <code>状态 / State</code> 与 <code>后端 / Backend</code>，右侧 Mode/Preferences/Settings/Logout），但各自有独立登录入口与 API 前缀。Execution 用 <code>/execution-api</code>，Development 用 <code>/authoring-api</code>。</li>
+</ul>
+<h2 id="sec-2">2. 登录、账号与角色</h2>
+<h3 id="sec-3">2.1 Execution 工作区</h3>
+<table>
+<thead>
+<tr>
+<th>访问模式（后端 <code>Execution:AccessMode</code>）</th>
+<th>页面行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RemoteAuthenticated</code>（默认）</td>
+<td>首次访问/本标签无有效登录时只显示紧凑的 <strong>Execution 模式登录 / Execution Sign In</strong> 卡片（用户名、密码、登录按钮）；登录后进入 Execution。可用账号角色必须为 <code>Admin</code> 或 <code>ExecutionOperator</code>，其他角色登录返回 401（界面显示 <code>Invalid username or password.</code>）。顶栏出现 <strong>退出登录 / Logout</strong>。登录只在当前浏览器标签页的本次会话保持（<code>sessionStorage</code>）；不同标签页需分别登录；JWT 过期/被拒后自动清本地访问能力、断开实时连接并回到登录卡片，卡片内以 <code>authError</code> 显示原因（例如会话过期），<strong>不会</strong>把认证失效显示为全局红色错误条</td>
+</tr>
+<tr>
+<td><code>LocalTrusted</code></td>
+<td>管理员在仅回环环境显式启用。页面不显示登录卡片、不显示 Logout、无用户账号输入；直接进入 Execution。页面持有后端创建的每会话能力（ownerToken）；API 重启导致旧能力失效时页面自动清理旧会话并重建新会话（可能短暂显示 <code>Backend connected, but the operator session could not be initialized...</code> 后自动恢复）。此模式无本地用户角色概念，不可远程访问</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>登录卡片顶部在尚未确定访问模式/连接后端时显示 <code>正在检查 Execution 访问模式…</code>；若 <code>/health</code> 3 次重试均失败，卡片内显示 <code>Unable to connect ...</code> 与 <strong>重试</strong> 按钮（重新 <code>connect()</code>）。已登录后若后端断开，Execution 主区域顶部显示 <code>connection-alert</code>（连接中 n/3、无法连接、尚未检查等）；操作按钮在后端非 <code>connected</code> 时禁用。</li>
+<li>登录成功后默认选中 Profile 的优先级：本地 Preferences 的 <code>defaultProfileId</code>（如有）→ 后端当前 Profile → Profile 列表第一个。</li>
+<li>退出 Execution（Logout）：清理本标签登录、释放页面会话所有权并调用 <code>DELETE /api/v1/sessions/{sessionId}</code>，该会话内的活动 Run 会被后端中止；不要用“退出登录”代替“保持运行”。</li>
+<li>业务错误（DUT 查询失败、启动失败、Runner 503、资源缺失等）与认证失效分开呈现：登录卡片只承载认证；业务错误用对话框内 alert、进度区内联错误或浮动 toast。</li>
+</ul>
+<h3 id="sec-4">2.2 Development 工作区</h3>
+<ul>
+<li>未持有 Authoring 登录令牌时显示 <strong>开发模式登录 / Development Mode Login</strong> 卡片：用户名（默认预填 <code>admin</code>，可改）、密码、<strong>登录 / Sign in</strong>；提示“用于 TapPlan 编辑和调试。Execution 模式无需登录仍可使用。”。登录 <code>POST /api/v1/auth/login</code> 成功后将 JWT 写入本标签 <code>sessionStorage</code>（键 <code>cdpt.authoring.token</code>），随后创建 Authoring Runner 会话并加载计划/设置/Bench。</li>
+<li>任意存在的 CDPT 账号均可登录 Authoring（<code>Admin</code>、<code>ExecutionOperator</code> 以及其他角色）；Authoring 接口仅要求已认证，不注册额外角色策略。账号库与 Execution 共享（<code>output/runtime/data/users.bin</code>，由运维维护；本前端/后端无用户管理界面）。</li>
+<li>登录过期/401：清除令牌、重置调试状态、回到登录卡片并显示 <code>Login expired. Please sign in again.</code>；重新登录即可。无“退出登录”顶栏按钮，但工具栏/刷新等会重建会话；页面隐藏/关闭时前端以 <code>keepalive</code> 发送 <code>DELETE /api/v1/authoring/sessions/{id}</code> 释放 Authoring Runner。</li>
+<li>Development 的登录与 Execution 的登录互不通用：两个 API 的 JWT audience 不同；同一浏览器标签可同时分别登录（各存各的 <code>sessionStorage</code> 键）。</li>
+</ul>
+<h2 id="sec-5">3. 顶栏、Preferences 与全局通知</h2>
+<table>
+<thead>
+<tr>
+<th>控件</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态 / State</td>
+<td>当前工作区状态文本。Execution 取 <code>stateLabel</code>：启动阶段显示 <code>loading</code>/<code>error</code>；无运行摘要时显示 <code>idle</code>；运行中或 <code>Aborting</code> 显示 <code>running</code>；否则显示生命周期状态的小写形式（<code>ready</code>、<code>paused</code>、<code>completed</code>、<code>failed</code>、<code>terminated</code>）。Development 顶部状态由页面传入（通常为 <code>session ready</code> 等）。<code>Backend</code> 显示实时连接状态（<code>connected</code>/<code>disconnected</code>/<code>reconnecting</code>）。</td>
+</tr>
+<tr>
+<td>模式 / Mode</td>
+<td>仅 <code>multi</code> 构建显示；菜单项 <strong>执行 / Execution</strong>、<strong>开发 / Development</strong>；点击切换路由，不删除各工作区本地状态（Execution 会话由 store 保留/恢复；切到 Development 返回后重新 <code>connect()</code> 恢复）。</td>
+</tr>
+<tr>
+<td>偏好设置 / Preferences</td>
+<td>打开 Preferences 对话框（见下表）。</td>
+</tr>
+<tr>
+<td>设置 / Settings</td>
+<td>打开动态 ComponentSettings 菜单（见第 6 节）。Execution 在需要登录或运行锁定时禁用；Development 在计划已打开/Debug 活跃/忙碌时禁用（页面按各自条件传入 disabled）。</td>
+</tr>
+<tr>
+<td>退出登录 / Logout</td>
+<td>仅 Execution 且 <code>RemoteAuthenticated</code> 已认证时显示；点击清登录并释放 Execution 会话（见 2.1）。Development 无此按钮。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preferences 对话框</strong>（无“保存”按钮，修改即时生效并自动写入本浏览器 <code>localStorage</code>；普通偏好仅影响本浏览器）：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>控件</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言 / Language</td>
+<td>下拉：English / 中文</td>
+<td>已存 <code>cdpt.frontend.locale</code>，否则按浏览器语言（zh→中文，其他→英文）</td>
+<td>切换即时更新界面并持久化</td>
+</tr>
+<tr>
+<td>主题 / Theme</td>
+<td>4 个主题卡片：经典蓝（Classic blue）、工业浅灰（Industrial grey）、浅蓝（Sky blue）、浅珊瑚橙（Light coral orange）</td>
+<td><code>经典蓝 / cdpt-blue</code></td>
+<td>点击即时切换 Vuetify 主题并写 <code>cdpt.frontend.theme</code></td>
+</tr>
+<tr>
+<td>结果显示偏好 / Results display</td>
+<td><strong>仅显示最后一个循环的 Step 结果 / Show last cycle step result only</strong> 开关</td>
+<td>关</td>
+<td>Repeat 显示偏好：开启后同一 Step 重复执行的新周期会替换该 Step 上一周期及其子树的显示结果/时长/状态；关闭则保留全部历史周期。仅浏览器本地显示偏好，不写后端/不修改共享配置/不影响其他标签页、Authoring Debug、OpenTAP 报告或服务端结果；浏览器中已有的 <code>lastCycleResult</code> 显示偏好会自动迁移</td>
+</tr>
+<tr>
+<td>运行日志偏好 / Run logging</td>
+<td><strong>显示运行日志 / Show run log</strong> 开关；<strong>日志等级 / Log level</strong> 下拉（Trace/Debug/Information/Warning/Error/Critical）</td>
+<td><code>显示</code>；<code>Information</code></td>
+<td>关闭“显示运行日志”时 Execution 日志面板不显示且 Log level 下拉禁用；启动新 Run 时会随请求发送当前 <code>showLogs</code>/<code>logLevel</code> 给后端（决定 Runner 是否推送日志及最低级别）；已打开的日志面板显示受本地级别过滤（只显示 ≥ 所选级别）</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>关闭按钮</td>
+<td>—</td>
+<td>偏好已即时保存</td>
+</tr>
+</tbody>
+</table>
+<p><strong>浮动通知（toast）</strong>：info/warning/error 由 <code>NotificationHost</code> 展示并可手动关闭；默认自动消失时长 info 2 秒、warning 10 秒、error 10 秒（部署可用 <code>VITE_NOTIFICATION_*_DURATION_MS</code> 构建期覆盖，<code>&lt;=0</code>/非法回退默认）。认证失效/过期时前端清除旧 error 通知并回到登录卡片，不叠加全局错误。</p>
+<h2 id="sec-6">4. Execution 工作区操作指南</h2>
+<h3 id="sec-7">4.1 页面布局总览</h3>
+<p>登录/本地受信恢复后，Execution 页面自上而下为：</p>
+<ol>
+<li><strong>连接告警</strong>（仅当 <code>Backend</code> 非 connected）：<code>正在连接执行后端… (n / 3)</code>、<code>无法连接...</code>（含连接错误详情）或 <code>尚未检查后端连接。</code>；未连接时 Start 禁用。</li>
+<li><strong>操作区（operator panel）</strong>：左侧“已执行测试时间 / Elapsed testing time” <code>mm:ss</code> 与“测试用例进度 / Test-case progress”进度条/状态；右侧绿色 <strong>开始测试 / Start Testing</strong>、红色 <strong>停止测试 / Stop Testing</strong>。
+<ul>
+<li>进度状态：启动中显示不定圆环+<code>loading</code>；启动出错显示红色图标+<code>error</code>+错误文本（若有待确认启动则显示 <strong>重试 / Retry</strong> 按钮）；空闲/运行中显示 <code>已执行 {completed} / {total} 个测试用例</code>（总数未知时 <code>已执行 {completed} 个测试用例（总数未知）</code>，未运行显示 <code>尚未开始运行。</code>）。进度百分比 = 已完成叶子 Step 数 / 计划叶子 Step 总数（重复执行 Step 不增加测试用例分母）。</li>
+<li><strong>开始测试</strong> 在 <code>locked</code>（运行中/busy/恢复中/待确认启动）或后端未连接时禁用；<strong>停止测试</strong> 仅在运行中且非 busy 时可用，点击即向后端请求中止当前 Run（不发取消 HTTP 的 abort 信号；按钮 loading 表示请求处理中）。</li>
+</ul>
+</li>
+<li><strong>运行摘要（summary panel）</strong>（开始一次运行后显示）：序列号（SN）、产品编码、配置（Profile）、开始、结束、时长（Duration）、状态（Status；启动 loading/error 时显示 <code>loading</code>/<code>error</code>，否则最终 verdict 本地化）。主运行结束后，主表区域叠加半透明大判定水印（Pass/Fail/Abort/Inconclusive）。</li>
+<li><strong>合并主表</strong>：标题 <code>测试计划 / Test Plan: &lt;名称&gt; | 测试项 / Test Items: &lt;数量&gt; | 测量结果 / Measurements: &lt;数量&gt;</code>；右侧 <strong>自动滚动 / Autoscroll</strong> 开关（默认开）与运行状态 chip；表格固定列为 <code>#</code>、步骤（Step）、动态结果列、时长（Duration）、时间戳（Timestamp）。表格高度自适应视口，运行行高亮/旋转进度图标，自动滚动保持当前运行 Step 可见（关闭则不动）。</li>
+<li><strong>额外结果表</strong>（若有非标准测量结果表）：位于主表下方、以独立可展开面板（accordion）列出，每个面板标题显示表名（或 Step 名/结果 ID）与元数据 <code>Step 名 · 渲染器 · 行数</code>，展开后通用表格按该表自己的显示列/顺序/标题/类型渲染任意插件表。</li>
+<li><strong>运行日志面板</strong>（当 Preferences 开启“显示运行日志”）：可折叠/展开（默认展开）、标题 <code>运行日志 / Run log (&lt;过滤后条数&gt;)</code>、显示 <code>日志等级: &lt;level&gt;</code>；展开时上方有分隔条可拖拽调整高度（最小 80px，最大视口高度-260）以及 <strong>收起日志/展开日志</strong> 按钮；内容用虚拟列表渲染，空时提示“当前日志等级下没有日志。”。</li>
+</ol>
+<h3 id="sec-8">4.2 启动一次测试（完整流程）</h3>
+<ol>
+<li>点击 <strong>开始测试 / Start Testing</strong> 打开 <strong>开始测试 / Start Testing</strong> 对话框（运行/启动锁定时按钮禁用，无法打开；对话框在 busy 时 persistent，避免误关）。打开时会清空上一轮 SN/产品编码/查询结果并刷新 Profile 列表，焦点自动落在 SN。</li>
+<li>输入 <strong>序列号 (SN)</strong> 与 <strong>产品编码 / Product Code</strong>（均必填，字段下方错误提示 <code>此项必填。</code>；后端另有 trim/非空/长度≤256 校验）。输入任何变化都会作废已有 DUT 查询结果、预览与计划列表，需要重新查询。</li>
+<li>点击 <strong>搜索 TapPlan / Search TapPlans for Product</strong>（首次查询动作同时完成两件事：先查询 DUT 信息，再用返回快照的产品编码搜索 TapPlan）。查询失败时按钮文案变为 <strong>重试 DUT 信息查询 / Retry DUT Lookup</strong>，对话框不关闭，显示 <code>DUT 信息查询失败</code> + 后端错误 + “可以修改序列号或产品编码后重试，或直接重试查询。”；可修改字段或直接重试。若 lookup 成功但计划搜索失败，则弹出错误通知并保留只读预览；无匹配计划显示 warning（无包含该产品编码的 TapPlan；若演示计划可用提示使用 <code>DEMO-1000</code>）。</li>
+<li>核对 <strong>DUT 信息（只读）/ DUT Information (read-only)</strong> 预览（成功查询后显示）：序列号、产品编码、数据来源（<code>source</code>，例如 <code>OperatorInput</code> 或上游 <code>MES</code>）、获取时间（<code>retrievedAt</code> 本地化）、上游版本（<code>upstreamRevision</code>，非空才显示）、查询有效期至（<code>expiresAt</code> 本地化）、<strong>DUT 属性 / Attributes</strong>（逐项键值；无属性显示 <code>未返回属性数据。</code>）。页面只依赖 <code>POST /api/v1/dut-info/lookups</code> 的标准响应，不感知后端选择 <code>OperatorInput</code> 还是内置 <code>Http</code>（MES/WebAPI）适配器；后者由 Execution API 配置，见<a href="../backend/user-manual_CN.html">后端使用手册</a>。底部说明“以上信息来自不可变的查询快照，开始测试时仅引用本次查询。”——此区域只读，不能编辑/写回 DUT 配置或上游系统。</li>
+<li>在 <strong>TapPlan</strong> 下拉选择匹配计划（查询成功后默认自动选中第一个；下拉项显示计划名，详情 chip 显示文件名与步骤数）；在 <strong>当前配置 / Selected profile</strong> 下拉选择 Profile（若打开时无 Profile 会提示 <code>尚未选择配置。请先打开设置。</code>；更改 Profile 会立即调用会话选择接口，失败在对话框内显示错误）。</li>
+<li>当 SN/产品编码非空、DUT 查询成功、计划列表已获取、已选中计划、Profile 存在、非 loading/busy/恢复中且未被锁定（或锁定仅因本待确认启动的相同身份/计划/Profile 指纹）时，绿色 <strong>运行选中的 TapPlan / Run Selected TapPlan</strong> 可用。点击后对话框立即关闭，回到主页面进度区显示 <code>loading</code>（不会在对话框中等待）。</li>
+<li>启动成功：进度区恢复用例计数与进度条，摘要栏出现，进入运行状态；主表显示 PlanLoaded 导入的测试项，结果/日志通过 SignalR 实时到达（并以 REST 轮询/快照兜底）。启动失败：
+<ul>
+<li>可恢复错误（网络/5xx/暂时失败等）：进度区变红显示 <code>error</code> 与错误文本，并出现 <strong>重试 / Retry</strong>；待确认启动（含相同 <code>idempotencyKey</code> 与已完成的 profile/plan 选择标记）保存在 <code>sessionStorage</code>，点击重试或刷新后继续用同一请求/幂等键，不会重复创建 Run；若用不同身份/计划/Profile 重新打开对话框，会提示需先在 Execution 页面重试旧的待确认启动。</li>
+<li>不可恢复错误（如 400/409/404）：清除待确认启动与本地恢复数据（404 还会释放旧会话），状态置 Failed，摘要标记 Abort；错误按场景显示（认证失效回登录卡片；其余可能显示在页面提示/通知）。</li>
+</ul>
+</li>
+<li>运行期间：<strong>开始测试</strong> 被锁定；<strong>停止测试</strong> 可点击请求中止；主表当前 Step 有运行指示，进度/时长每秒更新；页面可在宽限期内刷新/重新进入恢复（见 4.6）。运行结束（含中止/失败）后 <code>开始测试</code> 重新可用，可再次开始新测试（可复用同一会话，直到登出/关闭/后端重启）。</li>
+</ol>
+<p><strong>TapPlan 搜索规则（当前后端默认）</strong>：<code>ExecutionPaths:RequireProductCodeInFileName=true</code>（默认）时，仅当计划<strong>文件名</strong>（不区分大小写）包含查询的产品编码（由 lookup 快照的 <code>productCode</code> 传入）才匹配；设为 <code>false</code> 时后端按计划名、文件名或计划 XML/文件名的 <code>ProductCodes</code>/<code>产品编码</code> 元数据不区分大小写匹配。界面提示中的“文件名、计划名称或 ProductCodes 元数据”描述的是关闭文件名限制后的完整规则；默认配置下若搜不到计划，请确认产品编码出现在 <code>.TapPlan</code> 文件名中（或请管理员调整配置）。</p>
+<h3 id="sec-9">4.3 运行中的结果表与显示</h3>
+<ul>
+<li><strong>表头来源（Runner 元数据）</strong>：尚未收到任何结果表前，主表动态列取自后端 <code>GET /api/v1/settings</code> 返回的 <code>resultDisplay.columns</code>——即 Runner Host 的 <code>Runner:ResultDisplay</code> 配置经控制 Runner 计算出的有效默认列（默认六列：Result Name / Result / Low / High / Unit / Verdict，可重命名/重排/隐藏列）。后端未提供时前端回退到本地旧六列。</li>
+<li><strong>首张标准测量表到达后</strong>：主表列切换为该结果表 <code>Display.Columns</code>（同样的配置投影）；后续标准测量表沿用该显示 schema；任意列标题/顺序/是否显示以 Runner 配置为准，前端不写死列名。</li>
+<li><strong>自定义/非标准结果表</strong>：不以通用测量 schema 展示的结果表进入可展开额外结果区，按 <code>Display.Columns</code> 与 <code>Display.Rows</code> 通用渲染：列标题、顺序、类型（数字右对齐，布尔/文本/日期等按 <code>ResultCell.Kind</code> 格式化）、任意插件列都不需要前端识别插件。隐藏/重命名/重排列不会丢原始数据。</li>
+<li><strong>判定与颜色独立于显示</strong>：Pass（成功色）/Fail（错误色）/Abort（警告色）/Inconclusive（次色）/NotSet（无 chip，常显示空白）来自独立语义测量与 Step 终态；即使 Runner 配置隐藏 <code>Verdict</code> 列或重排列，Step/行判定、颜色、最终 verdict、水印与 Repeat 退役判定仍然正确。若 Verdict 列存在且测量行自带 Verdict 为 NotSet，主表可回退显示该 Step 终态判定。</li>
+<li><strong>行组织</strong>：主表为每个 leaf Step 的每次 StepRun 展示一行/多行结果；同一 Step 重复执行且 Repeat 关闭时多次 StepRun 都会列出（按到达顺序/时长），Repeat 开启时只保留最近周期（见 4.4）。无结果行的步骤仍占位显示状态/时长；未出现在 PlanLoaded 中的孤立结果也会显示，避免静默丢失；同一计划若出现重复 Step GUID，按出现次序与 StepRun 配对。</li>
+<li><strong>Duration/Timestamp</strong>：Duration 对单 Step 使用原始测量毫秒：<code>&lt;1000 ms</code> 显示四舍五入的整数毫秒（如 <code>850 ms</code>），<code>≥1000 ms</code> 显示向下取整的整秒（如 <code>12 s</code>）；运行中超过 1 秒后每秒刷新整秒显示（不足 1 秒的运行中步骤不提前显示时长）；顶层计划摘要时长始终为向下取整整秒（<code>0 s</code> 等）。Timestamp 显示本地时间或本地化时间串。</li>
+</ul>
+<h3 id="sec-10">4.4 Repeat 显示偏好（仅显示最后周期）</h3>
+<ul>
+<li>路径：顶栏 <strong>偏好设置 / Preferences → 结果显示偏好 / Results display → 仅显示最后一个循环的 Step 结果 / Show last cycle step result only</strong>（<code>settings.showLastCycleOnly</code>）。默认关闭；修改即时生效并持久化到本浏览器 <code>localStorage</code>（<code>cdpt.frontend.settings.v2</code>，旧的 <code>lastCycleResult</code> 值自动迁移）。</li>
+<li>开启效果：同一 TestStep 的新 <code>StepRun</code> 开始（<code>stepStarted</code>/新一组结果/重试快照）时，前端将旧 StepRun 以及该 Step 的子 Step（父 Step 重复时为整个子树）的结果行、结果表与状态退役并从显示中移除；该 Step 显示最近周期的结果/时长/状态。迟到的旧 <code>stepStarted/stepFinished/result/snapshot</code> 因 <code>retiredStepRuns</code> 防护不会复活旧周期或改写新周期状态。</li>
+<li>关闭效果：不退役历史，所有周期的 StepRun 与结果按到达顺序累积显示（Step 用例进度仍按计划叶子 Step 计一次）。</li>
+<li>作用范围：<strong>仅当前浏览器标签页的 Execution 结果显示</strong>，不写入后端、不改变 Runner/OpenTAP 输出、TestLog、其他标签页/浏览器、服务端内存结果或 OpenTAP HTML 报告；对 Authoring Debug 结果表无影响；与任何可选测试库或 ComponentSettings 组件是否安装无关。刷新/重进页面后从本地偏好恢复开关值；后端仍保留完整事件流用于恢复/其他消费者。</li>
+</ul>
+<h3 id="sec-11">4.5 运行日志</h3>
+<ul>
+<li>是否显示日志面板由 Preferences 的 <code>显示运行日志</code> 决定；日志级别由 <code>日志等级</code> 决定。运行启动时当前 <code>showLogs</code> 与 <code>logLevel</code> 随 StartRunRequest 发送（Runner 据此决定是否推送 OpenTAP 日志及最低级别；TestLog 文件仍按 Runner 配置写入）。页面已接收/已轮询到的日志在本地按所选级别过滤（Trace&lt;Debug&lt;Information&lt;Warning&lt;Error&lt;Critical）；降低等级可看到更多已接收行，提高等级则隐藏低级别行。</li>
+<li>面板展开时可用拖拽分隔条调整高度；虚拟列表只渲染可见行，适合大量日志；自动滚动主表只影响主表，不自动滚动日志。日志行含时间戳、级别与消息文本。</li>
+<li>断线后恢复：重连时同步快照并从 <code>/logs</code> REST 重放补全日志，按“级别+时间+消息”去重避免重复；服务端日志流是诊断流，后端队列写满时可丢弃并计数（<code>DroppedLogs</code>），核心结果/控制事件不丢。<code>输出/runtime/testlogs</code> 中的每 Run TestLog 与 NLog 才是持久日志证据；API 重启后内存历史不可恢复。</li>
+</ul>
+<h3 id="sec-12">4.6 停止、刷新/切换与断线恢复</h3>
+<ul>
+<li><strong>停止测试 / Stop Testing</strong>：仅在当前标签持有运行且非 busy 时可点；发送 <code>POST /sessions/{id}/runs/{runId}/abort</code>，后端 CAS 标记 Aborting 并向 Runner 发送 abort，超时强制终止；结束后终态为 Terminated/Abort（界面显示 Abort 判定与摘要）。重复点击/停止失败的错误显示在页面（认证失效抑制）。Execution 没有暂停按钮；后端 <code>pause-toggle</code> 对 OpenTAP 也是 no-op。</li>
+<li><strong>刷新页面 / 暂时断线</strong>：浏览器刷新或 SignalR 断线后，页面在宽限期内（后端默认 <code>Execution:Lease:GracePeriodSeconds=8</code>）重连/重新认领会话，通过 <code>sessionStorage</code> 的 session/owner/run 标识恢复：Restoring → 状态/结果/日志轮询与快照补充，页面标题/摘要显示原测试信息；进度区可能短暂显示恢复中/锁定。超过宽限期仍无连接，后端会中止该会话活动 Run；重新打开页面会看到终态/错误并按新状态恢复，不能继续原运行。</li>
+<li><strong>切换到 Development 再返回</strong>：路由切换不主动删除 Execution 的 session/run；返回 Execution 时 <code>connect()</code> 恢复同一会话（若连接保持则继续，若已断开按宽限期规则处理）。页面卸载仅停止本地计时，不删 session。</li>
+<li><strong>显式关闭/退出</strong>：浏览器关闭标签页/隐藏页面会断开租约连接，后端按宽限期处理（可能中止 Run）；Execution <strong>退出登录 / Logout</strong> 会立即删除会话并中止运行；Development 页面隐藏/关闭会立即删除 Authoring 会话释放 Runner（不保存未保存的 TapPlan 修改）。</li>
+<li><strong>API 重启/会话丢失</strong>：当轮询 status/snapshot 收到 404/不可恢复会话错误时，前端结束本地运行展示并按访问模式处理（LocalTrusted 自动重建新会话；RemoteAuthenticated 回到登录卡片/必要时重新登录）；此前的内存结果/日志不可恢复，摘要可能显示失败/终止，请重新开始测试。</li>
+</ul>
+<h3 id="sec-13">4.7 启动失败/错误提示速查</h3>
+<table>
+<thead>
+<tr>
+<th>界面现象</th>
+<th>含义/处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进度区 <code>loading</code> 不消</td>
+<td>正在提交启动/等待后端接受（会超时或失败后变 error）；确认后端与 Runner 日志；网络极慢时等待/重试</td>
+</tr>
+<tr>
+<td>进度区 <code>error</code> + 错误文本 + <strong>重试</strong></td>
+<td>启动失败且保留了待确认启动（瞬时错误）：直接点重试，沿用相同幂等键/选择；若错误为 409/401/403 等不可恢复错误会清 pending，不会出现重试；根据错误文本处理（如 409 <code>session_busy</code> 等）</td>
+</tr>
+<tr>
+<td>Start 按钮灰色</td>
+<td>未连接后端、运行/启动中（locked）、恢复中、存在未确认启动或未登录（Remote）；等待/重试/停止/登录</td>
+</tr>
+<tr>
+<td>对话框 <code>Search TapPlans for Product</code> 变 <code>Retry DUT Lookup</code> + 红 alert</td>
+<td>DUT 信息查询失败（provider 不可用/后端错误/SN 或产品编码不合法）；修改输入或重试；<code>503</code> 为未注册 provider、provider 异常或内置 Http 连接失败/超时/非2xx；<code>502</code> 常因上游响应不符合快照契约（由后端配置排查）；<code>410</code>/<code>409</code> 过期/已消费需重新查询</td>
+</tr>
+<tr>
+<td>无匹配 TapPlan warning</td>
+<td>默认配置按产品编码出现在 <code>.TapPlan</code> 文件名中搜索；无文件则需管理员放置/重命名或调整 <code>RequireProductCodeInFileName=false</code>；演示计划可用时用 <code>DEMO-1000</code></td>
+</tr>
+<tr>
+<td>Start 成功后按钮变灰并显示运行状态</td>
+<td>正常运行中（运行锁定开启）；用 <strong>停止测试</strong> 结束或等待终态</td>
+</tr>
+<tr>
+<td>停止后状态未立刻终止</td>
+<td>后端发送 abort，Runner 优雅退出最多等待 <code>AbortTimeoutSeconds</code>（默认 15s），超时强制终止；之后应看到 Terminated/Abort。若界面仍无变化，检查后端日志</td>
+</tr>
+<tr>
+<td>结果表列与预期不同/缺少 Verdict</td>
+<td>列由 Runner <code>Runner:ResultDisplay</code> 经后端元数据/结果表 display 决定；隐藏列不影响业务判定/颜色/水印；请管理员检查配置后重启 API（见后端手册 8.1）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-14">5. Development 工作区操作指南</h2>
+<h3 id="sec-15">5.1 登录与初始加载</h3>
+<ol>
+<li>在 <code>multi</code> 模式点击顶栏 <strong>模式 / Mode → 开发 / Development</strong>，或在 <code>development</code> 构建下直接访问 <code>/development</code>。未登录显示开发登录卡片（用户名默认 <code>admin</code>，密码空）；输入 CDPT 账号密码点击 <strong>登录 / Sign in</strong>。</li>
+<li>登录成功后显示加载卡片（<code>正在加载 TapPlan、Bench 配置和组件…</code> / 打开计划时 <code>正在打开 TapPlan...</code>），后台创建 Authoring Runner 会话、读取计划列表与设置概览、把会话绑定到当前 Bench Profile 并加载 Bench 详情；默认计划下拉选中列表第一个文件（不会自动打开）。</li>
+<li>主界面顶部为开发工具栏：标题 <strong>开发模式 / Development Mode</strong>、<strong>会话就绪 / session ready</strong>（或错误/无会话提示）状态、标签页 <strong>TapPlan 编辑器 / TapPlan Editor</strong> 与 <strong>调试 / Debug</strong>（实际标签英文 <code>TapPlan Editor</code>/<code>Debug</code>），其下是计划/Profile/组件操作行与 dirty/saved chip；再下方为计划编辑主区（左侧计划浏览器 + Step 序列，中间/右侧 Step 属性面板）或调试主区（左侧步骤树、右侧调试计划与调试输出）。</li>
+</ol>
+<h3 id="sec-16">5.2 计划文件与 Bench/组件选择（工具栏）</h3>
+<table>
+<thead>
+<tr>
+<th>控件</th>
+<th>启用条件/行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TapPlan 下拉（<code>planFiles</code>，显示 fileName）</td>
+<td>列出配置 TapPlan 根目录顶层 <code>.TapPlan</code>；已有活动计划/调试活跃/忙时禁用</td>
+</tr>
+<tr>
+<td><strong>打开 / Open</strong></td>
+<td>选中文件存在、无活动计划、非忙、非调试活跃时可用；打开当前下拉选中的计划（替换/载入到 Runner），显示计划警告对话框（如有 XML/DLL 不匹配/DLL 缺失等 warnings），资源问题显示横幅/Step 图标；<code>dirty=false</code></td>
+</tr>
+<tr>
+<td><strong>关闭 / Close</strong></td>
+<td>有活动计划、非忙、非调试活跃时可用；若 <code>dirty</code> 弹出确认“当前 TapPlan 有未保存修改。确定：保存并关闭 / 取消：不保存直接关闭”：确定则先保存（失败则不关闭），取消则丢弃修改并关闭；关闭后清空 Step/草稿/Debug/警告，解锁 Profile 与组件操作</td>
+</tr>
+<tr>
+<td><strong>新建 / New</strong></td>
+<td>仅 TapPlan 编辑器标签且当前无活动计划、非忙时可用；弹出“新建 TapPlan”对话框：输入以 <code>.TapPlan</code> 结尾、不带目录的文件名（提示：TapPlan 只保存到配置的 TapPlan 目录）；创建成功即保存到磁盘并成为活动计划、<code>dirty=false</code>；重名/非法名/越界返回错误</td>
+</tr>
+<tr>
+<td><strong>保存 / Save</strong></td>
+<td>有活动计划且非忙可用；若当前计划有资源问题集合（<code>plan.issues</code>）先弹出确认“该 TapPlan 有 N 个缺失或无效的资源引用。保存会保留当前已解析的值，并清除无法解析的引用。是否继续？”；确认后保存当前活动文件并刷新计划列表（辅助刷新失败不影响保存成功）；成功后 <code>dirty=false</code></td>
+</tr>
+<tr>
+<td><strong>另存为 / Save As</strong></td>
+<td>有活动计划且非忙可用；弹出“TapPlan 另存为”：输入与当前文件名不同的新文件名（不带目录）；省略扩展名自动补 <code>.TapPlan</code>，其他扩展名报错；不能与当前计划同名（提示 <code>新文件名不能与当前 TapPlan 文件名相同。</code>）；目标已存在/非法/越界由后端拒绝；原文件保持不变，成功后活动计划切换到新文件、<code>dirty=false</code> 并刷新列表。有资源问题时同样先确认保存</td>
+</tr>
+<tr>
+<td><strong>刷新 / Refresh</strong></td>
+<td>非忙、非调试活跃时可用；若 <code>dirty</code> 先确认是否在刷新前保存（确定则先静默保存，失败则中止；取消则中止）；随后删除旧 Authoring 会话/释放 Runner、新建会话、重新加载计划列表/设置/Bench、清空类型缓存与 Debug 状态；若刷新前有当前计划文件则尝试重新打开（否则无计划时打开列表第一个）；成功提示“已刷新插件、配置和 TapPlan。”</td>
+</tr>
+<tr>
+<td><strong>Bench 配置 / Bench Profile 下拉</strong></td>
+<td>仅无活动计划、非忙、非调试活跃时可用（列表来自 <code>settingsOverview.profiles</code>，当前值 <code>profileName</code>）；切换会先更新会话 Profile、再更新全局 Profile 并重载 Bench/刷新类型缓存，任一步失败由切换状态机回滚并显示错误（<code>benchProfileSwitch</code>）；保存 Profile 后若计划已关闭不自动重开旧计划</td>
+</tr>
+<tr>
+<td><strong>Bench 详情 / Bench Details</strong></td>
+<td>无活动计划、Bench 已加载、非忙时可用；打开 Bench 编辑器对话框（见 5.3）</td>
+</tr>
+<tr>
+<td><strong>组件设置 / Component Settings 下拉 + 编辑组件 / Edit Component</strong></td>
+<td>仅 TapPlan 编辑器标签且无活动计划、非忙；下拉列出 <code>settingsOverview.components</code>，默认优先 <code>OpenTap.EngineSettings</code>；选择后点击编辑打开通用组件设置对话框（同 Settings 菜单）</td>
+</tr>
+<tr>
+<td><strong>添加组件 / Add Component</strong></td>
+<td>仅 TapPlan 编辑器标签且无活动计划、非忙时可用；打开“添加 Component Settings”对话框：只列出已加载 DLL 中发现但 Settings 下尚无对应 XML 的组件类型；选中后点击 <strong>添加 / Add</strong> 创建（写入默认 XML 值）并刷新概览、自动选中新组件；无可用项显示“没有发现缺失的 ComponentSettings；DLL 与 Settings 已同步。”</td>
+</tr>
+<tr>
+<td>dirty/saved chip</td>
+<td>计划有未保存修改显示 <code>TapPlan 未保存</code>（warning），否则 <code>已保存</code>（success）；保存/另存/关闭/刷新/新建成功后更新</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profile/组件在计划打开后锁定</strong>：已有活动计划时 Bench Profile 下拉、Bench Details、组件编辑/添加均禁用，避免编辑中的计划与 Bench/组件状态不一致；关闭计划（必要时先保存）或刷新释放后再操作。调试活跃时 Close/Refresh/Profile 切换等也被禁用（需先中止调试）。</p>
+<h3 id="sec-17">5.3 Bench 配置编辑器（Bench Details）</h3>
+<ul>
+<li>打开后为三栏布局：左侧 <strong>配置 / Profiles</strong> 列表（显示 Profile 名；顶部 <strong>添加 / Add</strong> 新建 Profile 对话框输入配置名称创建；<strong>删除 / Delete</strong> 需 <code>window.confirm(&quot;Delete Bench profile '&lt;name&gt;'?&quot;)</code> 确认）；中间按 <strong>仪表 / Instruments</strong>、<strong>DUT</strong>、<strong>连接 / Connections</strong> 三组展示资源（可 <strong>添加资源 / Add Resource</strong> 从插件类型列表搜索选择并添加；选中资源可改名 <strong>名称 / Name</strong>、<strong>删除资源 / Delete Resource</strong>；资源名称为空/非法时后端校验）；右侧为所选资源的参数编辑区（通用 <code>ParameterEditor</code> 渲染标量/只读/资源选择等，资源缺失显示候选列表；参数变更即时反映在草稿，提示“资源已更新。保存配置后持久化。”）。</li>
+<li>添加资源对话框按当前组 <code>kind</code>（instrument/dut/connection）懒加载 <code>getSettingResourceTypes</code>，可按显示名搜索并按组展示；选择类型点击 <strong>添加 / Add</strong> 后资源加入草稿；类型列表保持打开可继续添加（状态栏提示）。</li>
+<li>保存配置：点击 <strong>保存配置 / Save Profile</strong> 调用 <code>saveBenchProfile</code> 提交 <code>{instruments, duts, connections}</code>（名称/参数/启用状态）。若后端诊断含 obsolete 值（XML 中存在 DLL 已不再支持的字段），先 <code>window.confirm</code> 提示将移除这些值，确认才保存；保存成功重新获取 Bench 草稿与 <code>settingsOverview</code>，若保存的是当前 Profile 且当前无未保存计划则 <code>refreshAfterProfileSave()</code>（重新绑定会话 Profile、重载类型/概览/Bench，若仍有打开的计划则重新打开它），否则仅提示“Bench 配置已保存到 XML。”并保持当前计划/编辑状态；保存失败显示错误并保留草稿（后端会回滚缓存/XML）。</li>
+<li><strong>Result Listener 不在 Bench 编辑器内</strong>：它由 OpenTAP <code>OpenTap.ResultSettings</code> 组件设置管理（由通用 ComponentSettings 编辑器/或外部 OpenTAP 安装配置）；Execution 的 Profile 详情只读展示结果监听器名称。</li>
+<li>关闭编辑器不影响已保存内容；未保存的草稿仅存在对话框生命周期内，关闭后丢弃（需要时重新打开）。</li>
+</ul>
+<h3 id="sec-18">5.4 TapPlan 编辑器：步骤树与属性</h3>
+<ul>
+<li><strong>计划浏览器/步骤树</strong>（左侧）：树形显示当前计划的 Step（Racine）；顶部工具：<strong>添加 Step / Add Step</strong>、<strong>复制 / Copy</strong>、<strong>粘贴 / Paste</strong>、<strong>删除 / Delete</strong>、<strong>参数 / Parameters</strong>（打开 TapPlan 参数管理器）、<strong>输入 / 输出 / Input/Output</strong>（打开绑定面板）。提示 <code>Ctrl+C / Ctrl+V / Delete · 拖拽 Step 可排序</code>。</li>
+<li><strong>添加 Step</strong>：点击 <strong>添加 Step / Add Step</strong> 打开对话框（首次打开懒加载 <code>getStepTypes</code> 插件清单）：搜索 Step（显示名/类型名过滤）、按插件组分组选择类型；可选 <strong>添加为 {name} 的子 Step / Add as child</strong>（仅当选中 Step 可接受子节点时，否则子 Step 以选中 Step 后的兄弟添加）；输入 Step 名称（可空，默认类型显示名）；点击 <strong>添加 / Add</strong> 后调用后端添加并回到树中选中新 Step；对话框保持打开、类型选择重置，可连续添加。</li>
+<li><strong>选择 Step 与属性面板</strong>：单击树节点选中（<code>selectedStepId</code>），右侧显示 <strong>Step 属性 / Step Properties</strong> 与路径、<strong>多步编辑 / Multi Edit</strong> 按钮（选择两个及以上 Step 时可用：打开 <code>多 Step Annotation 编辑</code> 对话框，用 OpenTAP 多对象 Annotation 合并预览同名字段，修改后一次性写回每个选中 Step 并标 dirty）、<strong>Step 名称 / Step Name</strong> 文本框、<strong>启用 / Enabled</strong> 开关、<strong>补充参数 / Additional Parameters</strong> 区（显示 <code>AuthoringPluginParameter</code>：按参数类型/只读/枚举/资源候选渲染；资源参数带选择器；布尔/数值/字符串等控件；每个参数下显示当前值/默认值/分组/描述等提示）；<strong>应用 Step / Apply Step</strong> 按钮 + 状态文字（<code>Step 有未应用修改。</code> / <code>Step 与 Runner 同步。</code>）。</li>
+<li><strong>修改与 Apply</strong>：修改名称/启用/补充参数后 <code>stepDirty=true</code>（草稿）；点击 <strong>应用 Step</strong> 时会把当前输入 blur、等待该 Step 的 Annotation 写入队列清空（有 Annotation 错误时中止 Apply），调用后端 <code>applyStep</code> 提交变化/用户新选择的参数；响应仅合并回该 Step，成功 <code>dirty=true, stepDirty=false</code>，提示“Step 已应用到 Runner（保存 TapPlan 后持久化）”。<strong>未点击 Apply 的草稿不会发给后端；未保存 TapPlan 时修改只在 Runner 内存，关闭/刷新会丢失</strong>。</li>
+<li><strong>复制/剪切/粘贴/删除/上下文菜单</strong>：树节点右键菜单（或工具栏）：<strong>复制</strong>（取 Step XML 到系统剪贴板，提示已复制）、<strong>剪切</strong>（复制后删除，标 dirty）、<strong>粘贴</strong>（读取剪贴板 XML 插入为选中 Step 之后；剪贴板空/不可用报错）、<strong>删除</strong>（删除选中 Step 并标 dirty）；快捷键 Ctrl+C/Ctrl+V/Delete 在焦点不在输入框/弹层时生效；删除后提示“Step 已删除（保存 TapPlan 后持久化）”。剪切/粘贴/删除仅即时作用于 Runner 内存计划，仍需 <strong>保存 TapPlan</strong> 持久化。</li>
+<li><strong>拖拽排序</strong>：拖动 Step 到目标 Step 的上 1/4（之前）、下 1/4（之后）或中间（作为子 Step，仅 <code>canAcceptChildren</code> 的 Step）；非法目标（自身/后代/非容器中间）不高亮；放下后调 <code>moveStepTo</code> 并标 dirty；拖动中有自定义行幽灵预览与禁止拖动指示。</li>
+<li><strong>计划警告/错误</strong>：打开计划若有 warnings（例如部分 Step/参数无法用已安装 DLL 加载）弹出 <strong>TapPlan 警告 / TapPlan Warnings</strong> 对话框及说明“部分 Step 或参数无法用当前已安装的 DLL 加载。编辑器只显示当前插件支持的 Step。”；可关闭对话框，问题本身保留在计划/资源问题集合中（见 5.7）。</li>
+<li><strong>懒加载 Annotation</strong>：打开计划后每个 Step 的 <code>annotations</code> 可能为 <code>null</code>（后端延迟加载）；选中 Step 时 <code>ensureStepAnnotations</code> 调 <code>getMultiAnnotations</code> 拉取并回填到该节点（不影响其他 Step 草稿），随后属性面板渲染该 Step 的 Annotation 树与补充参数。</li>
+</ul>
+<h3 id="sec-19">5.5 Annotation 渲染与写入（属性面板内）</h3>
+<ul>
+<li>属性面板中的注解区按后端节点 <code>Kind</code>（<code>annotationRegistry</code> 映射的渲染能力）渲染：标量文本/数字/布尔/枚举/多选/flags、只读字段、可见/启用条件、错误列表、单位/描述/示例/帮助链接、资源候选（<code>choices</code>，选择有效资源）、文件/目录路径（可浏览服务器路径选择/输入，受后端 <code>FilePathRoots</code> 限制）、列表/表格（<code>CollectionRows</code>/<code>Columns</code>/<code>CanAdd</code>/<code>CanRemove</code>：集合编辑器可增删行/列、固定大小、行内编辑）、嵌套成员（<code>Members</code>/<code>Forwarded</code>）、菜单项/动作（<code>MenuItems</code>）、自定义类型扩展（<code>CustomType</code>）等。未知或未实现的能力退化为通用字段/集合，不按插件类型分支。</li>
+<li><strong>字段级写入</strong>：编辑 Annotation 字段（失焦/选择/回车/集合应用/菜单动作）会入队串行写入后端（<code>setAnnotation</code>/<code>setMultiAnnotation</code>），界面显示 pending/错误状态；写入响应只合并发起 Step 的 annotations/issues/warnings（<code>applyAnnotationPatch</code>），不会覆盖用户已切换到其他 Step 的草稿。失败时字段旁显示错误图标与后端原因，保留用户草稿直到该字段写入成功；其他字段成功不会清除该错误。顶部/属性区有 busy/operation 提示；保存 TapPlan 前会等待/由 Apply 等待所有 pending 写入。</li>
+<li><strong>资源参数/缺失资源</strong>：Step 的补充参数中资源类型字段显示为资源选择器（候选来自当前 Bench Profile 实现对应接口的资源/列表；<code>resource-list</code> 可为 <code>[]</code>）；若后端 <code>PlanLoader</code> 标记了缺失/无效资源（<code>issues</code>），该字段在选中有效候选前显示为空/空列表（草稿不自动采用无效旧值），红色问题由 5.7 管理；选择有效候选仅标记待应用，必须点击 <strong>应用 Step</strong> 才会写回并让后端清除该 Step/该参数的问题（<code>buildApplyStepParameters</code> 只提交用户新选择的资源/变化字段）。关联其他字段的 Apply 不会误清除未解决资源的问题。</li>
+<li><strong>多步编辑</strong>：选中 2+ 个 TestStep 后点击 <strong>多步编辑 / Multi Edit</strong>，加载 <code>getMultiAnnotations(stepIds)</code> 的多对象合并描述；同名字段显示共同值/差异/可选状态，只读或不适用字段隐藏（<code>HideOnMultiSelect</code>），列表/flags/多选使用结构化 <code>Values</code> 往返；应用调用 <code>setMultiAnnotation(stepIds, member, value, values)</code> 写入每个 Step，返回最新计划并标 dirty；写失败/未知值/异常由后端回滚并显示错误，草稿保留。选中少于 2 个提示“请至少选择两个 TestStep。”</li>
+<li><strong>文件/目录选择器</strong>：文件/目录参数显示 <strong>选择文件 / Select File</strong> 或 <strong>选择目录 / Select Directory</strong> 打开对话框；默认浏览根为 <code>TAP_PATH</code>（<code>fileBrowserRoot</code>）；可切换服务器路径视图输入绝对路径并用 <code>files/validate</code> 校验存在/目录/文件/父目录提示；选择后回填字段。路径值是否允许在根外由后端参数校验决定（浏览仅限可信根）。</li>
+</ul>
+<h3 id="sec-20">5.6 参数化与 TapPlan 参数管理器</h3>
+<ul>
+<li>在 Step 属性的参数菜单（每个参数行）选择 <strong>参数化... / Parameterize...</strong>（可到当前 Step 或 TapPlan/TestPlan 作用域）→ 打开 <code>ParameterCreateDialog</code>：显示来源 <code>{step} / {member}</code>、作用域（TapPlan 或 Step）、参数名称（留空使用默认名；提示“同名且类型兼容的已有参数会被合并”）；确认后调用 <code>createParameter</code>，后端把该成员绑定到新/已有参数并返回最新 plan；状态提示“参数已更新，保存 TapPlan 后持久化。”并标 dirty。取消参数化/编辑所属参数通过参数菜单中的 <strong>取消参数化 / Unparameterize</strong>、<strong>编辑所属参数... / Edit owning parameter...</strong> 等动作。</li>
+<li>工具栏/属性区 <strong>参数 / Parameters</strong> 打开 <strong>TapPlan 参数 / TapPlan Parameters</strong> 管理器：左侧搜索框过滤参数、参数列表（名称/作用域等），右侧参数值编辑、绑定成员表（成员、Step 路径、<strong>定位 Step / Locate Step</strong>、<strong>取消绑定 / Unbind</strong>）、<strong>删除参数</strong>（确认“删除参数“{name}”并解除其全部成员绑定？”）；无参数显示“暂无参数。请在 Step 属性的参数菜单中选择参数化。”；无绑定显示“该参数没有绑定成员。”；选择参数后显示值与绑定，未选择提示“选择一个参数以查看值和绑定。”。</li>
+<li>修改参数值：在参数管理器中编辑值（标量/资源/列表等按类型）→ <code>updateParameter</code> 返回最新计划并标 dirty（提示“参数已更新，保存 TapPlan 后持久化。”）；<strong>取消绑定</strong> 调用 <code>unbindParameter(scopeStepId, name, stepId, member)</code> 从该成员解绑但不删除参数；<strong>删除参数</strong> 调用 <code>deleteParameter</code> 解除全部绑定；定位 Step 关闭/切换选中并确保该 Step 加载 Annotation。所有参数化变更都在 Runner 内存计划中，需保存 TapPlan 才写入磁盘。</li>
+<li>参数的作用域与命名规则由后端 OpenTAP 动态成员决定（CDPT 不建独立参数表）；参数支持的类型/默认值/只读性以属性面板返回的 Annotation 为准；类型不兼容/同名合并失败等错误显示顶层/对话框错误。</li>
+</ul>
+<h3 id="sec-21">5.7 Input/Output 绑定与 Input&lt;T&gt; 引用</h3>
+<ol>
+<li>点击工具栏 <strong>输入 / 输出 / Input/Output</strong> 打开面板（<code>getInputOutput</code> 拉取当前计划的 Links 与 References）。面板含搜索框（搜索输入/输出绑定）与两个列表区：<strong>Output 绑定 / Output Bindings</strong>（普通成员绑定到 Output：显示输入、输出、来源、可用时机 <code>availability</code> 等；无绑定显示“当前没有普通成员绑定到 Output。”）与 <strong>Input&lt;T&gt; 引用 / Input&lt;T&gt; References</strong>（显示输入引用及已连接来源；无引用显示“当前 TapPlan 中没有 Input&lt;T&gt; 引用。”）；点击 <strong>定位 Step / Locate</strong> 关闭面板并选中关联 Step。</li>
+<li>绑定 Output：在 Step 属性/Annotation 的输入节点上点击 <strong>绑定 Output... / Bind Output...</strong>（或面板中相应输入行的绑定按钮）→ 加载 <code>getAvailableOutputs(sessionId, stepId, member)</code> → 打开 <strong>选择 Output / Select Output</strong> 对话框：可按 Step、成员或类型搜索（搜索框 <code>Search Steps, members or types</code>）；候选按作用域/类型过滤，兼容项列出（Step 路径/成员/显示名/类型/可用时机 <code>availability</code> 描述如输出何时可用）；不兼容或因作用域隐藏的候选不显示，底部提示“另有 N 个输出因作用域或类型不兼容而隐藏。”；无兼容项显示“没有找到可用于该输入的输出。”。选择后 <code>assignInputOutput</code> 绑定并更新 plan、标 dirty，面板/提示“输入/输出绑定已更新，保存 TapPlan 后持久化。”。</li>
+<li>解绑/更改：已绑定的输入可点击 <strong>取消 Output 绑定 / Unassign Output</strong>（<code>unassignInputOutput</code>）；Input&lt;T&gt; 对象可打开 <strong>Input Reference / 输入引用</strong> 编辑器（<code>InputReferenceEditor</code>）选择/清除 Source Step 与成员（<code>setInputReference</code>，传 null 清除）；面板中的解绑/操作同样更新计划标 dirty。</li>
+<li>绑定只改变 Runner 内存中的 TapPlan，必须 <strong>保存 / Save</strong> 才持久化；失败的绑定/权限/兼容性错误显示在对话框或页面错误区；绑定关系与候选可用时机由后端 OpenTAP 插件反射决定，前端不识别插件类型。</li>
+</ol>
+<h3 id="sec-22">5.8 调试（Debug 标签）</h3>
+<ul>
+<li>点击顶部 <strong>调试 / Debug</strong> 标签进入调试布局：左侧仍是计划步骤树（支持右键菜单，见下），右侧上方为 <strong>调试 TapPlan / Debug TapPlan</strong>（显示计划文件名、Profile、提示“右键点击 Step 可设置断点、运行或跳转。”），下方为 <strong>调试输出 / Debug Output</strong>（状态 chip、状态文本、测量结果表、日志）。</li>
+<li>调试前：若 TapPlan 有未保存修改，点击 Run/Run Selected Step 会自动先静默保存（保存失败则不启动）；无 fileName/无 Bench Profile 时报错并中止；开始新调试运行会清空上次 results/debugResultTables/logs/各 Step 时长，并把 debug 状态置 <code>starting</code>；breakpoints 列表来自当前树右键/工具；调试轮询由 <code>DebugEventPoller</code> 串行发起 <code>events?after=</code>。</li>
+<li>控制按钮：
+<ul>
+<li><strong>运行 / Run</strong>：未处于调试时启动完整计划调试（<code>mode: 'run'</code>）；当调试已暂停时该按钮文案变为 <strong>继续 / Resume</strong>，点击仅恢复运行到下一个断点/结束（不重置结果、日志、断点）。</li>
+<li><strong>运行选中 Step / Run Selected Step</strong>：选中一个 Step 后以 <code>mode: 'single'</code> 运行该 Step（<code>stepId</code> 指定），需非活跃调试/可启动状态；可来自右键“运行此 Step”。</li>
+<li><strong>暂停 / Pause</strong>：仅 <code>running</code> 时可用，向后端发 <code>pause</code>（后端在当前 Step 边界/下一个可中断点暂停）；<strong>单步 / Step</strong> 仅 <code>paused</code> 时可用（执行一个 Step 后再次暂停）；<strong>跳转 / Jump</strong> 仅 <code>paused</code> 且有选中 Step 时可用（<code>jumpDebug(stepId)</code>，跳到选中 Step 并在目标处再次暂停，见后端 AuthoringDebugger）；<strong>中止 / Abort</strong> 在 <code>starting/running/paused</code> 活跃时可用，取消调试并收集终态。按钮在 busy/无会话等条件下整体禁用；Pause 请求后在状态变 <code>paused</code> 前按钮仍按当前状态控制。</li>
+</ul>
+</li>
+<li>断点：在步骤树/调试步骤列表右键目标 Step 选择 <strong>设置断点 / Set Breakpoint</strong> 或 <strong>清除断点 / Clear Breakpoint</strong>；或 <strong>清除所有断点 / Clear All Breakpoints</strong>；调试活跃时断点变更立即调用 <code>setDebugBreakpoints</code> 同步（<code>toggleBreakpoint</code> 等待同步），非活跃时只更新本地列表并在下次 <code>debugStart</code> 传入；新会话/重载重置断点。</li>
+<li>单箭头指针与状态：树上只显示一个当前/下一执行位置箭头（<code>debugStepPointer</code>：暂停优先 <code>pausedAtStepId</code>，否则 <code>currentStepId</code>，终态清空；步骤间隙保持当前 Step，不闪烁）；状态 chip 颜色（paused warning、running/starting primary、completed success、terminated/failed/error 等 error、idle 默认）；状态文本显示“已暂停在 {name}”“正在运行 {name}”“最后执行的 Step：{name}” “运行结束”或“当前没有调试运行”。后端事件 <code>debugState</code> 更新状态/当前/暂停 Step，<code>breakpointHit</code> 置暂停，<code>stepStarted/stepFinished</code> 更新指针与 Step 时长，<code>runCompleted</code> 更新终态，<code>error</code> 显示错误。</li>
+<li>调试输出：测量结果表使用与 Execution 相同的 schema 选择逻辑（首张 v2 <code>Measurement</code> 表 display 列 → 后端 <code>defaultResultDisplay.columns</code> → 本地旧六列）；v2 表按 <code>semanticMeasurements</code> 行 + display 行显示（<code>stepId/stepName/stepRunId</code>、各语义字段、display 值），非 Measurement/旧 <code>rows</code> 按 legacy 行显示；结果表与日志都随事件轮询增量更新；日志区按 <code>payload.level/message/timestamp</code> 显示，批量（约 100ms）合并，最多保留最近 500 行，可折叠、可拖拽高度（100..视口-260）。调试结果/日志仅存在于当前页面会话，<strong>不会</strong> 写入 Execution 的 API 运行历史，也不受 Preferences 的 Repeat 偏好/日志显示偏好控制（调试面板始终显示自己的结果/日志）。</li>
+<li>调试 DUT 上下文：默认不注入任何 DUT 信息（<code>Runner:RunContext:AuthoringDebug:UseConfiguredContext=false</code>）；若现场管理员在 Runner <code>appsettings.json</code> 启用并提供合法快照，则 Debug 启动时该只读 DUT 快照会作为运行参数传给测试计划，供插件经 <code>CDPT.DutContext.Sdk</code> 读取（<code>RunDutContext.For(PlanRun)</code>）；启用但配置非法只会让本次 Debug 启动报错（<code>Authoring debug DUT context is invalid: ...</code>），不影响普通编辑/Execution。Debug 不修改 DUT 资源/Bench/组件设置；Execution 的 DUT 查询只在 Execution 启动流程中使用（见 4.2）。</li>
+<li>结束/离开：调试终态（completed/terminated/failed/idle 等）后轮询自动停止，状态文本保持“运行结束”/最后 Step；点击其他计划操作/刷新/登出会重置调试状态；<code>Abort</code> 后等待后端事件收敛到终态并停止轮询；页面隐藏/关闭会删除 Authoring 会话，后端中止调试/释放 Runner。</li>
+</ul>
+<h3 id="sec-23">5.9 资源问题、计划警告与保存确认</h3>
+<ul>
+<li><strong>资源问题横幅</strong>：打开计划存在 <code>plan.issues</code>（缺失/无效资源引用）且未针对当前问题签名手动关闭时，顶部显示红色告警条（<code>{count} 个 TapPlan Step 存在缺失或无效的资源引用。请选择有效资源，或在保存时确认。</code>），右上角大叉按钮 <strong>关闭资源告警 / Dismiss</strong>；<strong>关闭仅隐藏当前问题集合的横幅</strong>，不修改计划/不清除问题；同一问题集合、重新选择资源但尚未 Apply、切换 Step 等不会让横幅重新出现；重新打开受影响计划或问题集合变化（重新加载后签名不同）会重新显示。Step 上的红色问题图标由后端 issues 驱动，只有在该 Step 通过有效资源选择并 <strong>应用 Step</strong> 成功后才会清除；其他字段 Apply、无效值、拒绝写入、新建/加载/保存都不会错误保留或掩盖提醒（后端/前端按 <code>(stepId, parameter)</code> 追踪）。</li>
+<li><strong>保存时仍有问题</strong>：点击 <strong>保存 / Save</strong> 或 <strong>另存为 / Save As</strong> 若计划仍有 issues，先弹确认“该 TapPlan 有 {count} 个缺失或无效的资源引用。保存会保留当前已解析的值，并清除无法解析的引用。是否继续？”；取消不保存；确认后保存成功会按后端行为清除无法解析引用，若仍有有效引用保留；保存失败保持 dirty 与 issues。<strong>关闭</strong> 带未保存修改的计划时按保存/不保存确认；<strong>刷新</strong> 带未保存修改时先确认是否保存。<code>planWarnings</code>（非致命加载警告，如不能加载的 Step/参数）在打开计划时以独立对话框显示，关闭对话框不改变计划状态；后端移除某类已不存在的 XML/DLL 字段/资源时会用诊断或保存确认提示。</li>
+<li><strong>Bench 诊断</strong>：Bench 编辑器中 <code>diagnostics</code> 含 obsolete 提示时，<strong>保存配置</strong> 会先弹出确认“The Bench XML contains values no longer present in the DLL: ... Save and remove them?”；取消不保存。ComponentSettings 的 diagnostics 在组件对话框顶部以 warning 展示（“XML / DLL 不匹配”），保存列表/标量失败由后端回滚并显示错误。</li>
+</ul>
+<h2 id="sec-24">6. Settings（动态 ComponentSettings）与安装/卸载插件</h2>
+<h3 id="sec-25">6.1 入口与两种模式差异</h3>
+<ul>
+<li>顶栏 <strong>设置 / Settings</strong> 下拉由 <code>ComponentSettingsManager</code> 提供：点击时按当前工作区来源（Execution→<code>/api/v1/settings/components*</code>；Development→<code>/api/v1/authoring/settings/components*</code>）刷新列表；每项显示 <code>displayName</code> 与 <code>groupName</code>。空时提示“没有可用的组件设置。”；加载中显示“正在加载组件设置…”。点击项打开 <strong>ComponentSettingsDialog</strong>。</li>
+<li>禁用条件：Execution——远程未认证/需要登录 或 <code>locked</code>（运行中/启动中/恢复中/待确认启动）时 Settings 按钮禁用；Development——计划打开/Debug 活跃/处理中（页面传入 disabled）时禁用（PageHeader 的 Settings 在 Development 由 <code>settingsDisabled</code> 决定，组件下拉/编辑/添加也在工具栏按 !plan 条件禁用）。</li>
+<li><strong>Execution 模式</strong>：只列出当前 OpenTAP Runner 实际发现并已存在 XML 存档的组件；打开后可查看并保存已实例化组件（<code>GET/PUT components/{typeName}</code>）；列表项可编辑，组件保存后后端校验/失败回滚；运行中 Settings 禁用，保存后元数据以实际后端持久化为准。</li>
+<li><strong>Development 模式</strong>：同一通用编辑器；此外可 <strong>添加组件 / Add Component</strong>（仅列出已加载 DLL 发现但尚无 XML 的 ComponentSettings 类型，保存默认 XML 值并刷新）；工具栏的组件下拉/编辑/添加仅在无活动计划时可用；<code>Bench Details</code> 管理 Bench XML 资源，不使用 General 组件编辑器。组件保存后刷新 overview；计划打开时禁用避免编辑中状态丢失。</li>
+<li><strong>可选测试库组件</strong>：核心 CDPT 不预置任何可选测试库组件；若现场安装了提供 ComponentSettings 的独立测试库，它只是普通菜单项（显示名/分组/字段由后端插件元数据决定），可像其他组件一样编辑/保存；卸载后菜单项消失，其余页面、运行、报告与 Debug 功能不受影响。</li>
+</ul>
+<h3 id="sec-26">6.2 组件设置对话框（通用编辑器）</h3>
+<ul>
+<li>对话框标题为组件 <code>displayName</code>，右上角显示 <code>设置文件 / Settings file: &lt;filePath&gt;</code>（路径由后端返回，仅展示，前端不可编辑）；如 <code>diagnostics</code> 非空，顶部 warning <strong>XML / DLL 不匹配</strong> 及逐条诊断。</li>
+<li><strong>非列表组件（标量/属性型 ComponentSettings）</strong>：<code>ParameterEditor</code> 渲染后端返回的 <code>parameters</code>（每项 <code>name/displayName/typeName/value/group/description/readOnly/options/resourceTypeName/resourceName/resourceCandidates</code>）；标量字段可编辑，标量只读禁用，枚举显示下拉/选项，资源字段显示资源选择器/候选项（<code>ResourceCandidates</code> 来自当前 Profile/资源列表；<code>Value</code>/<code>ResourceName</code> 同步规则由后端保障）；修改仅更新对话框草稿。</li>
+<li><strong>列表型组件</strong>（<code>isList=true</code>）：左侧 <strong>列表 / Items</strong>（<strong>添加 / Add</strong> 打开 <code>itemTypes</code> 类型选择，显示类型显示名/全名；选中项显示 <code>name</code>/<code>typeName</code>；项可改名、启用/禁用开关、删除 <strong>删除组件项 / Remove Component Item</strong>）；右侧编辑选中项参数（同一 <code>ParameterEditor</code>）；无项提示“还没有组件项，请从左侧工具栏添加。”；添加项类型列表由后端反射 <code>ContainedType</code> 插件类型得到；未选提示“在左侧选择一个组件项以编辑参数。”。</li>
+<li><strong>保存前确认</strong>：点击 <strong>保存 / Save</strong> 时检查 <code>unconfiguredComponentResources</code>：对启用项（列表）或标量组件自身中 <code>typeName==='resource'</code> 且 <code>value</code> 为空的参数收集字段，弹出确认“有 {count} 个必要的资源参数尚未配置：\n\n{fields}\n\n是否仍然保存？未配置的 Result Listener 在执行时会被跳过。”；确认后调用 <code>save</code>；取消不保存。</li>
+<li><strong>保存/错误</strong>：<code>gateway.save(typeName,{parameters,items})</code>；成功后按钮 loading 结束、触发页面 <code>component-saved</code>/刷新 overview、组件列表刷新；失败通知错误并保留草稿（后端对列表/标量变更做缓存与 XML 快照回滚，未知资源/不兼容值/保存异常会回滚并报告错误；回滚不完整时错误中会列出）。对话框在 loading/saving 时 persistent，取消按钮禁用。</li>
+<li><strong>添加组件（仅 Development）</strong>：<strong>添加组件 / Add Component</strong> 对话框只列出“已加载 DLL 中发现、但 Settings 下还没有 XML”的 ComponentSettings 类型（显示 displayName/groupName/是否列表），选择后 <strong>添加 / Add</strong> 调用 <code>createComponent(typeName)</code>，后端保存默认 XML 值并返回组件，前端刷新 overview、选中该组件并提示“组件设置 “{name}” 已创建，并写入默认值。”；无项提示无缺失组件。已有 XML 的组件请从 Settings 菜单/下拉编辑。</li>
+</ul>
+<h2 id="sec-27">7. 常见问题与排障</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因/处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execution 一直显示登录卡片/提示 <code>Invalid username or password.</code></td>
+<td>远程认证模式下账号/密码错误或角色不是 <code>Admin</code>/<code>ExecutionOperator</code>（后端 login 对非操作员也返回 401）。确认账号库（<code>output/runtime/data/users.bin</code>）中用户与角色，或让管理员调整；LocalTrusted 不应显示登录卡片，若显示请检查后端 <code>Execution:AccessMode</code> 是否为 <code>LocalTrusted</code> 且通过回环访问</td>
+</tr>
+<tr>
+<td>Execution 顶部提示无法连接/<code>Backend: disconnected</code></td>
+<td>后端 Execution API 未启动/端口不匹配/代理目标错误；本机确认 <code>run.ps1 -Mode multi</code> 健康运行、<code>output/frontend</code> 与运行 Mode 匹配；生产检查 Nginx/代理到 <code>:5215</code> 的转发与 WebSocket 配置；检查浏览器 <code>sessionStorage</code> 是否被禁用（恢复能力降低）</td>
+</tr>
+<tr>
+<td>登录后一直停在 loading/恢复</td>
+<td><code>restoring</code> 期间 <code>locked</code>，等待后端 <code>connect()</code>；若持续则查看页面连接错误/Network 中 <code>/health</code>、<code>/api/v1/settings</code>、<code>/api/v1/catalog/profiles</code>、<code>/api/v1/sessions</code> 是否失败；API 重启后旧 session 404 会被清理并重新登录/重建</td>
+</tr>
+<tr>
+<td><strong>开始测试</strong> 灰色不可点</td>
+<td>后端未连接；正在运行/启动中/恢复中/待确认启动（locked）；或 RemoteAuthenticated 尚未登录。停止并等待当前测试、点击重试/等待恢复或重新登录；确认页面没有隐藏的启动错误</td>
+</tr>
+<tr>
+<td>StartRunDialog 中 Profile 显示“尚未选择配置”或为空</td>
+<td>后端 Catalog/设置未返回 Profile（Runner 控制进程/OpenTAP Bench 不可用或目录为空）；请管理员检查 <code>Runner:Runtime</code>、Runner 输出、<code>%TAP_PATH%\Settings\Bench</code> 与 API 日志；对话框打开时已尝试 <code>loadProfiles()</code>，可关闭重开</td>
+</tr>
+<tr>
+<td>搜索 TapPlan 没有结果</td>
+<td>默认 <code>ExecutionPaths:RequireProductCodeInFileName=true</code> 只按<strong>文件名包含</strong>产品编码匹配（不区分大小写）；确认计划文件位于 <code>ExecutionPaths:TapplanDirectory</code> 顶层且文件名含产品编码（如演示计划需 <code>DEMO-1000</code>）；若后端设为 false，则还会搜索计划名/XML <code>ProductCodes</code> 元数据；确认 API 的 TapPlan 根与 Authoring 一致</td>
+</tr>
+<tr>
+<td>DUT 查询失败 <code>DUT information lookup failed</code> 或重试无效</td>
+<td>查看后端错误（<code>dut_provider_unavailable</code> 503：provider 未注册/抛错，或内置 Http 连接失败、超时、上游非2xx；<code>dut_provider_invalid_response</code> 502：无 attributes、坏 JSON、schema/时间/身份/attributes 非法；<code>dut_query_invalid</code> 400：SN/产品编码为空或 &gt;256 字符）。按<a href="../backend/user-manual_CN.html">后端使用手册</a>的 DUT Provider 章节检查内置 Http/MES 配置。修改 SN/产品编码会使旧 lookup 作废，重新查询；lookup 默认 300 秒过期、只能绑定一次，勿复用旧结果</td>
+</tr>
+<tr>
+<td>启动后进度区红 <code>error</code>，有 <strong>重试</strong></td>
+<td>启动瞬时失败（网络/5xx 等）且待确认启动仍在；点击重试或刷新会以同一幂等键重试，不会重复 Run；若持续失败查看后端 <code>output/runtime/logs/execution/*</code>、<code>runner/*</code>、<code>testlogs</code> 与 Run 状态（Runner 启动超时/配置非法等）。重试后仍失败请修复后端</td>
+</tr>
+<tr>
+<td>启动报 409 <code>session_busy</code>/<code>session_not_ready</code>/<code>idempotency_conflict</code> 等</td>
+<td>会话已有活动 Run/未选择 Profile 或 Plan/同幂等键不同载荷；停止当前运行、等待终态，重新打开 StartDialog 选择 Profile/Plan 再开始；必要时点 Logout 或刷新进入新会话（后端内存会话重置）；同一 pending 启动与相同输入重试即可复用</td>
+</tr>
+<tr>
+<td>中途刷新/切到 Development 后回来，运行丢失或变成 Abort</td>
+<td>刷新/切换可恢复的前提是页面租约在后端宽限期（默认 8 秒）内重连成功；超过宽限期后端会中止活动 Run（Terminated/Abort）。检查网络是否中断过久、标签页是否被挂起；宽限期由后端配置，运营可按需调大；API 重启会丢失内存运行，需重新开始</td>
+</tr>
+<tr>
+<td><strong>停止测试</strong> 无反应/运行不结束</td>
+<td>确认按钮处于可点击状态（running 且非 busy），网络正常；后端会发送 abort 并最多等 <code>AbortTimeoutSeconds</code>（默认 15s）后强杀。仍不结束请检查 Execution API/Runner 日志与进程；必要时让管理员处理遗留 Runner（此操作可能丢该 Run 的证据）</td>
+</tr>
+<tr>
+<td>测量结果/日志缺失、重复或不更新</td>
+<td>确认 <code>Backend</code> 状态（断线会走 REST snapshot/results/logs 补偿）；日志受 Preferences 的 <code>Show run log</code> 与 <code>Log level</code> 影响；运行锁定时无法修改设置；服务端日志流满载可能丢弃并计数但结果/控制不丢；API 重启后内存历史丢失，只能查 <code>output/runtime/testlogs</code> 与 NLog；SignalR 被代理阻断时前端以轮询兜底但实时性降低，检查 Nginx/Node 的 WebSocket upgrade 与 <code>access_token</code> 透传</td>
+</tr>
+<tr>
+<td>Repeat 开关开了但仍有历史结果/影响其他页面</td>
+<td>Repeat 仅作用于当前浏览器标签页的 Execution 显示：同一 Step 收到新的 StepRun 才会退役旧周期（父 Step 重复退役其子树），迟到的旧事件被忽略；关闭则累积全部周期。偏好存 <code>localStorage</code>，其他浏览器/标签页、Authoring Debug、后端/TestLog/OpenTAP 报告不受影响；若刷新页面后仍感觉异常，检查 Preferences 开关实际值（<code>cdpt.frontend.settings.v2</code>）与是否处于同一 StepRun（未开始新周期不会替换）</td>
+</tr>
+<tr>
+<td>结果表列与后端配置不一致/缺 Verdict</td>
+<td>列来自 Runner 元数据（初始默认表头）与该表 <code>Display</code>；确认实际运行 Runtime（<code>net8</code>/<code>net48</code>）的 <code>appsettings.json</code> 中 <code>Runner:ResultDisplay</code> 表名/Source/Title 正确；修改后需重启 API（初始表头控制 Runner 常驻）并重新开始运行；缺列会告警回退全部列；不要用显示列判断业务判定</td>
+</tr>
+<tr>
+<td>非标准表没有显示在主表</td>
+<td>非 Measurement schema 的表按设计进入主表下方 <strong>可展开结果区</strong>（每个表一个面板），点击展开查看；主表只显示首张 Measurement schema 与语义测量；隐藏列/额外表不影响判定</td>
+</tr>
+<tr>
+<td><strong>设置 / Settings</strong> 菜单少组件或没有组件</td>
+<td>对应插件/测试库未安装、安装到另一 Runner runtime（net8/net48 不一致）、或没有 XML 存档/实例化失败；确认 OpenTAP 插件目录（<code>TAP_PATH\Packages</code>、<code>Dependencies</code>、<code>PluginDirectories</code>）与 <code>Runner:Runtime</code>/<code>AuthoringRunner:Runtime</code>；组件列表来自控制 Runner，插件更新后重启 API 再查看。Add Component 只列尚无 XML 的已发现类型；没有缺失时提示已同步。核心不预置任何可选测试库组件，未安装时其不存在属正常</td>
+</tr>
+<tr>
+<td>Settings 按钮灰色/计划打开后无法切换 Profile</td>
+<td>Execution 运行中/启动中/恢复中/待确认启动/未登录；Development 有活动计划或调试活跃或 busy。等待结束；Development 关闭计划（保存/丢弃确认）或中止调试；这是防止状态丢失的锁定</td>
+</tr>
+<tr>
+<td>组件设置保存提示缺少资源并要求确认</td>
+<td>字段 <code>typeName='resource'</code> 且未选择资源；Result Listener 等启用项未配置资源时执行会被跳过；点击取消补选资源，或确认保存（后端允许但运行时跳过该监听器）；可检查 Bench/Profile 是否提供候选资源</td>
+</tr>
+<tr>
+<td>Development 打开计划日志提示 XML/DLL 不匹配/部分 Step 不显示</td>
+<td>计划引用了当前 DLL 未安装/版本不匹配的插件；安装对应 OpenTAP 测试库或升级插件/计划；警告对话框只说明不阻止打开；资源问题横幅/Step 红图标按 5.9 处理；保存时确认会移除无法解析/obsolete 的内容</td>
+</tr>
+<tr>
+<td><strong>另存为 / 保存 / 新建 / 打开</strong> 报文件名/路径错误</td>
+<td>只能使用配置 <code>TapplanDirectory</code> 根目录下的顶层 <code>.TapPlan</code> 文件：不含目录分隔符、<code>..</code>、绝对路径、非法字符/Windows 保留设备名、首尾空格或尾点；New/Open 必须显式 <code>.TapPlan</code>；Save As 可省略扩展名（自动补 <code>.TapPlan</code>）且显式扩展名只能是 <code>.TapPlan</code>（大小写不敏感）；Save As 必须与当前文件名不同且不能覆盖已有文件；Save 只能保存当前活动文件。检查 <code>%TAP_PATH%\Tapplans</code> 与两端配置一致；不要用链接/junction</td>
+</tr>
+<tr>
+<td>Development 计划有未保存修改但关闭/刷新/切换被阻止或丢修改</td>
+<td>Close 的确认框“确定=保存并关闭/取消=不保存直接关闭”；Refresh 预先确认是否保存，保存失败会中止刷新；New/Open/Profile/组件切换在已有活动计划时被禁用（先 Close 或 Refresh）；关闭计划后未保存的草稿丢失；Debug 启动前会自动保存 dirty 计划，保存失败则不启动</td>
+</tr>
+<tr>
+<td>调试按钮灰/断点无效/指针不更新</td>
+<td>调试需已登录 Authoring、有活动计划、非 busy；Run/Run Selected Step 需要非调试活跃，Paused 时 Run 变 Resume；Pause 仅 running、Step/Jump 仅 paused、Abort 活跃可用；断点右键设置，活跃时同步到后端；无活动计划先 Open/New；检查 Authoring API/Authoring Runner 日志；终态/刷新后轮询自动停止</td>
+</tr>
+<tr>
+<td>调试结果/日志为空</td>
+<td>新调试启动清空上次结果/日志；需要计划实际执行并产生结果/日志（<code>getEvents</code> 轮询）；日志按事件 <code>log</code> 类型显示，最多最近 500 行；若插件未发布结果或 Debug 卡在 starting 查看状态与后端日志；Debug 不受 Preferences 日志偏好过滤</td>
+</tr>
+<tr>
+<td>资源问题横幅消失后又出现/Step 红图标不消</td>
+<td>横幅关闭只针对当前 <code>fileName+issues</code> 签名；问题集合变化/重开计划会重显（设计）；Step 图标必须在该 Step 对资源问题对应字段选择有效候选并 <strong>应用 Step</strong> 成功后才会清除；关闭横幅、修改其他字段不代替 Apply；保存确认可能清除无法解析引用从而改变问题集合</td>
+</tr>
+<tr>
+<td>计划保存成功后列表仍显示旧名称/页脚 Build unknown</td>
+<td>保存成功后列表异步刷新（辅助刷新失败不影响保存），可点 <strong>刷新 / Refresh</strong>；页脚 Build 取 <code>CDPT_GIT_COMMIT</code> 或 git 短哈希，源码树未提交/未设置时为 <code>unknown</code>；版本取 <code>package.json</code>（v0.0.1-alpha.1 产品文档版本）</td>
+</tr>
+<tr>
+<td>页面看起来仍是旧构建/行为不一致</td>
+<td>确认浏览器加载的是最新 <code>output/frontend</code>（<code>index.html</code> no-cache，但旧资产可能被代理/CDN 缓存）；硬刷新或重新部署；前端构建 Mode/API 基址是构建期内联的，修改后必须用 <code>script\build.ps1 -Target frontend -Mode ...</code> 重建，<code>run.ps1 -Mode</code> 只决定启动哪些后端进程</td>
+</tr>
+<tr>
+<td>复制/粘贴 Step 报剪贴板不可用或为空</td>
+<td>浏览器未授予剪贴板权限/非安全上下文（需 <code>http://127.0.0.1</code>/HTTPS/受信来源）或系统剪贴板没有 TestStep XML；允许剪贴板权限、手动复制 Step 后再粘贴，或使用右键/工具栏与可用的复制；空剪贴板提示“系统剪贴板中没有 TestStep XML。”</td>
+</tr>
+<tr>
+<td>日志/结果在刷新后消失（API 未重启）</td>
+<td>运行中刷新会从后端 sessionStorage 恢复并重放事件/日志；若仍在运行但结果暂空，等待快照/轮询/实时事件补齐；若后端 API 已重启，内存历史不保留（设计），查看 <code>output/runtime/testlogs</code>/NLog/Artifacts，并重新开始测试</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-28">8. 构建、启动与验证（前端相关）</h2>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>命令（在仓库根目录执行）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构建后端+前端+NuGet（默认 <code>-Target all</code>）</td>
+<td><code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\build.ps1 -Configuration Release -Mode multi</code></td>
+</tr>
+<tr>
+<td>只构建前端（类型检查 + 生产构建 + 复制 <code>server\cdptServer.mjs</code>）</td>
+<td><code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\build.ps1 -Target frontend -Mode production</code></td>
+</tr>
+<tr>
+<td>启动/停止运行栈（只启动已构建产物，不编译）</td>
+<td><code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\run.ps1 -Mode multi</code>；<code>... -Mode production</code>；<code>... -Mode development</code>；<code>... -Stop</code></td>
+</tr>
+<tr>
+<td>前端类型检查</td>
+<td><code>cd CDPT.Frontend; npm run type-check</code>（<code>vue-tsc --noEmit -p tsconfig.app.json</code>）</td>
+</tr>
+<tr>
+<td>前端单元测试</td>
+<td><code>npm run test:unit</code>（<code>node --test tests/unit/*.test.ts</code>；当前源码清点 21 个文件、123 个 <code>test()/it()</code> 调用）</td>
+</tr>
+<tr>
+<td>浏览器回归（Playwright）</td>
+<td><code>npm run test:browser</code>（<code>playwright.config.ts</code>：baseURL <code>http://localhost:5175</code>、Chromium、channel <code>PLAYWRIGHT_CHANNEL</code> 或 <code>msedge</code>、locale en-US、viewport 1366×768、失败截图；<code>webServer</code> 执行 <code>npm run dev -- --port 5175 --strictPort</code>；用例通过 <code>page.route</code>/<code>routeWebSocket</code> mock REST 与 SignalR；需已安装 npm 依赖与本机 Edge/Chromium）</td>
+</tr>
+<tr>
+<td>直接 Vite 开发（仅开发）</td>
+<td><code>cd CDPT.Frontend; npm run dev</code>（默认 :5173，开发代理目标读 <code>CDPT_EXECUTION_API</code>/<code>CDPT_AUTHORING_API</code>，可用 <code>--port</code> 改端口）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>build.ps1 -Target frontend</code> 参数：<code>-Mode multi|production|development</code>、<code>-FrontendOutputDirectory</code>、<code>-ExecutionApiBaseUrl</code>、<code>-AuthoringApiBaseUrl</code>、<code>-NoInstall</code>（跳过 <code>npm ci</code>）；成功输出 <code>output/frontend/index.html</code>、<code>assets</code> 与 <code>server/cdptServer.mjs</code>，仓库不含 <code>dist</code>。<code>run.ps1</code> 必须能找到 <code>output/frontend/index.html</code> 与 <code>server/cdptServer.mjs</code>，否则报构建缺失；<code>run.ps1</code> 会等待前端 <code>/health</code> 返回 200（前端进程退出/健康检查失败会报 <code>CDPT startup timed out</code> 并需查看 <code>output/runtime/logs/frontend-process.log(.err)</code>）。</li>
+<li>前端构建期环境变量（Vite，写入产物）：<code>VITE_APP_MODE</code>（multi/production/development，权威）；<code>VITE_EXECUTION_API_BASE_URL</code>、<code>VITE_AUTHORING_API_BASE_URL</code>（默认空→同源 <code>/execution-api</code>、<code>/authoring-api</code>，可通过 <code>build.ps1 -ExecutionApiBaseUrl</code>/<code>-AuthoringApiBaseUrl</code> 或 <code>.env</code> 设置）；<code>VITE_NOTIFICATION_INFO_DURATION_MS</code>（默认 2000）、<code>VITE_NOTIFICATION_WARNING_DURATION_MS</code>（10000）、<code>VITE_NOTIFICATION_ERROR_DURATION_MS</code>（10000）；<code>CDPT_GIT_COMMIT</code>（Vite config 构建期优先的页脚 Build 值）。运行时 Node 代理环境变量：<code>CDPT_FRONTEND_HOST</code>（默认 127.0.0.1）、<code>CDPT_FRONTEND_PORT</code>（5173）、<code>CDPT_EXECUTION_API</code>（默认 <code>http://127.0.0.1:5215</code>）、<code>CDPT_AUTHORING_API</code>（默认 <code>http://127.0.0.1:5225</code>）。</li>
+<li>文档中的测试/构建数字来自仓库 README 与当前源码清点（本次文档任务未重新运行测试）；以实际 <code>npm run test:unit</code>、<code>npm run test:browser</code>、<code>npm run type-check</code>、<code>dotnet test</code> 输出为准。</li>
+</ul>
+<h2 id="sec-29">9. 相关文档</h2>
+<table>
+<thead>
+<tr>
+<th>主题</th>
+<th>文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前端内部架构、状态键、结果 v2/Repeat 实现、构建与环境变量</td>
+<td><a href="architecture_CN.html">前端架构</a></td>
+</tr>
+<tr>
+<td>后端架构（容器/组件/ADR/安全/部署）</td>
+<td><a href="../backend/architecture_CN.html">后端架构</a></td>
+</tr>
+<tr>
+<td>后端操作手册（完整配置、认证、DUT SDK、结果显示配置、日志、排障）</td>
+<td><a href="../backend/user-manual_CN.html">后端使用手册</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-30">10. 前端相关配置选项、回退行为与组合示例</h2>
+<p>前端的配置分为三层：<strong>构建期 Vite 变量</strong>决定 SPA 模式/API 基址/通知时长；<strong>生产静态代理环境变量</strong>决定 Node 服务监听和上游地址；<strong>浏览器本地偏好</strong>决定主题、语言、日志显示和 Repeat 显示。运行配置只改服务端文件不会改变已打包静态资源里的 <code>VITE_*</code> 值，必须重建前端。</p>
+<h3 id="sec-31">10.1 构建期变量</h3>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>合法值/示例</th>
+<th>缺省、转换与兼容行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VITE_APP_MODE</code></td>
+<td><code>multi</code>、<code>production</code>、<code>development</code>（去首尾空白、忽略大小写）</td>
+<td>空或任何其他值都按 <code>multi</code>，不会禁用全部入口。<code>production</code> 仅启用 Execution；<code>development</code> 仅启用 Development；<code>multi</code> 两者均启用。默认路由：启用 Execution 时为 <code>/execution</code>，否则 <code>/development</code></td>
+</tr>
+<tr>
+<td><code>VITE_EXECUTION_API_BASE_URL</code></td>
+<td>URL 前缀或绝对 http(s) 基址，如 <code>/execution-api</code></td>
+<td>空/只含空白时回退 <code>/execution-api</code>；生产 Node 服务按该前缀代理 REST 与 WebSocket。设为其他绝对地址时由对应目标服务提供 API，需支持相应 CORS/TLS/SignalR；不要填带查询的地址</td>
+</tr>
+<tr>
+<td><code>VITE_AUTHORING_API_BASE_URL</code></td>
+<td>同上，如 <code>/authoring-api</code></td>
+<td>空/只含空白时回退 <code>/authoring-api</code>；仅对应 Authoring API，Development 不可用时页面会连接失败并显示错误，不会改用 Execution API</td>
+</tr>
+<tr>
+<td><code>VITE_NOTIFICATION_INFO_DURATION_MS</code></td>
+<td>正有限毫秒数，如 <code>2000</code></td>
+<td>缺省 2000；空值/0/负数/NaN/Infinity 均回退默认</td>
+</tr>
+<tr>
+<td><code>VITE_NOTIFICATION_WARNING_DURATION_MS</code></td>
+<td>正有限毫秒数，如 <code>10000</code></td>
+<td>缺省 10000；非法值回退默认</td>
+</tr>
+<tr>
+<td><code>VITE_NOTIFICATION_ERROR_DURATION_MS</code></td>
+<td>正有限毫秒数，如 <code>10000</code></td>
+<td>缺省 10000；非法值回退默认。登录/鉴权转换时全局 error 通知会被清理，紧凑登录卡上的提示仍保留</td>
+</tr>
+</tbody>
+</table>
+<p><code>script/build.ps1</code> 的 <code>-Mode multi|production|development</code>、<code>-ExecutionApiBaseUrl</code>、<code>-AuthoringApiBaseUrl</code> 会转成这些 <code>VITE_*</code>；<code>build-frontend.ps1</code> 还会按 <code>-Configuration</code> 决定构建类型。示例（仓库根目录）：</p>
+<pre><code class="language-powershell"># 生产入口只连接 execution 上游；Authoring 不启用
+.\script\build.ps1 -Target frontend -Mode production `
+  -ExecutionApiBaseUrl 'https://cdpt.example.com/execution-api' `
+  -AuthoringApiBaseUrl 'https://cdpt.example.com/authoring-api'
+
+# 开发入口只启用 Development
+.\script\build.ps1 -Target frontend -Mode development
+
+# 同时启用两个入口，使用同源代理默认路径
+.\script\build.ps1 -Target frontend -Mode multi
+</code></pre>
+<h3 id="sec-32">10.2 生产 Node 服务环境变量</h3>
+<p><code>CDPT.Frontend/server/cdptServer.mjs</code> 不读取 JSON 配置文件，只读下面四个环境变量；<code>script/run.ps1</code> 自动设置前三者的默认/参数值。</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>默认</th>
+<th>合法值/示例</th>
+<th>缺失或上游异常</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CDPT_FRONTEND_HOST</code></td>
+<td><code>127.0.0.1</code></td>
+<td>本机监听 IP/可解析主机名；对外部署通常由受控反向代理终止 TLS，再监听回环</td>
+<td>空值回退默认；非法地址 Node 监听启动失败</td>
+</tr>
+<tr>
+<td><code>CDPT_FRONTEND_PORT</code></td>
+<td><code>5173</code></td>
+<td>1–65535 的有效数字端口（与 <code>run.ps1 -FrontendPort</code> 配合）</td>
+<td>非数字/被占用/权限不足监听失败；非正数不能作为有效端口</td>
+</tr>
+<tr>
+<td><code>CDPT_EXECUTION_API</code></td>
+<td><code>http://127.0.0.1:5215</code></td>
+<td>Execution API 的 http(s) 基址；同源代理 <code>/execution-api/*</code> 与 WebSocket 到此上游</td>
+<td>地址不可达或上游不可用时请求返回 502 <code>{&quot;error&quot;:&quot;CDPT backend is unavailable.&quot;}</code>；不会回退其他端口</td>
+</tr>
+<tr>
+<td><code>CDPT_AUTHORING_API</code></td>
+<td><code>http://127.0.0.1:5225</code></td>
+<td>Authoring API 的 http(s) 基址；代理 <code>/authoring-api/*</code> 与 WebSocket</td>
+<td>同上；配置错误会在 Development 登录/加载时表现为后端不可用</td>
+</tr>
+</tbody>
+</table>
+<p>示例（部署脚本中先设值，再启动已打包静态服务器；<code>&lt;repo&gt;</code> 指仓库目录，<code>&lt;...&gt;</code> 为部署占位符）：</p>
+<pre><code class="language-powershell">$env:CDPT_FRONTEND_HOST = '127.0.0.1'
+$env:CDPT_FRONTEND_PORT = '5173'
+$env:CDPT_EXECUTION_API = 'https://cdpt.example.com/execution-api'
+$env:CDPT_AUTHORING_API = 'https://cdpt.example.com/authoring-api'
+node '&lt;repo&gt;\CDPT.Frontend\server\cdptServer.mjs'
+</code></pre>
+<p>该服务还提供 <code>GET/HEAD /health</code> → <code>{&quot;status&quot;:&quot;ok&quot;,&quot;service&quot;:&quot;cdpt-frontend&quot;}</code>；非 GET/HEAD 且非代理路径返回 405；未知 WebSocket 升级返回 404；SPA 路由由 index fallback 提供。代理路径与 <code>VITE_*</code> 基址必须成对一致：改了代理上游但静态包仍请求旧前缀，浏览器会得到静态页而非 API 数据；改了静态基址却未对应代理/反向代理路由，API 请求会404。生产 HTTPS、证书和 Nginx 转发按部署手册；本页 Node 服务默认只提供 HTTP 回环监听，不内置 TLS 终止。</p>
+<h3 id="sec-33">10.3 浏览器本地偏好与运行服务端配置的区别</h3>
+<table>
+<thead>
+<tr>
+<th>偏好</th>
+<th>存储范围</th>
+<th>允许值/回退</th>
+<th>生效方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言</td>
+<td>当前浏览器本地存储</td>
+<td>界面支持的语言代码；非法/缺失按默认语言</td>
+<td>只影响当前浏览器，不改服务器</td>
+</tr>
+<tr>
+<td>主题</td>
+<td>同上</td>
+<td>预设主题列表；无效值回默认</td>
+<td>只影响当前浏览器</td>
+</tr>
+<tr>
+<td>显示运行日志、日志级别</td>
+<td>同上，并随本次 Run 的 <code>showLogs</code>/<code>logLevel</code> 请求</td>
+<td>布尔及后端认可的日志级别；未知回退默认</td>
+<td>立即影响后续/当前可见日志流，不修改 NLog 文件配置</td>
+</tr>
+<tr>
+<td><code>Show last cycle step result only</code></td>
+<td>浏览器本地</td>
+<td>true/false，缺省 false；旧键自动迁移</td>
+<td>只改变 Execution 的重复 Step 结果展示/滞后事件处理，不影响 Runner 仍执行全部步骤、原始结果落盘、判定或其他标签页</td>
+</tr>
+</tbody>
+</table>
+<p>偏好不是后端全局配置；不同浏览器标签可能有不同外观/显示设置，不应把浏览器本地 Repeat 开关当作服务器开关。要修改 API 基址/监听端口或后端运行行为，分别使用上述构建期/Node 服务变量及后端手册配置，不能在浏览器偏好中修改。</p>
+</article>
+<div class="doc-footer"><span>CDPT · 由 Markdown 生成的离线版本</span><span>CDPT 文档构建脚本</span></div>
+</main></div></body></html>

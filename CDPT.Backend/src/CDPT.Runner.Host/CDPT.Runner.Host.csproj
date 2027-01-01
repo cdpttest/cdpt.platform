@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CDPT.Runner.Host</AssemblyName>
+    <RootNamespace>CDPT.Runner.Host</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CDPT.Common\CDPT.Common.csproj" />
+    <ProjectReference Include="..\CDPT.Contracts\CDPT.Contracts.csproj" />
+    <ProjectReference Include="..\CDPT.DutContext.Contracts\CDPT.DutContext.Contracts.csproj" />
+    <ProjectReference Include="..\CDPT.OpenTap\CDPT.OpenTap.csproj" />
+    <ProjectReference Include="..\CDPT.Runner.Protocol\CDPT.Runner.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="OpenTap">
+      <HintPath>$(TapPath)\OpenTap.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="OpenTap.Package">
+      <HintPath>$(TapPath)\OpenTap.Package.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CDPT.Authoring.IntegrationTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <None Update="appsettings.Development.json" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <Content Include="nlog.config" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+
+  <!-- Stage OpenTAP core dependencies/packages only. CDPT test packages are loaded at runtime
+       from ExecutionPaths:PackageDirectory (OpenTAP/Package/CDPT), not copied into the runner. -->
+  <Target Name="StageOpenTapRuntime" AfterTargets="Build" Condition="Exists('$(TapPath)\OpenTap.dll')">
+    <ItemGroup>
+      <OpenTapDependencyFiles Include="$(TapPath)\Dependencies\**\*.*" />
+      <OpenTapPackageFiles Include="$(TapPath)\Packages\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(OpenTapDependencyFiles)" DestinationFiles="@(OpenTapDependencyFiles->'$(OutDir)Dependencies\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(OpenTapPackageFiles)" DestinationFiles="@(OpenTapPackageFiles->'$(OutDir)Packages\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Staged OpenTAP runtime from $(TapPath); CDPT packages load from ExecutionPaths:PackageDirectory." />
+  </Target>
+
+</Project>

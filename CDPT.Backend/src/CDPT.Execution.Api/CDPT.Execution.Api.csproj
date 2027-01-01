@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CDPT.Common\CDPT.Common.csproj" />
+    <ProjectReference Include="..\CDPT.Auth\CDPT.Auth.csproj" />
+    <ProjectReference Include="..\CDPT.Contracts\CDPT.Contracts.csproj" />
+    <ProjectReference Include="..\CDPT.Execution.Application\CDPT.Execution.Application.csproj" />
+    <ProjectReference Include="..\CDPT.Execution.Infrastructure\CDPT.Execution.Infrastructure.csproj" />
+    <ProjectReference Include="..\CDPT.Runner.Adapter\CDPT.Runner.Adapter.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Update="nlog.config" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Asp.Versioning.Mvc" Version="8.1.0" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+</Project>

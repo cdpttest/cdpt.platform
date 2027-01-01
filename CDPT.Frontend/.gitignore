@@ -1,0 +1,15 @@
+node_modules
+.DS_Store
+dist
+test-results
+playwright-report
+.vscode/*
+!.vscode/extensions.json
+
+# Local-only settings and runtime diagnostics. Build output belongs under the
+# workspace output directory, not in this repository.
+.env.local
+.env.*.local
+coverage
+*.log
+*.local

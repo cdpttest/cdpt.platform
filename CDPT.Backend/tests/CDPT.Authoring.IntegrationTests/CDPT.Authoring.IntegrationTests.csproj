@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.10" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CDPT.Authoring.Api\CDPT.Authoring.Api.csproj" />
+    <ProjectReference Include="..\..\src\CDPT.DutContext.Sdk\CDPT.DutContext.Sdk.csproj" />
+    <ProjectReference Include="..\..\src\CDPT.Runner.Host\CDPT.Runner.Host.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="OpenTap">
+      <HintPath>$(TapPath)\OpenTap.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="OpenTap.Plugins.BasicSteps">
+      <HintPath>$(TapPath)\Packages\OpenTAP\OpenTap.Plugins.BasicSteps.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

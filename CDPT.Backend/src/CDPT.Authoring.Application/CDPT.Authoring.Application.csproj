@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CDPT.Authoring.Domain\CDPT.Authoring.Domain.csproj" />
+    <ProjectReference Include="..\CDPT.Common\CDPT.Common.csproj" />
+    <ProjectReference Include="..\CDPT.Contracts\CDPT.Contracts.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

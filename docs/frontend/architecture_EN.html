@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="generator" content="script/build-docs.py">
+<title>Frontend Architecture · CDPT</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#d9e0ea;--paper:#fff;--bg:#f3f6fa;--navy:#0b2545;--blue:#0b4f8a;--cyan:#0e7490;--code:#eff4fb;--amber:#fff7e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--blue)}a:hover{color:var(--cyan)}.layout{max-width:1420px;margin:0 auto;display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px;padding:28px}
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.brand{font-weight:750;color:var(--navy);font-size:19px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.home{display:block;margin:16px 0 6px;font-size:13px;text-decoration:none}.nav-group{margin-top:17px}.nav-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}.nav-group a{display:block;text-decoration:none;border-radius:7px;padding:5px 9px;font-size:13px;color:#334155}.nav-group a:hover{background:#f1f5f9}.nav-group a.active{background:#e6f0fb;color:#0b4f8a;font-weight:650}
+main{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(15,23,42,.045);padding:40px 48px 56px;min-width:0}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;color:#0e7490}.doc-title{font-size:34px;line-height:1.25;color:#0b2545;margin:8px 0 6px;letter-spacing:-.01em}.page-kind{color:var(--muted);font-size:13px;margin-bottom:26px}
+article h1{display:none}article h2{font-size:25px;line-height:1.35;color:#0b2545;margin:42px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.01em;scroll-margin-top:20px}article h3{font-size:18px;color:#123b63;margin:28px 0 10px;scroll-margin-top:20px}article h4{font-size:15px;color:#1f3b57;margin:22px 0 8px}
+article p{margin:11px 0}article ul,article ol{padding-left:25px;margin:10px 0}article li{margin:5px 0}strong{font-weight:700;color:#0f2742}
+blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid #1a7ea1;background:#f0f8fc;border-radius:0 9px 9px 0;color:#344054}blockquote p{margin:3px 0}blockquote strong{color:#0b4f8a}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);color:#164e63;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:16px 0;background:#0c1b2a;color:#e5f2fa;border-radius:11px;padding:17px 20px;overflow:auto;line-height:1.6;border:1px solid #16334b}pre code{background:none;color:inherit;padding:0;font-size:13px;overflow-wrap:normal}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:13.5px;line-height:1.55;display:block;overflow-x:auto}thead,tr{width:100%}thead{background:#eef5fc}th{text-align:left;color:#123b63;font-weight:700;padding:11px 13px;border-bottom:2px solid #c7d8e8;vertical-align:top}td{padding:10px 13px;border-bottom:1px solid #e5eaf1;vertical-align:top}tbody tr:nth-child(even){background:#fafcff}td code{font-size:.9em}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}.doc-footer{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:44px}
+@media(max-width:900px){.layout{display:block;padding:14px}aside{position:static;max-height:none;margin-bottom:14px;padding:13px 16px}aside nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav-group{margin:0}.nav-title{display:none}.nav-group a{display:inline-block}.home{margin:4px 8px}.brand{display:inline-block}.brand small{display:inline;margin-left:8px}main{padding:25px 20px}.doc-title{font-size:27px}article h2{font-size:22px}}
+@media print{body{background:white}.layout{display:block;max-width:none;padding:0}aside{display:none}main{border:0;box-shadow:none;padding:0}.doc-footer{margin-top:25px}pre{white-space:pre-wrap}table{display:table;font-size:10px}article h2{break-after:avoid}article h3{break-after:avoid}}
+
+.toc-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin:23px 0 5px}.toc{border-top:1px solid var(--line);padding-top:12px;margin-top:17px}.toc a{display:block;text-decoration:none;color:#526174;font-size:12.5px;line-height:1.45;padding:3px 0 3px 9px}.toc a:hover{color:#0b4f8a}.toc a.toc-3{padding-left:22px;font-size:12px}.toc a.toc-2{font-weight:600}
+</style></head><body>
+<div class="layout">
+<aside><div class="brand">CDPT Docs<small>Engineering handbook</small></div>
+<a class="home" href="../../README.md">Repository README ↗</a>
+<div class="nav-group"><div class="nav-title">Backend</div><a href="../backend/architecture_EN.html">Architecture</a><a href="../backend/user-manual_EN.html">User manual</a></div><div class="nav-group"><div class="nav-title">Frontend</div><a href="architecture_EN.html" class="active" aria-current="page">Architecture</a><a href="user-manual_EN.html">User manual</a></div>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a class="toc-2" href="#sec-1">1. Purpose and context</a><a class="toc-2" href="#sec-2">2. Container view</a><a class="toc-2" href="#sec-3">3. Build-time configuration and modes</a><a class="toc-2" href="#sec-4">4. Source module map</a><a class="toc-2" href="#sec-5">5. Component architecture</a><a class="toc-3" href="#sec-6">5.1 Shell, routing, appearance</a><a class="toc-3" href="#sec-7">5.2 Settings store and browser preferences</a><a class="toc-3" href="#sec-8">5.3 Dynamic ComponentSettings</a><a class="toc-3" href="#sec-9">5.4 Execution store (stores/execution.ts)</a><a class="toc-3" href="#sec-10">5.5 REST clients and authentication</a><a class="toc-3" href="#sec-11">5.6 Lease, ownership and realtime</a><a class="toc-3" href="#sec-12">5.7 Result pipeline: generic display, ledger, repeated Steps</a><a class="toc-3" href="#sec-13">5.8 DUT information and start intent</a><a class="toc-3" href="#sec-14">5.9 Authoring utilities</a><a class="toc-3" href="#sec-15">5.10 Views and dialogs</a><a class="toc-2" href="#sec-16">6. Key flows</a><a class="toc-3" href="#sec-17">6.1 Boot, access and session restore</a><a class="toc-3" href="#sec-18">6.2 Start-test flow</a><a class="toc-3" href="#sec-19">6.3 Result ingestion and repeat presentation</a><a class="toc-3" href="#sec-20">6.4 Lease and reconnect</a><a class="toc-3" href="#sec-21">6.5 Authoring: open plan, validate, annotation writes, apply, save</a><a class="toc-3" href="#sec-22">6.6 Authoring: debug and profile switching</a><a class="toc-2" href="#sec-23">7. Data ownership and state</a><a class="toc-2" href="#sec-24">8. Security boundaries</a><a class="toc-2" href="#sec-25">9. Deployment topology</a><a class="toc-2" href="#sec-26">10. ADRs and rationale</a><a class="toc-2" href="#sec-27">11. Current constraints and implementation boundaries</a><a class="toc-2" href="#sec-28">12. Verification map</a><a class="toc-2" href="#sec-29">14. Configuration fallback and backend message contracts (frontend view)</a><a class="toc-3" href="#sec-30">14.1 Build modes, proxy and runtime configuration</a><a class="toc-3" href="#sec-31">14.2 DUT lookup to start command: JSON the SPA sends and consumes</a><a class="toc-3" href="#sec-32">14.3 End-to-end boundary of result display configuration</a></nav>
+</aside>
+<main><div class="eyebrow">CDPT · Frontend documentation</div>
+<div class="doc-title">Frontend Architecture</div><div class="page-kind">Frontend architecture · v0.0.1-alpha.1 · 2026-12-31 · offline edition</div>
+<article><h1>CDPT Frontend — Architecture</h1>
+<p><strong>Product:</strong> CDPT — Common Development &amp; Production Test Platform<br />
+<strong>Version:</strong> v0.0.1-alpha.1<br />
+<strong>Date:</strong> 2026-12-31<br />
+<strong>Scope:</strong> <code>CDPT.Frontend</code> (Vue 3 SPA plus its Node production server) and how it interacts with the Authoring and Execution APIs.</p>
+<p>This document describes the frontend as implemented in the current source tree. It uses the C4 model to organize the current context, container, component and decision views; every statement is grounded in the codebase and operating configuration.</p>
+<h2 id="sec-1">1. Purpose and context</h2>
+<p>The frontend is a single-page application with two user-facing modes built from one codebase:</p>
+<ul>
+<li><strong>Execution</strong> — the operator surface: sign in (or local-trust capability), select a Bench profile, look up DUT information, find a TapPlan for a product code, start/stop runs, and watch progress, step results, measurements and logs stream in.</li>
+<li><strong>Development</strong> — the engineer surface: sign in, author TapPlans (Steps, annotations, parameters, Input/Output bindings), manage dynamic ComponentSettings and Bench profiles, and drive an OpenTAP debug session.</li>
+</ul>
+<pre><code class="language-text">                 +-----------------------------+
+  Operator  ---&gt; |  CDPT SPA (Execution)       | ---&gt; /execution-api ---&gt; Execution API ---&gt; Runner (OpenTAP)
+                 |  Vue 3 + Vuetify + Pinia    |           |  SignalR hubs, REST, polling
+  Engineer  ---&gt; |  CDPT SPA (Development)     | ---&gt; /authoring-api ---&gt; Authoring API ---&gt; Runner/OpenTAP plugins
+                 +-----------------------------+
+                        |  localStorage / sessionStorage / Web Locks / WebSocket
+</code></pre>
+<p>C4 Level 1 (system context) actors and external systems:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operator</td>
+<td>Uses Execution mode to run tests and read progress, verdicts, measurements, logs</td>
+</tr>
+<tr>
+<td>Authoring engineer</td>
+<td>Uses Development mode to edit TapPlans, settings, profiles, debug</td>
+</tr>
+<tr>
+<td>Execution API</td>
+<td>Owns operator sessions, run orchestration, DUT lookups, profiles/settings catalog, realtime streams</td>
+</tr>
+<tr>
+<td>Authoring API</td>
+<td>Owns authoring sessions, TapPlan CRUD/validation, annotation writes, settings/profiles/components, auth, debug control</td>
+</tr>
+<tr>
+<td>OpenTAP + Runner</td>
+<td>Indirect: reached only through the APIs; the SPA never talks to runners or OpenTAP directly</td>
+</tr>
+<tr>
+<td>CDPT accounts (<code>users.bin</code>)</td>
+<td>Indirect: sign-in for both modes issues JWTs from the shared account store</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-2">2. Container view</h2>
+<table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Technology</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser SPA</td>
+<td>Vue 3.5, Vuetify 3.7, Pinia 2, Vue Router 4, vue-i18n 11, TypeScript 5.7, Vite 6 build, @microsoft/signalr 9, pino 9</td>
+<td>Rendering, interaction, client state, streaming subscriptions and HTTP calls</td>
+</tr>
+<tr>
+<td>Same-origin proxy</td>
+<td><code>server/cdptServer.mjs</code> (dependency-free Node, production) or Vite dev server proxy (development)</td>
+<td>Serves <code>output/frontend</code>; forwards <code>/execution-api/*</code> and <code>/authoring-api/*</code> (REST + WebSocket) to the two APIs; SPA fallback</td>
+</tr>
+<tr>
+<td>Authoring API</td>
+<td>ASP.NET Core 8</td>
+<td>Authoring domain, JWT issuing, TapPlan and setting persistence via OpenTAP runner</td>
+</tr>
+<tr>
+<td>Execution API</td>
+<td>ASP.NET Core 8</td>
+<td>Execution sessions, runner lifecycle, DUT lookup tickets, streams</td>
+</tr>
+<tr>
+<td>Browser storage</td>
+<td>localStorage, sessionStorage, Web Locks</td>
+<td>Preferences, per-tab credentials and recovery state, cross-tab exclusion</td>
+</tr>
+</tbody>
+</table>
+<p>The frontend build output is <code>output/frontend</code> under the repository root containing the compiled SPA and <code>server/cdptServer.mjs</code>. <code>vite.config.ts</code> defines <code>__APP_VERSION__</code> from <code>package.json</code> (injected as <code>CDPT_GIT_COMMIT</code> or short <code>git rev-parse</code> output) and dev-server proxies: <code>/execution-api</code> → <code>CDPT_EXECUTION_API</code> or <code>http://127.0.0.1:5215</code>, <code>/authoring-api</code> → <code>CDPT_AUTHORING_API</code> or <code>http://127.0.0.1:5225</code>, WebSocket enabled, prefix stripped.</p>
+<p>The production proxy (<code>server/cdptServer.mjs</code>): host <code>CDPT_FRONTEND_HOST</code> (default <code>127.0.0.1</code>), port <code>CDPT_FRONTEND_PORT</code> (default <code>5173</code>); GET/HEAD <code>/health</code> → <code>{status:&quot;ok&quot;,service:&quot;cdpt-frontend&quot;}</code>; path-prefix proxy for both API prefixes including WebSocket upgrades; upstream failure → <code>502 {&quot;error&quot;:&quot;CDPT backend is unavailable.&quot;}</code>; non-GET/HEAD, non-proxy → 405; static serving with <code>/</code> → <code>/index.html</code>, path-traversal guard (403), missing files → SPA fallback, <code>index.html</code> no-cache, other assets long-lived immutable; graceful SIGINT/SIGTERM shutdown.</p>
+<h2 id="sec-3">3. Build-time configuration and modes</h2>
+<p><code>src/config.ts</code> freezes configuration from <code>VITE_*</code> variables at build time (runtime env variables of the proxy are separate):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Source / default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App mode</td>
+<td><code>VITE_APP_MODE</code> (trimmed, lowercased) ∈ <code>multi</code> | <code>production</code> | <code>development</code>; otherwise <code>multi</code></td>
+<td>Enables Execution and/or Development; <code>defaultRoute</code> = <code>/execution</code> if Execution enabled else <code>/development</code></td>
+</tr>
+<tr>
+<td>Execution/Development enabled</td>
+<td><code>executionEnabled = multi || production</code>; <code>developmentEnabled = multi || development</code></td>
+<td>Route guard redirects a disabled route to the enabled default route; Mode switch hidden when only one is enabled</td>
+</tr>
+<tr>
+<td>API base URLs</td>
+<td><code>VITE_EXECUTION_API_BASE_URL</code> / <code>VITE_AUTHORING_API_BASE_URL</code>, trimmed; default <code>/execution-api</code> and <code>/authoring-api</code></td>
+<td>Prefix for all API/hub URLs; empty → same-origin proxy path</td>
+</tr>
+<tr>
+<td>Connection attempts / retry delay</td>
+<td>fixed <code>3</code> attempts, <code>800 ms</code></td>
+<td>Startup connection retry budget for the Execution backend</td>
+</tr>
+<tr>
+<td>Debug logging</td>
+<td><code>appMode !== 'production'</code></td>
+<td>Verbose client logging flag</td>
+</tr>
+</tbody>
+</table>
+<p><code>build.ps1 -Mode</code> sets <code>VITE_APP_MODE</code> before building the SPA. API base URLs, the mode and notification durations (<code>VITE_NOTIFICATION_INFO_DURATION_MS</code> default 2000; warning/error default 10000) are baked into the bundle; there is no runtime endpoint/mode configuration in the UI. <code>/tapplan-editor</code> is a client redirect to <code>/development</code>; <code>TapPlanEditorView.vue</code> is a hardcoded legacy placeholder not routed to any working feature.</p>
+<h2 id="sec-4">4. Source module map</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Files</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shell</td>
+<td><code>main.ts</code>, <code>App.vue</code>, <code>router/index.ts</code>, <code>plugins/vuetify.ts</code>, <code>i18n.ts</code>, <code>notifications.ts</code>, <code>locales/{en,zh-CN}.ts</code>, <code>stores/appearance.ts</code></td>
+<td>App bootstrap, Pinia/router/Vuetify/i18n registration, v-app layout with footer version/build, notification host and theme watch, localized labels</td>
+</tr>
+<tr>
+<td>Execution view</td>
+<td><code>views/ExecutionView.vue</code>, <code>components/StartRunDialog.vue</code>, <code>ResultTableView.vue</code>, <code>VirtualLogList.vue</code>, <code>PreferencesDialog.vue</code></td>
+<td>Operator page, run controls, start dialog, generic result/metrics tables, virtualized log list, preferences</td>
+</tr>
+<tr>
+<td>Authoring view</td>
+<td><code>views/DevelopmentView.vue</code>, <code>components/AnnotationEditor.vue</code>, <code>annotationsRegistry.ts</code>, <code>AnnotationTextField.vue</code>, <code>AnnotationValueEditor.vue</code>, <code>MultiAnnotationDialog.vue</code>, <code>CollectionEditorDialog.vue</code>, <code>CollectionField.vue</code>, <code>ParameterEditor.vue</code>, <code>ParameterManagerDialog.vue</code>, <code>ParameterCreateDialog.vue</code>, <code>InputOutputPanel.vue</code>, <code>InputReferenceEditor.vue</code>, <code>OutputPickerDialog.vue</code>, <code>FilePickerDialog.vue</code>, <code>ServerFilePathField.vue</code>, <code>PageHeader.vue</code></td>
+<td>Plan tree/editing, annotation and parameter forms, I/O bindings, file selection, page header</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td><code>components/ComponentSettingsDialog.vue</code>, <code>ComponentSettingsManager.vue</code>, <code>stores/settings.ts</code>, <code>utils/settingsPreferences.ts</code>, <code>utils/settingParameters.ts</code>, <code>services/componentSettingsGateway.ts</code></td>
+<td>Preferences persistence and normalization, generic dynamic ComponentSettings editing via either API surface</td>
+</tr>
+<tr>
+<td>Execution state</td>
+<td><code>stores/execution.ts</code>, <code>types/execution.ts</code>, <code>utils/executionResultLedger.ts</code>, <code>executionResultPresentation.ts</code>, <code>executionRunProjection.ts</code>, <code>executionPersistence.ts</code>, <code>executionStartup.ts</code>, <code>dutInfo.ts</code>, <code>duration.ts</code></td>
+<td>Run/session state machine, result ledger, presentation and verdict projection, per-tab recovery, DUT validation, formatting</td>
+</tr>
+<tr>
+<td>Authoring state/utils</td>
+<td><code>types/authoring.ts</code>, <code>types/backend.ts</code>, <code>types/settings.ts</code>, <code>utils/benchProfileSwitch.ts</code>, <code>componentSettings.ts</code>, <code>planIssueBanner.ts</code>, <code>planSave.ts</code>, <code>stepApply.ts</code>, <code>annotationWrites.ts</code>, <code>annotationTree.ts</code>, <code>debugEventPoller.ts</code>, <code>debugStepPointer.ts</code></td>
+<td>Authoring guards, annotation write ordering, plan save/apply flows, debug polling</td>
+</tr>
+<tr>
+<td>Services</td>
+<td><code>services/cdptApi.ts</code>, <code>authoringApi.ts</code>, <code>executionAuth.ts</code>, <code>executionLease.ts</code>, <code>executionOwnership.ts</code>, <code>executionRealtime.ts</code>, <code>executionErrors.ts</code></td>
+<td>REST clients, JWT/token handling, lease and ownership, SignalR connections, error classification</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td><code>logging/index.ts</code>, <code>logging/http.ts</code>, <code>logging/logStore.ts</code>, <code>notifications.ts</code></td>
+<td>pino-based client logging, HTTP request logging helpers, in-app log store, snackbar/toast notification durations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-5">5. Component architecture</h2>
+<h3 id="sec-6">5.1 Shell, routing, appearance</h3>
+<ul>
+<li><code>main.ts</code> creates the Vue app, installs Pinia, router, Vuetify, i18n, mounts <code>App.vue</code>.</li>
+<li>Routes: <code>/</code> → <code>defaultRoute</code>; <code>/execution</code> → lazy <code>ExecutionView</code>; <code>/development</code> → lazy <code>DevelopmentView</code>; <code>/tapplan-editor</code> → redirect <code>/development</code>. A global guard redirects to the enabled mode when a route is disabled.</li>
+<li><code>App.vue</code>: <code>v-app</code> with <code>router-view</code>, footer brand and version/build string; <code>NotificationHost</code>; watches the appearance store and applies the selected theme to Vuetify.</li>
+<li>Preferences dialog: language (<code>i18n</code>), theme (<code>stores/appearance.ts</code>: <code>cdpt-blue</code>, <code>industrial</code>, <code>fresh</code>, <code>orange</code>), run-log/repeat-display switches and log level (<code>stores/settings.ts</code>).</li>
+</ul>
+<h3 id="sec-7">5.2 Settings store and browser preferences</h3>
+<ul>
+<li><code>stores/settings.ts</code> (Pinia <code>settings</code>): state is loaded from and written to <code>localStorage[&quot;cdpt.frontend.settings.v2&quot;]</code>; deep watch persists every change; a persistence failure surfaces <code>Browser settings could not be saved.</code>; computed <code>defaultProfileId</code>; <code>updateSettings(patch)</code> merges; <code>setDefaultProfile(id?)</code>.</li>
+<li><code>utils/settingsPreferences.ts</code>: <code>defaultRuntimeSettings = { showLogs: true, showLastCycleOnly: false, logLevel: &quot;Information&quot;, defaultProfileId: undefined }</code>; <code>normalizeRuntimeSettings</code> accepts a boolean <code>showLastCycleOnly</code>, otherwise maps legacy <code>lastCycleResult === true</code>; <code>showLogs</code> defaults to <code>true</code>; invalid log level falls back to default; <code>defaultProfileId</code> kept only when a string. Unknown fields are dropped.</li>
+<li><code>utils/settingParameters.ts</code>: <code>updateSettingParameter(parameters, name, value)</code> keeps resource annotations in sync (<code>resourceName</code> updated alongside <code>value</code> for <code>typeName === &quot;resource&quot;</code>), matching what the runner reads.</li>
+</ul>
+<h3 id="sec-8">5.3 Dynamic ComponentSettings</h3>
+<p>Component settings are not a fixed list of checkboxes. The backend exposes loaded ComponentSettings types with generic parameter/resource descriptors:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>types/settings.ts</code> contracts</td>
+<td><code>SettingParameterDto</code> (<code>name</code>, <code>displayName</code>, <code>typeName</code>, <code>value</code>, <code>group</code>, <code>description</code>, <code>readOnly</code>, <code>options</code>, optional <code>resourceTypeName</code>, <code>resourceName</code>, <code>resourceCandidates</code>), <code>SettingResourceDto</code> (<code>name</code>, <code>typeName</code>, <code>displayName</code>, <code>parameters</code>, <code>enabled</code>, <code>diagnostics?</code>), <code>ComponentSettingSummaryDto</code> (<code>typeName</code>, <code>displayName</code>, <code>groupName</code>, <code>isProfile</code>, <code>isList</code>), <code>ComponentSettingDto</code> (above + <code>parameters</code>, <code>items</code>, <code>diagnostics?</code>, <code>itemTypes?</code>, <code>filePath?</code>), <code>BenchProfileDto</code>, <code>SettingsOverviewDto</code></td>
+</tr>
+<tr>
+<td><code>services/componentSettingsGateway.ts</code></td>
+<td><code>ComponentSettingsGateway { list(), get(typeName), save(typeName, {parameters, items}) }</code>; <code>create('authoring')</code> uses <code>authoringApi.getComponents/getComponent/saveComponent</code>; <code>create('execution')</code> uses the execution API client. Same generic contract from both API surfaces</td>
+</tr>
+<tr>
+<td><code>utils/componentSettings.ts</code></td>
+<td>Helpers to derive editor fields/resources from the generic descriptors (grouping, resource kinds, list/item handling)</td>
+</tr>
+<tr>
+<td><code>ComponentSettingsManager.vue</code> / <code>ComponentSettingsDialog.vue</code></td>
+<td>Lists components from the gateway; opens a generic editor rendered from descriptors (parameters, resource selects, list items); &quot;available&quot; (loaded DLL types without a Settings XML file) can be added on the authoring side; warns when required resource parameters are unset; save via gateway</td>
+</tr>
+<tr>
+<td>Hosts</td>
+<td>Execution Settings dialog (execution API, locked while a run is active); Development (authoring API). Execution <code>GET /api/v1/settings</code> and Authoring <code>GET /api/v1/settings</code> supply overview/profile/component/ResultDisplayDefaults</td>
+</tr>
+</tbody>
+</table>
+<p>No component-specific UI code or hardcoded component names remain in the SPA.</p>
+<h3 id="sec-9">5.4 Execution store (<code>stores/execution.ts</code>)</h3>
+<p>The pinia <code>execution</code> store is the single owner of operator state. Key state groups:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>State (refs)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection/access</td>
+<td><code>backendConnection</code> (<code>unchecked</code>/<code>checking</code>/<code>connected</code>/<code>disconnected</code>), <code>connectionError</code>, <code>accessMode</code> (<code>unknown</code>/<code>LocalTrusted</code>/<code>RemoteAuthenticated</code>), <code>authenticated</code>, <code>authUsername</code>, <code>authPassword</code>, <code>authError</code>, <code>authBusy</code>, <code>restoring</code></td>
+<td>Auth state is transient; password is cleared after login</td>
+</tr>
+<tr>
+<td>Session ownership</td>
+<td><code>sessionId</code>, <code>ownerToken</code> (not shown in UI/logs; stored only in <code>sessionStorage</code>), <code>locked</code>, <code>busy</code>, <code>running</code></td>
+<td><code>ownerToken</code> never sent in URLs; used for lease claim and LocalTrusted capability header setup</td>
+</tr>
+<tr>
+<td>Catalog/selection</td>
+<td><code>profiles</code>, <code>plans</code>, <code>selectedProfileId</code>, <code>selectedPlanId</code>, <code>pendingStart</code>, <code>runtimeRun</code>, <code>dutSnapshot</code></td>
+<td><code>pendingStart</code> and <code>runtimeRun</code> are mutually exclusive start intent vs active run</td>
+</tr>
+<tr>
+<td>Run presentation</td>
+<td><code>runState</code>, <code>currentRunId</code>, <code>summary</code>, <code>testItems</code>, <code>stepRuns</code>, <code>resultTables</code> (ledger), <code>defaultResultDisplay</code>, <code>legacyResultRows</code> (only for events lacking v2 snapshots), <code>logs</code>, <code>completedTestCases</code>, <code>totalTestCases</code>, <code>currentStepId</code>, <code>startedAt</code>, <code>endedAt</code>, <code>authoritativeRunDurationMs</code>, <code>finalVerdict</code>, <code>lastError</code>, <code>startupError</code>, <code>lastSequence</code>, <code>lastControlSequence</code>, <code>lastResultSequence</code></td>
+<td><code>stepResults</code> is computed from result tables/legacy rows; <code>filteredLogs</code> filters by the settings log level; <code>testProgressPercent</code>, <code>activeStep</code>, <code>stateLabel</code>, <code>startupStatus</code> are derived</td>
+</tr>
+<tr>
+<td>Timers/realtime</td>
+<td>lease and three realtime connections, 1 s elapsed timer, status-poll timer, sequence counters</td>
+<td>Stopped on terminal state and session teardown</td>
+</tr>
+</tbody>
+</table>
+<p>Key actions: <code>connect</code> (retry connection up to 3 attempts, read access mode, restore/sign in, restore persisted session, create session if needed, connect lease/realtime, load profiles, resume persisted execution); <code>login</code>/<code>logout</code>; <code>ensureSession</code> (create session, require owner token, acquire Web Lock and delete duplicate session on failure); <code>connectLease</code>; <code>connectRealtime</code>; <code>loadProfiles</code>; <code>selectProfile</code> (blocked while locked; updates session and global Bench profile); <code>searchPlans(productCode)</code>; <code>lookupDutInfo</code>; <code>startRun</code>; <code>submitPendingStart</code>; <code>retryPendingStart</code>; <code>stopRun</code>; <code>refreshStatus</code>; <code>syncSnapshot</code>; <code>applySnapshot</code>; <code>applyLogBatch</code>; result/step event handlers; <code>handleUnauthorized</code>; <code>disconnectExecutionClients</code>; <code>releaseSession</code>; <code>persistExecutionState</code>.</p>
+<h3 id="sec-10">5.5 REST clients and authentication</h3>
+<ul>
+<li><code>services/cdptApi.ts</code> (Execution client): <code>request&lt;T&gt;</code> prefixes <code>executionApiBaseUrl</code>, sets <code>Accept: application/json</code>, <code>X-CDPT-Local-Request: 1</code>, JSON content type when a body exists, <code>Authorization: Bearer &lt;token&gt;</code> from memory, calls <code>loggedFetch</code>, uses a 30 s timeout, maps network failures to <code>ExecutionApiError</code> with code <code>network</code> and message <em>Cannot reach the execution backend at …</em>; non-OK responses (except <code>/health</code>) map to errors with status text and parsed <code>code</code>, and a 401 with a token triggers the unauthorized handler. Endpoints: <code>/health</code> (5 s), <code>/api/v1/execution/access</code>, <code>/api/v1/execution/access/login</code>, <code>/api/v1/catalog/profiles</code>, <code>/api/v1/catalog/plans?productCode=</code>, <code>/api/v1/settings</code>, <code>/api/v1/settings/components[/{typeName}]</code>, <code>/api/v1/settings/bench/current</code>, <code>/api/v1/dut-info/lookups</code>, <code>/api/v1/sessions</code> (+ profile/plan selection, runs, abort, pause-toggle, status/snapshot/results/logs).</li>
+<li><code>services/authoringApi.ts</code>: login, session create/delete, settings/bench profiles/components/resource types, file browse/validate, plans, steps, parameters, input-output, annotations, profiles, debug actions, events. Attaches the authoring token; base <code>authoringApiBaseUrl</code>.</li>
+<li><code>services/executionAuth.ts</code>: <code>sessionStorage[&quot;cdpt.execution.access.v1&quot;]</code> holding <code>{token, username, expiresAt}</code>; <code>storeExecutionAccess</code>, <code>restoreExecutionAccess</code> (rejects tokens expiring within 5 s and clears them), <code>clearExecutionAccess</code>, <code>setLocalExecutionAccessToken</code> (memory only, for LocalTrusted), <code>getExecutionAccessToken</code>, unauthorized-handler registration. Tokens are never put in localStorage or in URLs.</li>
+<li><code>services/executionErrors.ts</code>: classifies errors (e.g. 404 session loss, transient/network retryable start failures) used by the store's start/retry and unauthorized logic.</li>
+</ul>
+<h3 id="sec-11">5.6 Lease, ownership and realtime</h3>
+<ul>
+<li><code>services/executionLease.ts</code>: one SignalR connection to <code>&lt;base&gt;/hubs/execution</code> with <code>accessTokenFactory</code> and automatic reconnect. <code>ClaimLease(sessionId, ownerToken)</code> returns <code>{accepted, reason?, generation, gracePeriodSeconds, serverTime}</code>; rejection surfaces <em>Execution page ownership was rejected ({reason})…</em>. Reconnect re-claims. Disconnect drops the connection (grace period server-side).</li>
+<li><code>services/executionOwnership.ts</code>: cross-tab exclusion with the Web Locks API: <code>navigator.locks.request(&quot;cdpt.execution.session.&quot; + sessionId, {ifAvailable: true})</code>. The lock is intentionally held for the page lifetime (browser releases it when the tab dies while the API applies its shorter grace); it is released only on explicit discard. A duplicate tab gets <code>false</code>, the store deletes its newly created session and throws.</li>
+<li><code>services/executionRealtime.ts</code>: three SignalR connections — Control (<code>/hubs/execution/events</code>), Results (<code>/hubs/execution/results</code>), Logs (<code>/hubs/execution/logs</code>) — each with the token factory, <code>X-CDPT-Local-Request: 1</code> header, automatic reconnect; on connected/reconnected it invokes <code>JoinSession(sessionId)</code> and <code>JoinRun(runId)</code> if a run is joined. Incoming frames: <code>ExecutionBatch</code> normalized to <code>{stream, startSequence, endSequence, events, dropped}</code> and single high-priority <code>ExecutionEvent</code> (RunCompleted/errors). <code>joinRun</code> best-effort; realtime is an accelerator and polling remains the fallback.</li>
+</ul>
+<h3 id="sec-12">5.7 Result pipeline: generic display, ledger, repeated Steps</h3>
+<p>Result handling is split into pure helpers plus store ownership of refs:</p>
+<pre><code class="language-text">Runner result event ──&gt; store ──&gt; result ledger (resultTables keyed by resultId)
+                                   │
+  snapshots (v2) ──────────────────┤── columns/rows already shaped by the Runner
+  legacy rows (pre-v2, fallback) ──┤
+                                   ▼
+                     executionResultPresentation (text, cells, verdict colors)
+                                   ▼
+                     ResultTableView (generic columns + rows)
+</code></pre>
+<ul>
+<li><code>utils/executionResultLedger.ts</code>: additive result snapshot ledger; v2 snapshots keep stable <code>resultId</code>s, display columns and typed cells; legacy v1 rows are converted for backward compatibility; retirement of v2 StepRuns for last-cycle mode; memory is bounded by pruning old cycles when the preference is on. <code>pruneRepeatedStep(stepId, ...)</code> removes a repeated Step's prior rows (and precomputed subtree for parent repeats) only when <code>showLastCycleOnly</code> is true, and marks Step ids whose presentation was cleared so late results for old cycles cannot be re-registered.</li>
+<li><code>utils/executionResultPresentation.ts</code>: pure presentation helpers (cell text, value kind formatting, verdict identification/colors, column tooltip/labels) consumed by <code>ResultTableView.vue</code>. The table renders arbitrary <code>ResultDisplayColumn[]</code> and <code>Record&lt;string, ResultCell&gt;[]</code>; it has no knowledge of specific test tables.</li>
+<li><code>utils/executionRunProjection.ts</code>: <code>resolveLatestCycleVerdict</code> picks the verdict of the latest cycle from leaf/step results; when <code>showLastCycleOnly</code> is on and the aggregate OpenTAP verdict is <code>Fail</code>, the store substitutes the latest-cycle verdict so an earlier failed cycle does not mask the final displayed state. Display-only.</li>
+<li><strong>Initial headers</strong>: the store's <code>defaultResultDisplay</code> comes from request <code>runner</code> settings (<code>overview.resultDisplay</code> in Execution <code>GET /api/v1/settings</code> → <code>ResultDisplayDefaultsDto {defaultMode, columns}</code>); before any result snapshot arrives, <code>ExecutionView</code> builds header-only columns from it. After results arrive, each snapshot's own <code>display</code> layout is rendered. Runner-side <code>ResultDisplay</code> rules (default mode, per-table Source/Title) are documented in the backend manual.</li>
+<li>Repeat semantics: test cases are plan leaf Steps, not StepRun executions; a repeated Step keeps the same <code>stepId</code> and its Test Item row shows the latest status; result tables are keyed per published result/StepRun and pruned by preference as above. <code>applySnapshot</code> ignores late snapshot StepRuns that last-cycle mode already pruned. The preference is browser-local only and affects presentation, not backend data.</li>
+</ul>
+<h3 id="sec-13">5.8 DUT information and start intent</h3>
+<ul>
+<li><code>utils/dutInfo.ts</code>: <code>SUPPORTED_DUT_SCHEMA_VERSION = &quot;1.0&quot;</code>; <code>parseDutContextSnapshot</code> validates required non-empty strings (<code>schemaVersion</code>, <code>snapshotId</code>, <code>serialNumber</code>, <code>productCode</code>, <code>source</code>), <code>retrievedAt</code>, <code>upstreamRevision</code> (string or null, blank → null), <code>attributes</code> object (default <code>{}</code>), rejects unknown schema versions and identity mismatch against the requested serial number/product code; <code>parseDutInfoLookupResponse</code> validates <code>{lookupId, expiresAt, snapshot}</code>; <code>formatDutAttribute</code> renders generic attribute values; <code>buildStartRunPayload(lookup, {showLogs, logLevel}, idempotencyKey)</code> produces <code>{dutLookupId, serialNumber, productCode, showLogs, logLevel, idempotencyKey}</code>. Only the documented contract fields are sent.</li>
+<li><code>stores/execution.ts</code> <code>startRun(input)</code>: validates profile/plan/lookup, builds the display and request with a fresh idempotency key, resets presentation, stores <code>pendingStart</code> with the snapshot, persists it, then <code>submitPendingStart()</code>: ensures the session, connects lease/realtime, selects profile and plan on the session (persisting <code>selectionReady</code> before the start call to guarantee idempotent retries), calls <code>startRun</code>. Transient failures keep <code>pendingStart</code> and the same key for <code>Retry</code>; non-transient 4xx failures clear it; 404 session loss disconnects and releases ownership. On acceptance the pending intent becomes <code>runtimeRun</code> with run id, and realtime joins the run, with immediate snapshot/status sync.</li>
+<li><code>utils/executionPersistence.ts</code> defines the sessionStorage recovery schema (<code>version: 1</code>) and validation invariants (pending-start XOR run; snapshot identity matches display). Only identifiers/intents/snapshots are stored — never run status, results or logs (those are re-fetched).</li>
+<li><code>utils/executionStartup.ts</code> holds shared startup/restore guards used by the store.</li>
+</ul>
+<h3 id="sec-14">5.9 Authoring utilities</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>utils/benchProfileSwitch.ts</code></td>
+<td>Guards bench-profile switching: requires no open plan, no active debug and no in-flight switch/save; coordinates closing a plan, switching the session profile then the global Bench profile, rollback on failure</td>
+</tr>
+<tr>
+<td><code>utils/componentSettings.ts</code></td>
+<td>Dynamic component-settings field/resource derivation</td>
+</tr>
+<tr>
+<td><code>utils/planIssueBanner.ts</code></td>
+<td>Dismissal state keyed by the issue signature (plan, step, resource parameter, message); a new/changed issue or reopened plan re-shows the banner</td>
+</tr>
+<tr>
+<td><code>utils/planSave.ts</code></td>
+<td><code>planSave</code> success/failure orchestration; validation errors block save; auxiliary refresh failures do not undo a successful save</td>
+</tr>
+<tr>
+<td><code>utils/stepApply.ts</code></td>
+<td>Apply-Step preconditions: unresolved errors, in-flight annotation writes, debug pausing state; refreshes the plan only on success</td>
+</tr>
+<tr>
+<td><code>utils/annotationWrites.ts</code></td>
+<td>Tracker keyed by originating Step + full annotation path with pending/error status; serial queue; stale responses cannot overwrite newer state; a failed write restores the pre-write value and surfaces the error</td>
+</tr>
+<tr>
+<td><code>utils/annotationTree.ts</code>, <code>utils/debugStepPointer.ts</code></td>
+<td>Annotation path/tree helpers; resolving the paused/current debug Step</td>
+</tr>
+<tr>
+<td><code>utils/debugEventPoller.ts</code></td>
+<td>Serialized debug-event polling with generation/session guards, sequence ordering, terminal stop and one-time error reporting</td>
+</tr>
+<tr>
+<td><code>utils/settingsPreferences.ts</code>, <code>utils/settingParameters.ts</code></td>
+<td>See §5.2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-15">5.10 Views and dialogs</h3>
+<ul>
+<li><code>ExecutionView.vue</code>: the operator workspace — auth card, header/state strip, run controls, start dialog, run summary, Test Items, Measurements and Run Log with collapsible/autoscroll list; Execution settings modal.</li>
+<li><code>Devlopment view</code> (<code>DevelopmentView.vue</code>): the authoring workspace — login, plan toolbar, plan tree, annotation/parameter editors, Parameters dialog, Input/Output panel, Component Settings manager, Bench profiles, Debug tab with controls and poller, Measurements/Logs.</li>
+<li>Dialogs/components in §4 handle the Start Run flow (DUT lookup + preview + plan search + selection), file selection, output picker/input references, parameter creation, multi-annotation editing, collection editing, preferences, notifications.</li>
+</ul>
+<h2 id="sec-16">6. Key flows</h2>
+<h3 id="sec-17">6.1 Boot, access and session restore</h3>
+<ol>
+<li><code>ExecutionView</code> mounts and calls <code>execution.connect()</code>.</li>
+<li><code>checkConnection</code> retries (3 × 800 ms); failure sets a user-visible connection error and stops.</li>
+<li><code>GET /api/v1/execution/access</code> → <code>{mode, requiresLogin}</code> mapped to <code>accessMode</code>. Remote mode: restore a non-expired sessionStorage token or show the sign-in card. Local mode: mark authenticated, clear any stale token, seed the memory capability from persisted state if present.</li>
+<li><code>restorePersistedSession</code> validates the sessionStorage state, reclaims the Web Lock and lease, and either resumes the active run via snapshot/join or re-submits a pending start with the same idempotency key.</li>
+<li><code>ensureSession</code> creates a session if none; a rejected Web Lock deletes the just-created duplicate session and throws.</li>
+<li>Lease and realtime connections are established (realtime best-effort); <code>loadProfiles</code> pulls profiles, current profile and settings overview; <code>defaultResultDisplay</code> is stored; the selected profile follows the persisted/default/backend-current precedence.</li>
+<li>If restoring a run, the store calls the snapshot endpoint, applies state/steps/logs/result sequences, then relies on streams with polling fallback.</li>
+</ol>
+<h3 id="sec-18">6.2 Start-test flow</h3>
+<pre><code class="language-text">Operator: SN + ProductCode ──&gt; POST /dut-info/lookups ──&gt; {lookupId, expiresAt, snapshot}
+        └─&gt; searchPlans(productCode) ──&gt; GET /catalog/plans?productCode= ──&gt; plans[]
+        └─&gt; choose plan ──&gt; startRun() ──&gt; pendingStart persisted (key K)
+                              ├─ session selectProfile + selectPlan (selectionReady persisted)
+                              └─ POST /sessions/{id}/runs {dutLookupId, SN, PC, showLogs, logLevel, idempotencyKey:K}
+                                    ├─ accepted ──&gt; runtimeRun, join realtime, sync snapshot
+                                    ├─ transient error ──&gt; keep pendingStart(K); Retry resubmits K
+                                    └─ validation/4xx error ──&gt; clear pendingStart, show inline error
+</code></pre>
+<h3 id="sec-19">6.3 Result ingestion and repeat presentation</h3>
+<ol>
+<li>Realtime Results stream (or snapshot/results polling) delivers events in sequence; duplicates/out-of-order older events are ignored via the last-sequence counters; legacy events without a v2 snapshot become <code>legacyResultRows</code>.</li>
+<li><code>stepStarted</code>/<code>stepFinished</code>/<code>result</code> events update <code>stepRuns</code>, <code>testItems</code>, result tables and progress; each new StepRun for the same <code>stepId</code> triggers <code>pruneRepeatedStep</code> only when <code>showLastCycleOnly</code> is on, dropping prior rows/subtrees and marking retired runs.</li>
+<li>Result snapshots retain the runner-provided <code>display</code> columns/rows and renderer; <code>ResultTableView</code> renders them generically with <code>executionResultPresentation</code> helpers.</li>
+<li>The terminal <code>RunCompleted</code> event (or a terminal status poll/snapshot) stops timers, stores final verdict/duration and keeps the view; a failure event or timeout marks Failed/Abort per the terminal payload.</li>
+</ol>
+<h3 id="sec-20">6.4 Lease and reconnect</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Server/client behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page opens</td>
+<td>Creates session (owner token) → acquires Web Lock → <code>ClaimLease(sessionId, ownerToken)</code> binds connection/generation</td>
+</tr>
+<tr>
+<td>Duplicate tab with same state</td>
+<td>Web Lock <code>ifAvailable</code> fails → duplicate session deleted → error shown; original unaffected</td>
+</tr>
+<tr>
+<td>Connection drops (network blip)</td>
+<td>SignalR automatic reconnect; reconnect re-claims the lease; server grace timer is cancelled on successful reclaim within <code>GracePeriodSeconds</code></td>
+</tr>
+<tr>
+<td>Tab closed / page unloaded</td>
+<td>Lease connection closes; after grace the server marks lease expired and aborts only the active run; clients ignore callbacks from stale generations</td>
+</tr>
+<tr>
+<td>Page reload</td>
+<td>New SignalR connection reclaims lease using persisted owner token; run snapshot restores presentation</td>
+</tr>
+<tr>
+<td>API restart</td>
+<td>Old token rejected; store clears state, releases lock and creates a fresh session (local) or requires sign-in (remote)</td>
+</tr>
+<tr>
+<td>Stop/Close Test Plan</td>
+<td>Stop sends abort (run ends Terminated/Abort or is killed); Close deletes the session and clears local state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-21">6.5 Authoring: open plan, validate, annotation writes, apply, save</h3>
+<ol>
+<li>Open/new plan loads <code>AuthoringPlanDocument</code> (<code>steps</code> tree with lazy annotations, parameters, I/O links, issues/warnings).</li>
+<li>Selecting a Step loads annotations; edits are queued per Step+annotation path by <code>annotationWrites</code> (serial; pending/error per path). Only the originating Step's response may merge; newer edits are never overwritten by older responses.</li>
+<li>Resource annotations choose from compatible resources; invalid/missing references produce plan issues shown on the Step and in the dismissible banner.</li>
+<li><strong>Apply</strong> (when allowed: no unresolved errors, no in-flight writes, debug paused/stopped) sends annotation writes to the runner via the apply endpoint; validation errors/throws restore the prior value and surface errors; success replaces the plan returned by the backend and clears the corresponding issue. Apply does not write the file.</li>
+<li><strong>Save</strong> validates block-level issues; on success the backend serializes the plan XML to the TapPlan path and auxiliary refreshes (profiles/resources/step types) run without undoing the save.</li>
+<li>Input/Output binding and parameter operations use dedicated endpoints returning the refreshed plan; the server computes compatible outputs and reference candidates.</li>
+</ol>
+<h3 id="sec-22">6.6 Authoring: debug and profile switching</h3>
+<ul>
+<li>Debug start creates/uses the runner debug session; <code>debugEventPoller</code> polls <code>/events</code> with serialized generations and sequence numbers, stops at terminal state, and reports errors once. Breakpoints, pause/resume/step/jump/abort map to debug endpoints. Apply to a paused Step validates against the debug runner.</li>
+<li>Bench-profile switching is blocked while a plan is open, debug is active or a switch/save is in flight. Closing a plan can switch the session profile then the global profile; any failure rolls back the switch and the selectors remain consistent. Saved profiles trigger refresh of the runner and resource lists.</li>
+</ul>
+<h2 id="sec-23">7. Data ownership and state</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Owner</th>
+<th>Persistence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run/session state, results, logs, events</td>
+<td>Execution API</td>
+<td>In-memory</td>
+<td>SPA keeps a view copy; API restart loses it</td>
+</tr>
+<tr>
+<td>Authoring plans, parameters, annotations</td>
+<td><code>TAP_PATH</code> TapPlan files</td>
+<td>On disk via APIs/runner</td>
+<td>SPA holds an editable document plus issue lists</td>
+</tr>
+<tr>
+<td>Bench profiles, ComponentSettings, OpenTAP settings</td>
+<td><code>TAP_PATH/Settings</code> (+ component files)</td>
+<td>On disk via APIs/runner</td>
+<td>Dynamic catalog read from backend; generic editor</td>
+</tr>
+<tr>
+<td>Accounts, JWT secret</td>
+<td><code>users.bin</code> / runtime Local config</td>
+<td>SQLite / generated file</td>
+<td>Never in the SPA; SPA holds only a session token</td>
+</tr>
+<tr>
+<td>DUT snapshot</td>
+<td>Execution API run state</td>
+<td>Memory; single-use lookup ticket</td>
+<td>SPA caches only the lookup snapshot/intent per tab</td>
+</tr>
+<tr>
+<td>Preferences (<code>showLogs</code>, <code>showLastCycleOnly</code>, <code>logLevel</code>, <code>defaultProfileId</code>)</td>
+<td>Browser</td>
+<td>localStorage v2</td>
+<td>Per browser profile; not shared with other browsers or the backend</td>
+</tr>
+<tr>
+<td>Remote access token</td>
+<td>Browser tab</td>
+<td>sessionStorage (expires)</td>
+<td>Cleared on logout/401; LocalTrusted uses memory capability</td>
+</tr>
+<tr>
+<td>Execution recovery state (<code>sessionId</code>, <code>ownerToken</code>, selections, pending start/run)</td>
+<td>Browser tab</td>
+<td>sessionStorage v1</td>
+<td>Identifiers/intent only; server rehydrates status/results/logs</td>
+</tr>
+<tr>
+<td>Cross-tab ownership</td>
+<td>Browser</td>
+<td>Web Locks</td>
+<td>Released on tab unload/discard</td>
+</tr>
+<tr>
+<td>Language/theme, client logs</td>
+<td>Browser</td>
+<td>localStorage / memory</td>
+<td>Appearance and i18n; pino log store</td>
+</tr>
+</tbody>
+</table>
+<p>Consistency notes: <code>pendingStart</code> (exclusive with <code>runtimeRun</code>) plus the idempotency key makes start retries safe across reloads without relying on server persistence; result pruning is applied locally and cannot be &quot;undone&quot; by stale snapshots (they are filtered); API responses for authoring plan mutations replace the document atomically; property edits that are not applied are not persisted to disk until a successful Apply + Save.</p>
+<h2 id="sec-24">8. Security boundaries</h2>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Controls and observations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser ↔ APIs</td>
+<td>JWT bearer header for REST; <code>accessTokenFactory</code> for SignalR. Tokens held in memory/sessionStorage only, not localStorage/cookies; 401 clears tokens. Session owner capability never displayed or logged</td>
+</tr>
+<tr>
+<td>Remote accounts</td>
+<td>Both modes share <code>users.bin</code> issued JWTs; Execution endpoints enforce the operator policy; Authoring endpoints require any valid JWT (role claim not enforced beyond authentication in current code)</td>
+</tr>
+<tr>
+<td>LocalTrusted mode</td>
+<td>API accepts loopback only and issues an owner capability; the SPA sends it via the lease/auth channel and never stores it outside sessionStorage. Not a substitute for network isolation in multi-user deployments</td>
+</tr>
+<tr>
+<td>Cross-tab/session isolation</td>
+<td>Web Locks plus server lease; duplicate tabs cannot share a session; sessions are owner-scoped</td>
+</tr>
+<tr>
+<td>DUT data</td>
+<td>Lookup snapshot is validated for schema and identity before display/send; attributes are rendered text-only (Vue interpolation; no HTML injection); full snapshot only in active run/session state</td>
+</tr>
+<tr>
+<td>XSS/content</td>
+<td>All user/server text is rendered through Vue templates; attributes are formatted to plain strings; no <code>v-html</code> usage for plan/DUT data in these views. Third-party scripts are not loaded at runtime (fonts/icons are bundled)</td>
+</tr>
+<tr>
+<td>Reverse proxy/server</td>
+<td><code>cdptServer.mjs</code> performs path-traversal protection, SPA fallback, 405 for unsupported methods, host/port via env, no directory listing, no auth of its own — the APIs authenticate. TLS should terminate at a front proxy</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Default loopback HTTP for local stations; production should use HTTPS at the reverse proxy. No secrets in query strings except the SignalR <code>access_token</code> on <code>/hubs*</code></td>
+</tr>
+<tr>
+<td>Build-time config</td>
+<td>API base URLs/mode baked into the artifact; changing them requires rebuild; static bundles contain no credentials</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-25">9. Deployment topology</h2>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Topology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local/station (multi)</td>
+<td><code>script\run.ps1</code> starts Execution API (5215), Authoring API (5225) and Node SPA server (5173), all on 127.0.0.1; browser at <code>http://127.0.0.1:5173</code> uses same-origin <code>/execution-api</code> and <code>/authoring-api</code></td>
+</tr>
+<tr>
+<td>Production station</td>
+<td>Frontend built with <code>-Mode production</code> (Execution only). Run with <code>run.ps1 -Mode production</code> (no Authoring API) or place the built <code>output/frontend</code> behind an HTTPS reverse proxy that maps <code>/execution-api</code> to the Execution API and serves the SPA. For cross-origin API hosting set <code>Cors:AllowedOrigins</code> and build with absolute API base URLs</td>
+</tr>
+<tr>
+<td>Authoring station</td>
+<td>Frontend built <code>-Mode development</code> (or <code>multi</code>); Authoring API + Execution API both up for <code>multi</code>; Run/Authoring Runner host must match test-library runtime (see backend manual)</td>
+</tr>
+<tr>
+<td>Development</td>
+<td><code>npm run dev</code> (Vite 6, port 5173) proxies to APIs using <code>CDPT_EXECUTION_API</code>/<code>CDPT_AUTHORING_API</code>; Vite HMR is for the SPA, not for API code</td>
+</tr>
+</tbody>
+</table>
+<p>Serving artifact: <code>output/frontend</code> (<code>index.html</code>, hashed assets, <code>server/cdptServer.mjs</code>). Environment of the Node server: <code>CDPT_FRONTEND_HOST</code>, <code>CDPT_FRONTEND_PORT</code>, <code>CDPT_EXECUTION_API</code>, <code>CDPT_AUTHORING_API</code>. The web app itself needs WebSocket-capable proxying for <code>/hubs/*</code>; without it it degrades to polling.</p>
+<h2 id="sec-26">10. ADRs and rationale</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Rationale / current evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vue 3 + Pinia + TypeScript + Vuetify, single SPA for both modes</td>
+<td>One shell/i18n/theme; mode gates routes and build-time features; Pinia store as single state owner keeps result/lease/run logic testable</td>
+</tr>
+<tr>
+<td>Build-time mode and API bases (<code>VITE_*</code>)</td>
+<td>Deployments ship an artifact whose capabilities and endpoints are fixed and auditable; operators cannot retarget APIs from the UI</td>
+</tr>
+<tr>
+<td>Server is the source of truth for profiles, components and display</td>
+<td>Execution profile catalog is read-only in the SPA; both APIs expose identical generic component contracts; runner <code>ResultDisplay</code> config drives table layout</td>
+</tr>
+<tr>
+<td>Generic result-table + snapshot pipeline</td>
+<td>Runners publish arbitrary result tables; v2 snapshots carry display columns/renderer so the SPA renders generically instead of hardcoding measurement columns; legacy rows remain only as fallback</td>
+</tr>
+<tr>
+<td>Initial result headers from Runner metadata</td>
+<td>Default columns are computed server-side from <code>Runner:ResultDisplay</code> (via <code>ResultDisplayDefaults</code>) so the empty state matches what the runner will publish</td>
+</tr>
+<tr>
+<td>Browser-local &quot;show last cycle step result only&quot;</td>
+<td>The preference is presentation-only and stored in <code>localStorage</code> v2 (<code>showLastCycleOnly</code>, legacy <code>lastCycleResult</code> migration); pruning is done in the client ledger so backend always retains full data; avoids server per-user state</td>
+</tr>
+<tr>
+<td>Explicit start intent + idempotency key persisted per tab</td>
+<td>Enables safe retry after transient failures/reloads; pairs with server-side atomic reservation and lookup binding</td>
+</tr>
+<tr>
+<td>Three SignalR streams + polling fallback + snapshot endpoint</td>
+<td>Streams give low-latency steps/results/logs; control events (RunCompleted/errors) are high-priority; snapshot/status/results/logs polling keeps the page usable if hubs fail</td>
+</tr>
+<tr>
+<td>Per-tab session + Web Locks + server lease with grace period</td>
+<td>Prevents two tabs from driving one station session while still allowing reload recovery within the grace window; duplicate tabs create separate sessions</td>
+</tr>
+<tr>
+<td>Tokens in sessionStorage, not localStorage</td>
+<td>Limits credential lifetime to the tab and avoids persistent credential storage; project-issued short-lived JWT (hours)</td>
+</tr>
+<tr>
+<td>Dynamic ComponentSettings UI</td>
+<td>Component settings are discovered from loaded plugins/types rather than a fixed form; the generic gateway/editor handles parameters, resources and list items for both APIs without component-specific frontend code</td>
+</tr>
+<tr>
+<td>Authoring uses optimistic UI guarded by serial writes and server apply</td>
+<td>Annotation values can be rejected by the runner; Apply validates and refreshes the authoritative plan, Save persists; the write tracker prevents stale responses from overwriting newer edits</td>
+</tr>
+<tr>
+<td>DUT context is read-only run data</td>
+<td>The SPA binds a validated lookup snapshot to a run and exposes only generic DUT preview; SDK consumers read identity from documented run parameters and metadata</td>
+</tr>
+<tr>
+<td>DUT lookup is single-use and expiring</td>
+<td>Avoids stale operator input being reused across runs; identity is echoed by provider and validated by the client</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-27">11. Current constraints and implementation boundaries</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Current behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Result table columns</td>
+<td>Generic columns/rows come from typed <code>schemaVersion=2.0</code> snapshots; the first <code>Measurement</code> table establishes the compact main-table column schema; initial headers come from Runner defaults; display is configured through Runner <code>ResultDisplay</code> rules; tables with different configured schemas appear in the expandable extra-table area</td>
+</tr>
+<tr>
+<td>Repeat preference</td>
+<td>Browser-local <code>showLastCycleOnly</code> in <code>cdpt.frontend.settings.v2</code>; a stored <code>lastCycleResult</code> preference is read once for migration; pruning affects display only</td>
+</tr>
+<tr>
+<td>Component settings</td>
+<td>Dynamic catalog including types discovered without a Settings file; generic editor/gateway; Execution profile catalog is read-only from backend</td>
+</tr>
+<tr>
+<td>TapPlan editor entry</td>
+<td><code>TapPlanEditorView.vue</code> is a static placeholder; <code>/tapplan-editor</code> redirects to <code>/development</code>, which is the functional editor surface</td>
+</tr>
+<tr>
+<td>Accounts storage</td>
+<td>Runtime <code>output/runtime/data/users.bin</code> via runtime bridge; no default credentials</td>
+</tr>
+<tr>
+<td>Runtimes</td>
+<td>net8 and net48 runner executables selected by API/authoring config; both staged with SDK/Contracts DLLs</td>
+</tr>
+<tr>
+<td>Test library</td>
+<td>Optional OpenTAP plugin/package; platform starts without it; plans needing missing step types surface missing-resource issues</td>
+</tr>
+<tr>
+<td>Execution pause</td>
+<td>No pause in Execution runner (<code>pause-toggle</code> is a no-op); only Authoring Debug supports pause/resume/step/jump</td>
+</tr>
+<tr>
+<td>Session scope</td>
+<td>Recovery is per-tab sessionStorage plus the same API instance; API restart loses state; duplicate-tab conflicts are rejected</td>
+</tr>
+<tr>
+<td>Authoring role checks</td>
+<td>Authoring controllers require a valid JWT only; Execution endpoints use the operator policy</td>
+</tr>
+</tbody>
+</table>
+<p>Other current limitations: no automated accessibility/WCAG audit; browser support tested primarily via Playwright (Chromium); very large logs are virtualized but very large result tables rely on horizontal scroll rather than pagination; run history is not persisted; no offline mode.</p>
+<h2 id="sec-28">12. Verification map</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Tests (frontend)</th>
+<th>Backend/contract evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preferences, dynamic components</td>
+<td><code>tests/unit/settingsPreferences.test.ts</code>, <code>componentSettings.test.ts</code>, <code>settingParameters.test.ts</code></td>
+<td>Settings/component endpoints covered by backend tests</td>
+</tr>
+<tr>
+<td>Result presentation/ledger/repeat</td>
+<td><code>executionResultPresentation.test.ts</code>, <code>executionResultLedger.test.ts</code>, <code>executionRunProjection.test.ts</code></td>
+<td>Runner ResultTableProjector tests (backend)</td>
+</tr>
+<tr>
+<td>Start/retry/persistence/DUT</td>
+<td><code>executionPersistence.test.ts</code>, <code>executionStartup.test.ts</code>, <code>executionErrors.test.ts</code>, <code>dutInfo.test.ts</code></td>
+<td>Execution run/DUT lookup tests (backend)</td>
+</tr>
+<tr>
+<td>Auth/lease/ownership/notifications</td>
+<td><code>executionAuth.test.ts</code>, <code>notifications.test.ts</code></td>
+<td>Hub/lease tests (backend)</td>
+</tr>
+<tr>
+<td>Authoring helpers</td>
+<td><code>annotationTree.test.ts</code>, <code>annotationWrites.test.ts</code>, <code>benchProfileSwitch.test.ts</code>, <code>planIssueBanner.test.ts</code>, <code>planSave.test.ts</code>, <code>stepApply.test.ts</code>, <code>debugEventPoller.test.ts</code>, <code>debugStepPointer.test.ts</code>, <code>duration.test.ts</code></td>
+<td>Authoring unit/integration tests</td>
+</tr>
+<tr>
+<td>End-to-end operator workflow</td>
+<td><code>tests/browser/operator-workflow.spec.ts</code> (Playwright)</td>
+<td>APIs running in multi mode</td>
+</tr>
+</tbody>
+</table>
+<p>Run from <code>CDPT.Frontend</code>: <code>npm run type-check</code>, <code>npm run test:unit</code> (22 node:test files), <code>npm run test:browser</code>; production build <code>npm run build</code>. Current README reports 123 frontend unit tests passing together with backend Release tests.</p>
+<h2 id="sec-29">14. Configuration fallback and backend message contracts (frontend view)</h2>
+<h3 id="sec-30">14.1 Build modes, proxy and runtime configuration</h3>
+<p><code>VITE_APP_MODE</code> is a build-time enum: multi enables both Execution/Development; production enables only Execution; development only Development. Values are trimmed/case-insensitive; anything else becomes multi. Production disables debug logging; multi/development enable it. Mode selects route guards/default route but does <strong>not</strong> change server authentication. Disabled routes redirect to an enabled surface. <code>VITE_EXECUTION_API_BASE_URL</code> / <code>VITE_AUTHORING_API_BASE_URL</code> trim whitespace and blank falls back to same-origin prefix <code>/execution-api</code> / <code>/authoring-api</code>; they are inlined at build time and changing them requires rebuilding the SPA.</p>
+<p>The production Node proxy does not read SPA-bundled config. Its four independent env vars are <code>CDPT_FRONTEND_HOST</code> (127.0.0.1), <code>CDPT_FRONTEND_PORT</code> (5173), <code>CDPT_EXECUTION_API</code> (http://127.0.0.1:5215), <code>CDPT_AUTHORING_API</code> (http://127.0.0.1:5225); run.ps1 sets host/ports/upstreams. Missing/blank Vite base uses the fixed default prefix; invalid/occupied Node port fails startup; unreachable upstream returns 502 and never falls back to the other API. Proxy prefixes must match the built-in Vite bases.</p>
+<p>Notification durations <code>VITE_NOTIFICATION_{INFO,WARNING,ERROR}_DURATION_MS</code> default to 2000/10000/10000 ms. Only positive finite numbers take effect; absent/empty/zero/negative/NaN/Infinity use defaults. All these variables are build-time. Browser-local appearance/log/repeat preferences change at runtime and are not server config. Repeat's <code>showLastCycleOnly</code> only hides/replaces displayed periods and drops stale responses; the Runner still executes and persists all cycles and raw semantic measurements/verdicts.</p>
+<h3 id="sec-31">14.2 DUT lookup to start command: JSON the SPA sends and consumes</h3>
+<ol>
+<li>Start Testing input SN/product triggers <code>POST /api/v1/dut-info/lookups</code> through the Execution API client; the browser never talks to the Runner or an upstream MES directly. The response contract is provider-neutral: the default <code>OperatorInput</code> provider echoes the operator's input, while an administrator can select the built-in backend <code>Http</code> adapter to POST the query to a configured MES/WebAPI and map that response into the same snapshot. The SPA has no provider branch; see the <a href="../backend/user-manual_EN.html">backend user manual</a> for the Admin-side configuration and upstream request/response contract.</li>
+<li>Request <code>{ &quot;serialNumber&quot;: &quot;SN-001&quot;, &quot;productCode&quot;: &quot;DEMO-1000&quot; }</code>; the built-in Http adapter forwards the same JSON to <code>{Execution:DutInfo:Http:BaseUrl}{LookupPath}</code>, but that is an Execution API-to-MES call outside the browser. Both fields trim and are required nonempty, at most 256 characters. Successful HTTP 200 gives <code>{lookupId, expiresAt, snapshot}</code> held in the start intent (not written into profile/test settings); <code>snapshot.attributes</code> is read-only preview data.</li>
+<li>The SPA applies a stricter shape check than the API: schemaVersion exactly <code>&quot;1.0&quot;</code>, nonempty snapshotId/source, identity matches input, parseable retrievedAt/expiresAt, non-null attributes object; expired/mismatched data shows an error and no start POST is sent. The API itself only enforces non-null attributes and identity echo; malformed other fields may fail later in the Runner, so both layers remain.</li>
+<li>Confirmation sends <code>dutLookupId</code>, <code>serialNumber</code>, <code>productCode</code>, <code>showLogs</code>, <code>logLevel</code>, <code>idempotencyKey</code> (SN/product identical to the ticket). HTTP 200 is <code>{runId,state,startedAt}</code> and state can be starting, Running, or immediately Failed. A lost response does not mean failure: retain the same pending request/key/payload for safe replay. <code>session_busy</code> / <code>session_not_ready</code> / <code>session_selection_changed</code> / <code>idempotency_conflict</code> are 409. Network/5xx errors show inline retry with the same key; 410 ticket expiry is non-transient and requires a fresh lookup plus new key.</li>
+<li>Lookup errors: 400 <code>dut_query_invalid</code>, 503 <code>dut_provider_unavailable</code>, 502 <code>dut_provider_invalid_response</code>. Start errors: 400 <code>dut_lookup_required</code> / <code>dut_context_mismatch</code>, 404 <code>dut_lookup_not_found</code>, 409 <code>dut_lookup_consumed</code>, 410 <code>dut_lookup_expired</code>. The <code>{error,code}</code> envelope becomes a readable client error. In remote auth, 401/403 cleans stale ownership/session/intent and returns to compact login; LocalTrusted401 discards stale state without showing a login card. Ordinary business errors remain separate from global notification bars. The ticket is a bearer capability: not logged in URLs, not shared across browsers/tabs.</li>
+</ol>
+<h3 id="sec-32">14.3 End-to-end boundary of result display configuration</h3>
+<p>Each Runner reads its own <code>Runner:ResultDisplay</code> at startup. Initial headers come from the control Runner's <code>settings.resultDisplay</code>; Execution displays backend-projected <code>display.columns</code> from each result event. A typed table carries its own display renderer/columns and typed rows; at least one valid Measurement schema enters the main table. The first valid Measurement schema selects the main layout signature; tables with identical signature share the main table and differently-configured tables appear in a separate expandable region rather than merging incompatible columns. Header kind/alignment and cell kind/alignment come from the same metadata. Hiding Verdict or other columns is presentation only: raw semantic measurements remain intact, final verdict is computed independently and still drives summaries/badges. Repeat preference changes only which displayed periods the ledger replaces/hides, never this projection protocol or server results.</p>
+</article>
+<div class="doc-footer"><span>CDPT · Generated from Markdown · offline edition</span><span>CDPT docs generator</span></div>
+</main></div></body></html>

@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="generator" content="script/build-docs.py">
+<title>后端使用手册 · CDPT</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#d9e0ea;--paper:#fff;--bg:#f3f6fa;--navy:#0b2545;--blue:#0b4f8a;--cyan:#0e7490;--code:#eff4fb;--amber:#fff7e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--blue)}a:hover{color:var(--cyan)}.layout{max-width:1420px;margin:0 auto;display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px;padding:28px}
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.brand{font-weight:750;color:var(--navy);font-size:19px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.home{display:block;margin:16px 0 6px;font-size:13px;text-decoration:none}.nav-group{margin-top:17px}.nav-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}.nav-group a{display:block;text-decoration:none;border-radius:7px;padding:5px 9px;font-size:13px;color:#334155}.nav-group a:hover{background:#f1f5f9}.nav-group a.active{background:#e6f0fb;color:#0b4f8a;font-weight:650}
+main{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(15,23,42,.045);padding:40px 48px 56px;min-width:0}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;color:#0e7490}.doc-title{font-size:34px;line-height:1.25;color:#0b2545;margin:8px 0 6px;letter-spacing:-.01em}.page-kind{color:var(--muted);font-size:13px;margin-bottom:26px}
+article h1{display:none}article h2{font-size:25px;line-height:1.35;color:#0b2545;margin:42px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.01em;scroll-margin-top:20px}article h3{font-size:18px;color:#123b63;margin:28px 0 10px;scroll-margin-top:20px}article h4{font-size:15px;color:#1f3b57;margin:22px 0 8px}
+article p{margin:11px 0}article ul,article ol{padding-left:25px;margin:10px 0}article li{margin:5px 0}strong{font-weight:700;color:#0f2742}
+blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid #1a7ea1;background:#f0f8fc;border-radius:0 9px 9px 0;color:#344054}blockquote p{margin:3px 0}blockquote strong{color:#0b4f8a}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);color:#164e63;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:16px 0;background:#0c1b2a;color:#e5f2fa;border-radius:11px;padding:17px 20px;overflow:auto;line-height:1.6;border:1px solid #16334b}pre code{background:none;color:inherit;padding:0;font-size:13px;overflow-wrap:normal}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:13.5px;line-height:1.55;display:block;overflow-x:auto}thead,tr{width:100%}thead{background:#eef5fc}th{text-align:left;color:#123b63;font-weight:700;padding:11px 13px;border-bottom:2px solid #c7d8e8;vertical-align:top}td{padding:10px 13px;border-bottom:1px solid #e5eaf1;vertical-align:top}tbody tr:nth-child(even){background:#fafcff}td code{font-size:.9em}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}.doc-footer{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:44px}
+@media(max-width:900px){.layout{display:block;padding:14px}aside{position:static;max-height:none;margin-bottom:14px;padding:13px 16px}aside nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav-group{margin:0}.nav-title{display:none}.nav-group a{display:inline-block}.home{margin:4px 8px}.brand{display:inline-block}.brand small{display:inline;margin-left:8px}main{padding:25px 20px}.doc-title{font-size:27px}article h2{font-size:22px}}
+@media print{body{background:white}.layout{display:block;max-width:none;padding:0}aside{display:none}main{border:0;box-shadow:none;padding:0}.doc-footer{margin-top:25px}pre{white-space:pre-wrap}table{display:table;font-size:10px}article h2{break-after:avoid}article h3{break-after:avoid}}
+
+.toc-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin:23px 0 5px}.toc{border-top:1px solid var(--line);padding-top:12px;margin-top:17px}.toc a{display:block;text-decoration:none;color:#526174;font-size:12.5px;line-height:1.45;padding:3px 0 3px 9px}.toc a:hover{color:#0b4f8a}.toc a.toc-3{padding-left:22px;font-size:12px}.toc a.toc-2{font-weight:600}
+</style></head><body>
+<div class="layout">
+<aside><div class="brand">CDPT Docs<small>Engineering handbook</small></div>
+<a class="home" href="../../README_CN.md">仓库 README ↗</a>
+<div class="nav-group"><div class="nav-title">后端</div><a href="architecture_CN.html">架构</a><a href="user-manual_CN.html" class="active" aria-current="page">使用手册</a></div><div class="nav-group"><div class="nav-title">前端</div><a href="../frontend/architecture_CN.html">架构</a><a href="../frontend/user-manual_CN.html">使用手册</a></div>
+<nav class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a class="toc-2" href="#sec-1">1. 前置条件与仓库布局</a><a class="toc-2" href="#sec-2">2. 构建（仓库 script/build.ps1）</a><a class="toc-3" href="#sec-3">2.1 构建输出</a><a class="toc-2" href="#sec-4">3. 启动与停止（仓库 script/run.ps1）</a><a class="toc-3" href="#sec-5">3.1 运行时目录（output\runtime）</a><a class="toc-3" href="#sec-6">3.2 由 run.ps1 注入的环境变量</a><a class="toc-2" href="#sec-7">4. 配置参考（完整键表）</a><a class="toc-3" href="#sec-8">4.1 配置优先级与加载规则</a><a class="toc-3" href="#sec-9">4.2 Authoring API 配置（CDPT.Backend\src\CDPT.Authoring.Api\appsettings.json）</a><a class="toc-3" href="#sec-10">4.3 Execution API 配置（CDPT.Backend\src\CDPT.Execution.Api\appsettings.json）</a><a class="toc-3" href="#sec-11">4.4 运行配置 output\runtime\appsettings.Local.json 与映射</a><a class="toc-3" href="#sec-12">4.5 Runner Host 配置与命令行</a><a class="toc-2" href="#sec-13">5. 认证、角色与访问模式</a><a class="toc-3" href="#sec-14">5.1 账号、JWT 与角色</a><a class="toc-3" href="#sec-15">5.2 Execution LocalTrusted 模式要求</a><a class="toc-2" href="#sec-16">6. 接口与端口速查</a><a class="toc-2" href="#sec-17">7. DUT 上下文（lookup）与 NuGet SDK</a><a class="toc-3" href="#sec-18">7.1 行为</a><a class="toc-3" href="#sec-19">7.2 插件读取：CDPT.DutContext.Sdk</a><a class="toc-2" href="#sec-20">8. 结果显示、日志、Artifacts 与插件</a><a class="toc-3" href="#sec-21">8.1 配置 Execution 结果列（Runner:ResultDisplay）</a><a class="toc-3" href="#sec-22">8.2 日志体系</a><a class="toc-3" href="#sec-23">8.3 插件与 ComponentSettings 安装/可见性</a><a class="toc-2" href="#sec-24">9. 故障排查</a><a class="toc-2" href="#sec-25">10. 自动化测试与验证</a><a class="toc-2" href="#sec-26">11. 配置深入：有效值、回退行为与组合示例</a><a class="toc-3" href="#sec-27">11.1 何时校验、何时失败</a><a class="toc-3" href="#sec-28">11.2 三种访问/认证组合</a><a class="toc-3" href="#sec-29">11.3 多运行时与超时组合</a><a class="toc-3" href="#sec-30">11.4 Runner:ResultDisplay 规则与完整示例</a><a class="toc-3" href="#sec-31">11.5 DUT Provider：OperatorInput、内置 HTTP 与自定义实现</a><a class="toc-3" href="#sec-32">11.6 日志与产物配置示例</a></nav>
+</aside>
+<main><div class="eyebrow">CDPT · 后端文档</div>
+<div class="doc-title">后端使用手册</div><div class="page-kind">Backend operator&#x27;s guide · v0.0.1-alpha.1 · 2026-12-31 · offline edition</div>
+<article><h1>CDPT 后端使用手册</h1>
+<blockquote>
+<p>产品版本：<strong>v0.0.1-alpha.1</strong> · 更新：2026-12-31 · 示例使用相对路径、<code>&lt;repo&gt;</code>（源码仓库根）和环境变量；请按实际检出位置与 OpenTAP 安装位置替换。
+本文覆盖仓库 <code>script\build.ps1</code>、<code>script\run.ps1</code> 与三个后端宿主（Authoring API / Execution API / Runner Host）的完整配置、运行、集成与排障。完整架构见 <a href="architecture_CN.html">后端架构</a>。</p>
+</blockquote>
+<h2 id="sec-1">1. 前置条件与仓库布局</h2>
+<table>
+<thead>
+<tr>
+<th>前置项</th>
+<th>要求/检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>操作系统</td>
+<td>Windows（路径守卫依赖 Win32 API）；PowerShell（仓库脚本面向 Windows PowerShell 5.1+ / PowerShell 7）</td>
+</tr>
+<tr>
+<td>.NET</td>
+<td>已安装 .NET SDK（构建/发布/测试）与 .NET 8 运行时（<code>run.ps1</code> 用 <code>dotnet</code> 启动 API）</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td><code>node</code>、<code>npm.cmd</code> 在 PATH（前端构建与 Node 静态代理运行）</td>
+</tr>
+<tr>
+<td>OpenTAP</td>
+<td>OpenTAP 运行目录，必须含 <code>OpenTap.dll</code>、<code>OpenTap.Package.dll</code> 与已安装的工位插件/包；必须用 <code>TAP_PATH</code> 环境变量或 <code>-TapPath</code> 指定</td>
+</tr>
+<tr>
+<td>源码</td>
+<td><code>&lt;repo&gt;</code>（仓库根，含 <code>CDPT.Backend</code>、<code>CDPT.Frontend</code>、<code>docs</code>、<code>script</code>、<code>README.md</code>、<code>README_CN.md</code>、<code>LICENSE</code>、<code>LICENSES</code>、<code>THIRD_PARTY_NOTICES.md</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>仓库与产物布局（<code>output</code> 是仓库内被 Git 忽略的生成目录，不随源码提交；OpenTAP 是独立的外部安装）：</p>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;repo&gt;</code></td>
+<td>源码仓库根；不含源码内 <code>bin/obj/dist</code>，不保存运行密钥/账号库</td>
+</tr>
+<tr>
+<td><code>&lt;OpenTAP 安装目录&gt;</code></td>
+<td>由 <code>TAP_PATH</code> 环境变量或 <code>-TapPath</code> 指定的外部 OpenTAP 安装/插件目录：<code>Tapplans</code>、<code>Settings\Bench</code>、<code>Packages</code>、<code>Dependencies</code> 等</td>
+</tr>
+<tr>
+<td><code>&lt;repo&gt;\output</code></td>
+<td>全部构建与运行输出（backend/frontend/nuget/runtime）；位于仓库根目录并由 <code>.gitignore</code> 忽略</td>
+</tr>
+<tr>
+<td><code>&lt;repo&gt;\script\build-docs.py</code></td>
+<td>离线文档生成脚本：从 <code>docs</code> 下的 Markdown 生成 HTML</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-2">2. 构建（仓库 <code>script/build.ps1</code>）</h2>
+<p>统一入口，从任意目录调用均可；内部按脚本自身位置推导仓库根。</p>
+<pre><code class="language-powershell"># 在仓库根目录执行；将示例值替换为本机 OpenTAP 安装目录
+$env:TAP_PATH = '&lt;OpenTAP 安装目录&gt;'
+# 构建脚本与子进程继承 TAP_PATH；也可每次传 -TapPath $env:TAP_PATH
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\build.ps1 -Target all -Configuration Release -Mode multi
+# 只构建后端（含 SDK NuGet 包）
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\build.ps1 -Target backend -Configuration Release
+# 只构建前端（类型检查 + 生产构建 + 复制静态代理）
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\build.ps1 -Target frontend -Mode multi
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型/可选值</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Target</code></td>
+<td><code>all</code>/<code>backend</code>/<code>frontend</code></td>
+<td><code>all</code></td>
+<td>构建目标；<code>backend</code> 含两个 API、两套 Runner 与两个 NuGet 包</td>
+</tr>
+<tr>
+<td><code>-Configuration</code></td>
+<td><code>Release</code>/<code>Debug</code></td>
+<td><code>Release</code></td>
+<td>传给后端 <code>dotnet publish/pack/build</code></td>
+</tr>
+<tr>
+<td><code>-Mode</code></td>
+<td><code>multi</code>/<code>production</code>/<code>development</code></td>
+<td><code>multi</code></td>
+<td>仅影响前端构建：设置 <code>VITE_APP_MODE</code></td>
+</tr>
+<tr>
+<td><code>-TapPath</code></td>
+<td>字符串</td>
+<td><code>$env:TAP_PATH</code>（必填）</td>
+<td>OpenTAP 安装目录；未提供时直接报错，构建会校验 <code>OpenTap.dll</code>、<code>OpenTap.Package.dll</code> 存在</td>
+</tr>
+<tr>
+<td><code>-BackendOutputDirectory</code></td>
+<td>字符串</td>
+<td><code>&lt;repo&gt;\output\backend</code></td>
+<td>传给 <code>build-backend.ps1 -OutputDirectory</code></td>
+</tr>
+<tr>
+<td><code>-FrontendOutputDirectory</code></td>
+<td>字符串</td>
+<td><code>&lt;repo&gt;\output\frontend</code></td>
+<td>传给 <code>build-frontend.ps1 -OutputDirectory</code></td>
+</tr>
+<tr>
+<td><code>-NuGetDirectory</code></td>
+<td>字符串</td>
+<td><code>&lt;repo&gt;\output\nuget</code></td>
+<td>NuGet 包输出目录</td>
+</tr>
+<tr>
+<td><code>-ExecutionApiBaseUrl</code></td>
+<td>字符串/空</td>
+<td>空</td>
+<td>前端构建时若提供则设置 <code>VITE_EXECUTION_API_BASE_URL</code>；空则删除该环境变量、使用同源代理</td>
+</tr>
+<tr>
+<td><code>-AuthoringApiBaseUrl</code></td>
+<td>字符串/空</td>
+<td>空</td>
+<td>同上，对应 <code>VITE_AUTHORING_API_BASE_URL</code></td>
+</tr>
+<tr>
+<td><code>-NoInstall</code></td>
+<td>开关</td>
+<td>关</td>
+<td>前端构建跳过 <code>npm ci</code>（即使 <code>node_modules\vite\package.json</code> 不存在也不安装）</td>
+</tr>
+</tbody>
+</table>
+<p><code>build-backend.ps1</code> 内部行为：</p>
+<ol>
+<li>校验 <code>dotnet</code>、<code>CDPT.Backend\CDPT.Backend.sln</code>、<code>TapPath\OpenTap.dll</code>、<code>TapPath\OpenTap.Package.dll</code>。</li>
+<li>在 <code>output\.staging\backend-&lt;时间&gt;-&lt;guid8&gt;</code> 生成临时发布目录；所有 <code>dotnet</code> 命令附加 <code>--artifacts-path output\.build\backend</code>，源码仓不产生 <code>bin/obj</code>；构建结束清理 staging 与 <code>.build\backend</code>。</li>
+<li>依次 <code>dotnet publish ... -c &lt;Configuration&gt; -o &lt;staging&gt; -p:TapPath=&lt;TapPath&gt;</code>：
+<code>CDPT.Execution.Api</code> → <code>staging\ExecutionApi</code>、<code>CDPT.Authoring.Api</code> → <code>staging\AuthoringApi</code>、<code>CDPT.Runner.Host</code>（net8）→ <code>staging\Runner\net8</code>、<code>CDPT.Runner.Host.Net48</code>（<code>-f net48</code>）→ <code>staging\Runner\net48</code>。</li>
+<li>检查两个 API 输出目录文件不得以 <code>OpenTap*.dll</code> 或 <code>CDPT.OpenTap*.dll</code> 命名；断言两个 API DLL、两个 Runner EXE 存在。</li>
+<li><code>dotnet pack</code> <code>CDPT.DutContext.Contracts</code> 与 <code>CDPT.DutContext.Sdk</code> 到 <code>&lt;NuGetDirectory&gt;</code>（SDK 额外通过 <code>-p:OpenTapAutogeneratedMsBuildReferenceFile</code> 重定向自动生成文件）；读取 <code>CDPT.Backend\Directory.Build.props</code> 的 <code>&lt;Version&gt;</code>，断言 <code>CDPT.DutContext.Contracts.&lt;version&gt;.nupkg</code> 与 <code>CDPT.DutContext.Sdk.&lt;version&gt;.nupkg</code> 存在。</li>
+<li>构建 SDK 程序集，复制 <code>CDPT.DutContext.Contracts.dll</code>、<code>CDPT.DutContext.Sdk.dll</code> 到两个 Runner 目录（若发布未包含）。</li>
+<li>两 Runner 目录删除暂存的 <code>Dependencies</code> 与 <code>Packages</code> 子目录；从 TapPath 复制 <code>OpenTap.dll</code>、<code>OpenTap.Package.dll</code>；将 net8 的 <code>nlog.config</code> 复制到 net48（net48 项目以链接方式共享同一 <code>appsettings.json</code>/<code>appsettings.Development.json</code>，但不链接 NLog 文件）。</li>
+<li>改写各输出的 <code>nlog.config</code> 中 <code>logDir</code>：<code>${basedir}/../../runtime/logs/authoring</code>（AuthoringApi）、<code>.../execution</code>（ExecutionApi）、<code>${basedir}/../../../runtime/logs/runner</code>（Runner net8/net48）。</li>
+<li>原子替换：删除旧 <code>output\backend</code> 后移入 staging；失败保留上一份后端输出；清理 <code>.staging</code>/<code>.build</code>。</li>
+<li>调用 <code>Initialize-CdptRuntime</code> 初始化/保留 <code>output\runtime</code>（只创建缺失的布局与配置，不覆盖已有密钥/账号/数据）。</li>
+</ol>
+<p><code>build-frontend.ps1</code> 内部行为：校验 <code>npm.cmd</code>、<code>package-lock.json</code>；若 <code>!NoInstall</code> 且缺 <code>node_modules\vite\package.json</code> 则 <code>npm ci --no-audit --no-fund</code>；设置 <code>VITE_APP_MODE=&lt;Mode&gt;</code>，按参数设置或清除两个 <code>VITE_*_API_BASE_URL</code>；执行 <code>npm run type-check</code> 与 <code>npm run build -- --outDir &lt;staging&gt; --emptyOutDir</code>；断言 <code>index.html</code> 与 <code>assets</code> 非空；替换 <code>output\frontend</code> 并复制 <code>server\cdptServer.mjs</code>。</p>
+<h3 id="sec-3">2.1 构建输出</h3>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>output\backend\ExecutionApi\</code></td>
+<td><code>CDPT.Execution.Api.dll</code>、依赖 DLL、<code>appsettings.json</code>、<code>appsettings.Development.json</code>、<code>nlog.config</code>、可选 <code>appsettings.Local.json</code>（运维放入时生效且优先级最高）；<strong>不得</strong>包含 <code>OpenTap*.dll</code>/<code>CDPT.OpenTap*.dll</code></td>
+</tr>
+<tr>
+<td><code>output\backend\AuthoringApi\</code></td>
+<td><code>CDPT.Authoring.Api.dll</code>、配置、<code>nlog.config</code>；源目录若有 <code>users.bin</code> 会被项目 <code>Content</code> 复制为发布文件，但运行默认通过 <code>Auth__DatabasePath</code> 指向 <code>output\runtime\data\users.bin</code>（见第 3.3 节）</td>
+</tr>
+<tr>
+<td><code>output\backend\Runner\net8\</code>、<code>Runner\net48\</code></td>
+<td>两套完整 Runner：<code>CDPT.Runner.Host.exe</code> / <code>CDPT.Runner.Host.Net48.exe</code>、OpenTAP 入口 DLL（<code>OpenTap.dll</code>、<code>OpenTap.Package.dll</code>）、<code>appsettings.json</code>、<code>appsettings.Development.json</code>、<code>nlog.config</code>、DutContext DLL；不含 <code>Dependencies</code>/<code>Packages</code> 缓存（运行时从 <code>TAP_PATH</code> 加载）</td>
+</tr>
+<tr>
+<td><code>output\nuget\</code></td>
+<td><code>CDPT.DutContext.Contracts.&lt;Version&gt;.nupkg</code>、<code>CDPT.DutContext.Sdk.&lt;Version&gt;.nupkg</code>；<code>&lt;Version&gt;</code> 取自 <code>CDPT.Backend\Directory.Build.props</code> 的 <code>&lt;Version&gt;</code>（当前文件值以该文件为准，文档版本标签不代表包版本）</td>
+</tr>
+<tr>
+<td><code>output\frontend\</code></td>
+<td>编译后的 SPA、<code>server\cdptServer.mjs</code>（运行不依赖 Vite）</td>
+</tr>
+<tr>
+<td><code>output\runtime\</code></td>
+<td>运行配置/密钥、账号库、artifacts、testlogs、logs、pids（见 3.3；永不提交/打包）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-4">3. 启动与停止（仓库 <code>script/run.ps1</code>）</h2>
+<p><code>run.ps1</code> <strong>只启动已构建产物</strong>，不编译。使用 <code>dotnet &lt;api&gt;.dll</code> 与 <code>node server\cdptServer.mjs</code>。</p>
+<pre><code class="language-powershell">powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\run.ps1 -Mode multi
+# 指定端口/路径示例
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\run.ps1 -Mode production -ExecutionPort 5215 -FrontendPort 5173
+# 停止由本脚本记录的服务
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\script\run.ps1 -Stop
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型/可选值</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Mode</code></td>
+<td><code>multi</code>/<code>production</code>/<code>development</code></td>
+<td><code>multi</code></td>
+<td>见下表；决定启动哪些 API；必须与前端构建 Mode 匹配使用（否则页面可能指向未启动的 API）</td>
+</tr>
+<tr>
+<td><code>-TapPath</code></td>
+<td>字符串</td>
+<td><code>$env:TAP_PATH</code>（启动时必填）</td>
+<td>传递给子进程的 <code>TAP_PATH</code>；必须存在 <code>OpenTap.dll</code></td>
+</tr>
+<tr>
+<td><code>-BackendDirectory</code></td>
+<td>字符串</td>
+<td><code>&lt;repo&gt;\output\backend</code></td>
+<td>必须包含 <code>ExecutionApi\CDPT.Execution.Api.dll</code>、<code>AuthoringApi\CDPT.Authoring.Api.dll</code>（无论 Mode，均校验两者存在）</td>
+</tr>
+<tr>
+<td><code>-FrontendDirectory</code></td>
+<td>字符串</td>
+<td><code>&lt;repo&gt;\output\frontend</code></td>
+<td>必须包含 <code>index.html</code>、<code>server\cdptServer.mjs</code></td>
+</tr>
+<tr>
+<td><code>-ExecutionPort</code></td>
+<td>整数</td>
+<td><code>5215</code></td>
+<td>设置子进程 <code>Kestrel__Endpoints__Http__Url</code>/<code>ASPNETCORE_URLS</code>= <code>http://127.0.0.1:&lt;port&gt;</code></td>
+</tr>
+<tr>
+<td><code>-AuthoringPort</code></td>
+<td>整数</td>
+<td><code>5225</code></td>
+<td>同上（仅 Authoring 子进程）</td>
+</tr>
+<tr>
+<td><code>-FrontendPort</code></td>
+<td>整数</td>
+<td><code>5173</code></td>
+<td>设置前端子进程 <code>CDPT_FRONTEND_PORT</code></td>
+</tr>
+<tr>
+<td><code>-Stop</code></td>
+<td>开关</td>
+<td>关</td>
+<td>遍历读取 <code>output\runtime\pids\{frontend,execution,authoring}.pid</code>，终止其中仍存活的 PID（Force）并删除 PID 文件后返回；<strong>不</strong>触碰未记录进程/端口占用者</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>启动进程</th>
+<th>健康检查</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>multi</code></td>
+<td>Execution API(5215) + Authoring API(5225) + 前端(5173)</td>
+<td>三者 <code>/health</code> 均需 200</td>
+<td>默认；本地开发/演示</td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td>Execution API(5215) + 前端(5173)；不启动 Authoring API</td>
+<td>Execution + 前端</td>
+<td>前端用 production 构建时隐藏 Development/切换并重定向 <code>/development</code></td>
+</tr>
+<tr>
+<td><code>development</code></td>
+<td>Authoring API(5225) + 前端(5173)；不启动 Execution API</td>
+<td>Authoring + 前端</td>
+<td>前端用 development 构建时重定向 <code>/execution</code></td>
+</tr>
+</tbody>
+</table>
+<p>启动顺序与判断：校验构建文件与 <code>dotnet</code>、<code>node</code>、<code>$TapPath\OpenTap.dll</code>（缺失直接抛 <code>Build output is missing: ...</code>）→ 先停止本脚本记录的旧进程（仅 <code>pids</code> 中记录且仍存活的 PID）→ 写入运行时环境变量 → 启动 Execution、Authoring（按 Mode）、前端 → 每项最多 80 次 × 500ms 轮询 <code>/health</code>；失败输出 <code>Health check failed: &lt;url&gt;</code> 并抛 <code>CDPT startup timed out: &lt;url&gt;</code>。任一已启动进程提前退出也会提前判定失败。子进程 stdout/stderr 分别重定向到 <code>output\runtime\logs\&lt;name&gt;-process.log</code> 与 <code>.log.err</code>（name：<code>authoring</code>、<code>execution</code>、<code>frontend</code>）。PID 存于 <code>output\runtime\pids\&lt;name&gt;.pid</code>。</p>
+<h3 id="sec-5">3.1 运行时目录（<code>output\runtime</code>）</h3>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容/说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>appsettings.Local.json</code></td>
+<td>由脚本首次运行生成（仅不存在时）；保存 JWT 密钥、账号库路径、Runner 产物/日志目录、OpenTAP 根；示例见 4.4</td>
+</tr>
+<tr>
+<td><code>data\users.bin</code></td>
+<td>共享 SQLite 账号库（<code>Auth__DatabasePath</code> 默认指向）；首次运行时由启动器初始化；已有文件永不覆盖</td>
+</tr>
+<tr>
+<td><code>artifacts\</code></td>
+<td>Runner 运行产物根；每次 Run 子目录 <code>&lt;sessionId:N&gt;\&lt;runId:N&gt;</code></td>
+</tr>
+<tr>
+<td><code>testlogs\</code></td>
+<td>每个 Run 一个独立 <code>TestRunLog</code> 文件</td>
+</tr>
+<tr>
+<td><code>logs\authoring\</code>、<code>logs\execution\</code>、<code>logs\runner\</code></td>
+<td>NLog 五类按日日志及 <code>archive\</code> 归档</td>
+</tr>
+<tr>
+<td><code>logs\authoring-process.log(.err)</code> 等</td>
+<td>三个进程 stdout/stderr 捕获文件（run.ps1 覆盖写）</td>
+</tr>
+<tr>
+<td><code>pids\</code></td>
+<td><code>frontend.pid</code>、<code>execution.pid</code>、<code>authoring.pid</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-6">3.2 由 <code>run.ps1</code> 注入的环境变量</h3>
+<p><code>run.ps1</code> 先从 <code>output\runtime\appsettings.Local.json</code> 读取配置，再以进程环境注入（子进程继承；不写入源码仓/编译输出配置）：</p>
+<table>
+<thead>
+<tr>
+<th>环境变量</th>
+<th>来源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TAP_PATH</code></td>
+<td><code>-TapPath</code> 参数</td>
+<td>OpenTAP 根；<code>RuntimeEnvironment.EnsureProcessEnvironment</code> 也会在缺失时从用户/机器环境拾取</td>
+</tr>
+<tr>
+<td><code>CDPT_PATH</code></td>
+<td><code>-BackendDirectory</code>（默认 <code>output\backend</code>）</td>
+<td>Runner 可执行路径模板（<code>%CDPT_PATH%\Runner\...</code>）与日志改写基准目录</td>
+</tr>
+<tr>
+<td><code>Auth__JwtKey</code></td>
+<td><code>Auth.JwtKey</code></td>
+<td>两个 API 使用相同签名密钥；必须 ≥32 UTF-8 字节（脚本校验 <code>JwtKey.Length &gt;= 32</code>）</td>
+</tr>
+<tr>
+<td><code>Auth__DatabasePath</code></td>
+<td><code>Auth.DatabasePath</code>（相对路径按 <code>runtime</code> 解析）</td>
+<td>实际传给两 API 的<strong>绝对</strong>数据库路径；两 API 共享同一账号库</td>
+</tr>
+<tr>
+<td><code>Auth__TokenHours</code></td>
+<td><code>Auth.TokenHours</code></td>
+<td>JWT 有效小时数（服务端 <code>Math.Max(1,hours)</code> 生效）</td>
+</tr>
+<tr>
+<td><code>Runner__ArtifactsDirectory</code></td>
+<td><code>Runner.ArtifactsDirectory</code></td>
+<td>Execution Runner 的 artifact 根</td>
+</tr>
+<tr>
+<td><code>Runner__TestLogDirectory</code></td>
+<td><code>Runner.TestLogDirectory</code></td>
+<td>Execution Runner 的 TestLog 根（Runner 以 <code>--test-log-dir</code> 传递给 Host）</td>
+</tr>
+<tr>
+<td><code>Kestrel__Endpoints__Http__Url</code>、<code>ASPNETCORE_URLS</code></td>
+<td><code>-ExecutionPort</code>/<code>-AuthoringPort</code></td>
+<td>覆盖 API <code>appsettings.json</code> 中的 Kestrel URL；Execution 进程为 ExecutionPort，Authoring 子进程为 AuthoringPort</td>
+</tr>
+<tr>
+<td><code>Execution__AccessMode</code></td>
+<td><code>appsettings.Local.json</code> 的 <strong><code>Auth.AccessMode</code></strong>（若存在；否则 <code>RemoteAuthenticated</code>）</td>
+<td>注意键名映射：脚本读的是 <code>Auth.AccessMode</code>，不是 <code>Execution.AccessMode</code>；它注入为 <code>Execution:AccessMode</code>。设为 <code>LocalTrusted</code> 时还需满足 5.2 回环/来源约束</td>
+</tr>
+<tr>
+<td><code>CDPT_EXECUTION_API</code></td>
+<td>由 <code>-ExecutionPort</code> 构造 <code>http://127.0.0.1:&lt;port&gt;</code></td>
+<td>仅传给前端 Node 进程（代理目标）</td>
+</tr>
+<tr>
+<td><code>CDPT_AUTHORING_API</code></td>
+<td>由 <code>-AuthoringPort</code> 构造</td>
+<td>仅传给前端 Node 进程</td>
+</tr>
+<tr>
+<td><code>CDPT_FRONTEND_HOST</code>、<code>CDPT_FRONTEND_PORT</code></td>
+<td>固定 <code>127.0.0.1</code>、<code>-FrontendPort</code></td>
+<td>仅传给前端 Node 进程</td>
+</tr>
+</tbody>
+</table>
+<p>说明：<code>run.ps1</code> 读取 <code>output\runtime\appsettings.Local.json</code> 是为了在进程外保管密钥/路径并转成环境变量；它<strong>不会</strong>被 API 作为配置文件直接加载（除非另复制到 API 输出目录）。API 自身还会按 ASP.NET Core 配置顺序加载其输出目录的 <code>appsettings.json</code>、<code>appsettings.{Environment}.json</code>、环境变量、命令行，并在代码中最后追加 API 输出目录的 <code>appsettings.Local.json</code>（最高优先级）。</p>
+<p>不经 <code>run.ps1</code> 手工启动时，需自行设置与 3.2 等价的进程环境变量（<code>TAP_PATH</code>、<code>CDPT_PATH</code>、<code>Auth__JwtKey</code>、<code>Auth__DatabasePath</code> 等，两 API 的密钥与账号库必须一致）、确保 <code>output\runtime</code> 已由一次 <code>run.ps1</code> 或手工创建初始化，并分别在各输出目录执行 <code>dotnet &lt;API&gt;.dll</code> 与 <code>node server\cdptServer.mjs</code>；<code>appsettings.Local.json</code> 不会自动生成，账号库需按 <code>Auth__DatabasePath</code> 放到运行目录（不要放进源码仓库）。</p>
+<h2 id="sec-7">4. 配置参考（完整键表）</h2>
+<h3 id="sec-8">4.1 配置优先级与加载规则</h3>
+<ul>
+<li><strong>两个 API（ASP.NET Core）</strong>：<code>appsettings.json</code> → <code>appsettings.{Environment}.json</code> → 环境变量（<code>Section__Key</code>，大小写不敏感）→ 命令行参数 → <strong>API 输出目录</strong>的 <code>appsettings.Local.json</code>（<code>Program.cs</code> 最后 <code>AddJsonFile</code>，可选；存在时优先级最高）。<code>ASPNETCORE_ENVIRONMENT</code>/<code>DOTNET_ENVIRONMENT</code> 未设置时默认为 <code>Production</code>，因此 <code>run.ps1</code> 默认不会加载 <code>appsettings.Development.json</code>。环境变量示例：<code>Auth__JwtKey</code>、<code>ExecutionLease__GracePeriodSeconds</code>、<code>Runner__RunTimeoutSeconds</code>、<code>ExecutionPaths__TapplanDirectory</code>、<code>AuthoringRunner__Runtime</code>、<code>Kestrel__Endpoints__Http__Url</code>。</li>
+<li><strong>Runner Host</strong>：不是通用 <code>IConfiguration</code> 宿主；启动参数来自命令行（见 4.5）。它<strong>仅手动读取</strong>自身目录 <code>appsettings.json</code> 的 <code>Runner:ResultDisplay</code> 与 <code>Runner:RunContext:AuthoringDebug</code>；其余节（含 <code>Logging</code>）不绑定。<code>appsettings.Development.json</code> 会被发布复制但不被 Runner 读取（net48 与 net8 共享这两个文件）。</li>
+<li><strong>占位符</strong>：路径字符串先做 <code>Environment.ExpandEnvironmentVariables</code>（<code>%TAP_PATH%</code>、<code>%CDPT_PATH%</code> 等）；<code>RuntimeEnvironment.ApplyConfiguredPaths</code> 在 API 启动早期把 <code>OpenTapPaths:TapPath</code>/<code>CdptPath</code> 写入进程环境（展开后仍含 <code>%</code> 则跳过）；<code>OpenTapPaths</code> 可让两个 API 使用独立根。空白路径按 <code>AppContext.BaseDirectory</code> 处理，相对路径相对各 API/运行目录解析（Runner 的 <code>ArtifactsDirectory</code> 相对 Runner 工作目录；TestLog 目录相对 Runner 可执行文件目录）。<code>run.ps1</code> 默认 <code>CDPT_PATH=output\backend</code>，并从 <code>-TapPath</code> 或 <code>%TAP_PATH%</code> 取得 <code>TAP_PATH</code>；与模板中的 <code>%CDPT_PATH%\Runner\...</code>、<code>%TAP_PATH%\...</code> 配套。</li>
+</ul>
+<h3 id="sec-9">4.2 Authoring API 配置（<code>CDPT.Backend\src\CDPT.Authoring.Api\appsettings.json</code>）</h3>
+<table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>类型</th>
+<th>默认/模板值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenTapPaths:TapPath</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%</code></td>
+<td>OpenTAP 根；启动早期写入进程 <code>TAP_PATH</code>（供路径展开与 Runner 插件发现）</td>
+</tr>
+<tr>
+<td><code>OpenTapPaths:CdptPath</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%</code></td>
+<td>CDPT 输出根；写入进程 <code>CDPT_PATH</code>（Runner 路径模板与日志/目录默认值）</td>
+</tr>
+<tr>
+<td><code>Kestrel:Endpoints:Http:Url</code></td>
+<td>string</td>
+<td><code>http://127.0.0.1:5225</code></td>
+<td>Authoring API 监听地址；<code>run.ps1</code> 用环境变量按 <code>-AuthoringPort</code> 覆盖</td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:TapplanDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Tapplans</code></td>
+<td>Authoring TapPlan 根；<code>AuthoringPlanStore</code> 的顶层文件限定目录</td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:ProfileDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Settings\Bench</code></td>
+<td>Bench Profile 根（仅为路径契约；Runner 使用 <code>%TAP_PATH%\Settings\Bench</code>）</td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:PackageDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Packages\CDPT</code></td>
+<td>CDPT 插件/包目录；存在时作为 <code>--plugin-dir</code> 传给 Authoring Runner 与控制 Runner</td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:PluginDirectories</code></td>
+<td>string[]</td>
+<td><code>[&quot;%TAP_PATH%\\Dependencies&quot;]</code></td>
+<td>额外插件/包目录（用户自研 TestStep/ComponentSettings 与 <code>PackageDirectory</code> 同发现角色）；存在的目录逐个传 <code>--plugin-dir</code></td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:SettingsDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Settings</code></td>
+<td>OpenTAP Settings 根（路径契约）</td>
+</tr>
+<tr>
+<td><code>AuthoringPaths:FilePathRoots</code></td>
+<td>string[]</td>
+<td><code>[&quot;%TAP_PATH%&quot;]</code>（<strong>源码默认值，未写入 appsettings.json</strong>）</td>
+<td>服务端文件/目录浏览器可枚举的可信根；<code>GET /api/v1/authoring/files</code> 默认从第一个存在根或 <code>TapplanDirectory</code> 浏览；不限制参数值的单独校验</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Runtime</code></td>
+<td>string</td>
+<td><code>net8</code></td>
+<td>选择 <code>net8</code> 或 <code>net48</code>（必须在 <code>AuthoringRunner:Runtimes</code> 中存在）；API 进程生命周期内固定</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Runtimes:net8</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%\Runner\net8\CDPT.Runner.Host.exe</code></td>
+<td>net8 Runner Host 可执行文件路径</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Runtimes:net48</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%\Runner\net48\CDPT.Runner.Host.Net48.exe</code></td>
+<td>net48 Runner Host 可执行文件路径</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Engine</code></td>
+<td>string</td>
+<td><code>opentap</code></td>
+<td>引擎标识；当前仅 <code>opentap</code> 实现（其他值 Runner 返回错误事件/退出码 3）</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:OpenTapInstallDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%</code></td>
+<td>Authoring Runner 的 <code>--opentap-dir</code></td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:ProcessStartTimeoutSeconds</code></td>
+<td>int</td>
+<td><code>60</code></td>
+<td>等待 Runner <code>ready</code> 的最长秒数（内部最小 1）</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:CommandTimeoutSeconds</code></td>
+<td>int</td>
+<td><code>60</code></td>
+<td>等待单个 Authoring 命令 <code>commandResult</code> 的秒数（内部最小 5）</td>
+</tr>
+<tr>
+<td><code>Auth:DatabasePath</code></td>
+<td>string</td>
+<td><code>users.bin</code></td>
+<td>SQLite 账号库路径；相对路径相对 Authoring API 可执行目录；<code>run.ps1</code> 以 <code>Auth__DatabasePath</code> 覆盖为运行目录绝对路径</td>
+</tr>
+<tr>
+<td><code>Auth:JwtKey</code></td>
+<td>string</td>
+<td><strong>未在 appsettings.json 中提供</strong>（空表示缺失）</td>
+<td>HS256 签名密钥；至少 32 UTF-8 字节，缺失/过短启动抛 <code>Auth:JwtKey is missing or shorter than 32 UTF-8 bytes...</code>；<code>run.ps1</code> 经 <code>Auth__JwtKey</code> 注入</td>
+</tr>
+<tr>
+<td><code>Auth:TokenHours</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>签发 JWT 有效小时数（<code>&lt;=0</code> 按 1 处理）</td>
+</tr>
+<tr>
+<td><code>Auth:Issuer</code></td>
+<td>string</td>
+<td><code>CDPT</code></td>
+<td>JWT <code>iss</code> 与验证 <code>ValidIssuer</code>；两 API 必须一致；Authoring 验证 audience=<code>cdpt-authoring</code></td>
+</tr>
+<tr>
+<td><code>Cors:AllowedOrigins</code></td>
+<td>string[]</td>
+<td><code>[]</code></td>
+<td>允许的跨源浏览器 origin（无路径/查询/片段，http/https）；空=不允许跨源；同源经代理不受影响；非法项启动抛错</td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Default</code></td>
+<td>string</td>
+<td><code>Information</code></td>
+<td>.NET 日志过滤默认级别（Trace/Debug/Information/Warning/Error/Critical/None）；最终文件输出还受 NLog 规则约束</td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Microsoft.AspNetCore</code></td>
+<td>string</td>
+<td><code>Warning</code></td>
+<td>Microsoft.AspNetCore 类别过滤级别</td>
+</tr>
+<tr>
+<td><code>AllowedHosts</code></td>
+<td>string</td>
+<td><code>*</code></td>
+<td>ASP.NET Core Host Filtering 允许的 Host（分号分隔）；生产建议设为真实主机名；<code>*</code> 允许全部</td>
+</tr>
+</tbody>
+</table>
+<p>完整示例即源码 <code>CDPT.Backend\src\CDPT.Authoring.Api\appsettings.json</code> 的内容，加上运行时注入的 <code>Auth:JwtKey</code>（环境变量 <code>Auth__JwtKey</code> 或最高优先级的 API 输出目录 <code>appsettings.Local.json</code>）；所有键与默认值见上表，<code>FilePathRoots</code> 默认 <code>[&quot;%TAP_PATH%&quot;]</code>、未写入源码文件。</p>
+<h3 id="sec-10">4.3 Execution API 配置（<code>CDPT.Backend\src\CDPT.Execution.Api\appsettings.json</code>）</h3>
+<table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>类型</th>
+<th>默认/模板值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenTapPaths:TapPath</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%</code></td>
+<td>同 Authoring；写入进程 <code>TAP_PATH</code></td>
+</tr>
+<tr>
+<td><code>OpenTapPaths:CdptPath</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%</code></td>
+<td>同 Authoring；写入进程 <code>CDPT_PATH</code></td>
+</tr>
+<tr>
+<td><code>Execution:AccessMode</code></td>
+<td>string</td>
+<td><code>RemoteAuthenticated</code></td>
+<td><code>RemoteAuthenticated</code>（JWT，角色 Admin/ExecutionOperator）或 <code>LocalTrusted</code>（显式本地回环能力模式）；其他值启动抛 <code>Execution:AccessMode must be 'RemoteAuthenticated' or 'LocalTrusted'.</code>。<code>run.ps1</code> 用 <code>Auth.AccessMode</code> 生成 <code>Execution__AccessMode</code></td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Provider</code></td>
+<td>string</td>
+<td><code>OperatorInput</code></td>
+<td>DUT 信息 provider 名（大小写不敏感匹配已注册 <code>IDutInfoProvider.Name</code>）；内置 <code>OperatorInput</code>、<code>Http</code>，其他未注册名称 lookup 返回 503 <code>dut_provider_unavailable</code></td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:LookupTtlSeconds</code></td>
+<td>int</td>
+<td><code>300</code></td>
+<td>DUT lookup 票券有效期（秒，运行时钳制 1..86400）</td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Http:BaseUrl</code></td>
+<td>string</td>
+<td>空</td>
+<td><code>Provider=Http</code> 时必填；MES/WebAPI 绝对 http/https 基址，可含路径前缀；不得含凭证、查询或片段</td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Http:LookupPath</code></td>
+<td>string</td>
+<td><code>/api/v1/dut-info/lookups</code></td>
+<td>上游查询路径，必须以 <code>/</code> 开头且不得带查询、片段或反斜杠</td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Http:TimeoutSeconds</code></td>
+<td>int</td>
+<td><code>5</code></td>
+<td>上游单次 HTTP 查询超时，整数 1..120；不是票券 TTL</td>
+</tr>
+<tr>
+<td><code>Auth:DatabasePath</code></td>
+<td>string</td>
+<td><code>..\AuthoringApi\users.bin</code></td>
+<td>账号库路径；相对 Execution API 可执行目录；模板指向输出树的 <code>AuthoringApi\users.bin</code>；<code>run.ps1</code> 以 <code>Auth__DatabasePath</code> 覆盖为 <code>output\runtime\data\users.bin</code>（两 API 真正共享）</td>
+</tr>
+<tr>
+<td><code>Auth:JwtKey</code></td>
+<td>string</td>
+<td><strong>未在 appsettings.json 中提供</strong></td>
+<td>至少 32 UTF-8 字节；与 Authoring API 相同；<code>run.ps1</code> 注入 <code>Auth__JwtKey</code>；LocalTrusted 下不用于用户认证</td>
+</tr>
+<tr>
+<td><code>Auth:TokenHours</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Execution 登录签发 JWT 有效小时数</td>
+</tr>
+<tr>
+<td><code>Auth:Issuer</code></td>
+<td>string</td>
+<td><code>CDPT</code></td>
+<td>JWT <code>iss</code>；与 Authoring 一致；Execution 验证 audience=<code>cdpt-execution</code></td>
+</tr>
+<tr>
+<td><code>Kestrel:Endpoints:Http:Url</code></td>
+<td>string</td>
+<td><code>http://127.0.0.1:5215</code></td>
+<td>Execution API 监听地址；<code>run.ps1</code> 覆盖为 <code>-ExecutionPort</code>；LocalTrusted 启动时强制全部端点为回环</td>
+</tr>
+<tr>
+<td><code>Runner:Runtime</code></td>
+<td>string</td>
+<td><code>net8</code></td>
+<td>选择 <code>net8</code>/<code>net48</code>（必须在 <code>Runner:Runtimes</code> 中存在）；API 生命周期内固定；所有 Execution Runner 与控制 Runner 使用该可执行文件</td>
+</tr>
+<tr>
+<td><code>Runner:Runtimes:net8</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%\Runner\net8\CDPT.Runner.Host.exe</code></td>
+<td>net8 Runner Host 路径</td>
+</tr>
+<tr>
+<td><code>Runner:Runtimes:net48</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%\Runner\net48\CDPT.Runner.Host.Net48.exe</code></td>
+<td>net48 Runner Host 路径</td>
+</tr>
+<tr>
+<td><code>Runner:Engine</code></td>
+<td>string</td>
+<td><code>opentap</code></td>
+<td>引擎实现；当前仅 <code>opentap</code></td>
+</tr>
+<tr>
+<td><code>Runner:OpenTapInstallDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%</code></td>
+<td>Runner <code>--opentap-dir</code>（诊断与插件目录回退）；Runner 内运行时默认 <code>TAP_PATH</code> 或 <code>C:\OpenTAP</code></td>
+</tr>
+<tr>
+<td><code>Runner:ArtifactsDirectory</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%\Artifacts</code></td>
+<td>Artifacts 根；API 计算 <code>&lt;ArtifactsDirectory&gt;\&lt;sessionN&gt;\&lt;runN&gt;</code>（相对路径相对 Execution API 可执行目录）并创建/传给 Runner；<code>run.ps1</code> 覆盖为 <code>output\runtime\artifacts</code></td>
+</tr>
+<tr>
+<td><code>Runner:ProcessStartTimeoutSeconds</code></td>
+<td>int</td>
+<td><code>30</code></td>
+<td>等待 Runner 报 <code>runnerReady</code> 的秒数（内部最小 1）；超时杀进程并启动失败</td>
+</tr>
+<tr>
+<td><code>Runner:AbortTimeoutSeconds</code></td>
+<td>int</td>
+<td><code>15</code></td>
+<td>发出 abort 后等待 Runner 优雅结束的秒数（内部最小 1）；超时杀进程树并置 Terminated/Abort</td>
+</tr>
+<tr>
+<td><code>Runner:RunTimeoutSeconds</code></td>
+<td>int</td>
+<td><code>3600</code></td>
+<td>无任何 Runner 事件的看门狗阈值（秒）；<code>&lt;=0</code> 禁用；超时置 Failed/Fail 并杀 Runner；不是测试总时长硬上限</td>
+</tr>
+<tr>
+<td><code>Runner:TestLogDirectory</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%\TestLogs</code></td>
+<td>每 Run TestLog 目录（Runner 解析；相对路径相对 Runner 可执行目录），<code>run.ps1</code> 覆盖为 <code>output\runtime\testlogs</code></td>
+</tr>
+<tr>
+<td><code>Runner:TestLogFileNamePattern</code></td>
+<td>string</td>
+<td><code>{SN}_{Timestamp}.log</code></td>
+<td>每 Run TestLog 文件名模式；token：<code>{SN}</code>/<code>{SerialNumber}</code>、<code>{ProductCode}</code>/<code>{Product}</code>、<code>{RunId}</code>、<code>{SessionId}</code>、<code>{Timestamp}</code>/<code>{Time}</code>；无扩展名自动补 <code>.log</code>；重名自动加 <code>_2.._999</code> 或 GUID；token 大小写不敏感，未知 token 原样保留</td>
+</tr>
+<tr>
+<td><code>Runner:ArtifactsRetentionDays</code></td>
+<td>int</td>
+<td><code>30</code></td>
+<td>启动时与每 6h 清理“目录内最新写入时间”早于 N 天的一级子目录；<code>&lt;=0</code> 禁用自动清理；清理失败记 Warning 不中断服务</td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:TapplanDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Tapplans</code></td>
+<td>Execution TapPlan 根；扫描顶层 <code>*.TapPlan</code>，与 Authoring 应一致；Runner 再用同一值做最终路径守卫</td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:ProfileDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Settings\Bench</code></td>
+<td>Bench Profile 根（目录列表经控制 Runner 的 OpenTAP 读取；执行时 Runner 使用 <code>TAP_PATH\Settings\Bench</code>）</td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:PackageDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Packages\CDPT</code></td>
+<td>CDPT 插件/包目录；存在时加入 <code>--plugin-dir</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:PluginDirectories</code></td>
+<td>string[]</td>
+<td><code>[&quot;%TAP_PATH%\\Dependencies&quot;]</code></td>
+<td>额外插件目录；存在的每个目录去重后加入 <code>--plugin-dir</code></td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:SettingsDirectory</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Settings</code></td>
+<td>OpenTAP Settings 根（路径契约）</td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:RequireProductCodeInFileName</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td><code>true</code>：按产品编码搜索计划时只匹配<strong>文件名包含</strong>该编码（大小写不敏感，<code>OrdinalIgnoreCase</code>）；<code>false</code>：匹配计划名、文件名、从文件名正则和 XML <code>ProductCodes</code>/<code>产品编码</code> 提取的编码列表之一包含</td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:ProductCodePattern</code></td>
+<td>string</td>
+<td><code>[A-Za-z0-9]+-[A-Za-z0-9]+</code></td>
+<td>从计划文件名与 XML 产品编码元数据提取编码的正则（IgnoreCase）；非法正则在目录构造时抛异常（启动失败）</td>
+</tr>
+<tr>
+<td><code>Cors:AllowedOrigins</code></td>
+<td>string[]</td>
+<td><code>[]</code></td>
+<td>同 Authoring；LocalTrusted 下仅允许回环 origin，非回环启动抛 <code>...only allows loopback CORS origins</code></td>
+</tr>
+<tr>
+<td><code>ExecutionLease:GracePeriodSeconds</code></td>
+<td>double</td>
+<td><code>8</code></td>
+<td>页面租约连接断开后允许重连的宽限秒数（内部钳制最小 0.1s）；超时只中止该 Session 的活动 Run</td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Default</code></td>
+<td>string</td>
+<td><code>Information</code></td>
+<td>同 Authoring（.NET 过滤级别）</td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Microsoft.AspNetCore</code></td>
+<td>string</td>
+<td><code>Warning</code></td>
+<td>同 Authoring</td>
+</tr>
+<tr>
+<td><code>AllowedHosts</code></td>
+<td>string</td>
+<td><code>*</code></td>
+<td>ASP.NET Core Host Filtering；生产建议收紧</td>
+</tr>
+</tbody>
+</table>
+<p>完整示例即源码 <code>CDPT.Backend\src\CDPT.Execution.Api\appsettings.json</code> 的内容，加上运行时注入的 <code>Auth:JwtKey</code>、<code>Auth__DatabasePath</code>、<code>Runner__ArtifactsDirectory</code>、<code>Runner__TestLogDirectory</code>（由 <code>run.ps1</code> 导出）与可选的 <code>Execution__AccessMode</code>；所有键与默认值见上表。</p>
+<p><code>appsettings.Development.json</code>（三宿主相同模式）：仅包含 <code>Logging:LogLevel:Default</code> 与对应宿主的日志类别（Authoring/Execution 为 <code>Microsoft.AspNetCore=Warning</code>，Runner 为 <code>Microsoft.Hosting.Lifetime=Information</code>），无路径/密钥/端口覆盖。API 仅在 <code>ASPNETCORE_ENVIRONMENT=Development</code> 时合并；<code>run.ps1</code> 不设置该环境变量。</p>
+<h3 id="sec-11">4.4 运行配置 <code>output\runtime\appsettings.Local.json</code> 与映射</h3>
+<p>首次由 <code>Cdpt.Runtime.ps1</code> 按本机位置生成（仅当文件不存在）。下面是字段结构和跨机器示例：<code>&lt;repo&gt;</code>、<code>&lt;OpenTAP 目录&gt;</code> 是占位符，实际文件保存脚本解析后的本机绝对路径；也可用 <code>%TAP_PATH%</code> / <code>%CDPT_PATH%</code> 表示由环境变量展开的路径。</p>
+<pre><code class="language-json">{
+  &quot;Auth&quot;: {
+    &quot;JwtKey&quot;: &quot;&lt;48 个随机字节的 Base64 字符串，长度 &gt;= 32&gt;&quot;, &quot;DatabasePath&quot;: &quot;&lt;repo&gt;\\output\\runtime\\data\\users.bin&quot;, &quot;TokenHours&quot;: 8
+  },
+  &quot;Runner&quot;: {
+    &quot;ArtifactsDirectory&quot;: &quot;&lt;repo&gt;\\output\\runtime\\artifacts&quot;, &quot;TestLogDirectory&quot;: &quot;&lt;repo&gt;\\output\\runtime\\testlogs&quot;
+  },
+  &quot;OpenTapPaths&quot;: {
+    &quot;TapPath&quot;: &quot;&lt;OpenTAP 目录&gt;&quot;, &quot;CdptPath&quot;: &quot;&lt;repo&gt;\\output\\backend&quot;
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>运行 JSON 键</th>
+<th>导出环境变量</th>
+<th>生效组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Auth.JwtKey</code></td>
+<td><code>Auth__JwtKey</code></td>
+<td>两 API JWT 签名/验证；修改后旧令牌全部失效</td>
+</tr>
+<tr>
+<td><code>Auth.DatabasePath</code></td>
+<td><code>Auth__DatabasePath</code>（相对 runtime 解析为绝对路径）</td>
+<td>两 API 共享账号库</td>
+</tr>
+<tr>
+<td><code>Auth.TokenHours</code></td>
+<td><code>Auth__TokenHours</code></td>
+<td>两 API 新签发 JWT 有效小时</td>
+</tr>
+<tr>
+<td><code>Auth.AccessMode</code>（可选，非默认生成）</td>
+<td><code>Execution__AccessMode</code></td>
+<td>仅 Execution API 访问模式；<code>LocalTrusted</code> 需同时满足回环约束（见 5.2）</td>
+</tr>
+<tr>
+<td><code>Runner.ArtifactsDirectory</code></td>
+<td><code>Runner__ArtifactsDirectory</code></td>
+<td>Execution Runner/清理服务 artifacts 根</td>
+</tr>
+<tr>
+<td><code>Runner.TestLogDirectory</code></td>
+<td><code>Runner__TestLogDirectory</code></td>
+<td>Execution Runner TestLog 根</td>
+</tr>
+<tr>
+<td><code>Runner.TestLogFileNamePattern</code>（可选；未映射）</td>
+<td>不导出；需在 API <code>appsettings.Local.json</code>/环境变量 <code>Runner__TestLogFileNamePattern</code> 设置</td>
+<td>Runner 文件名模式</td>
+</tr>
+<tr>
+<td><code>OpenTapPaths.TapPath</code>、<code>OpenTapPaths.CdptPath</code></td>
+<td>分别由 <code>-TapPath</code>、<code>-BackendDirectory</code> 传给 <code>TAP_PATH</code>、<code>CDPT_PATH</code>（不直接读取该节点作为 <code>TAP_PATH</code>；脚本始终以参数为准）</td>
+<td>两 API 与 Runner 路径展开；<code>run.ps1</code> 的 <code>-TapPath</code> 应与之保持一致</td>
+</tr>
+<tr>
+<td><code>Auth.Issuer</code>（可选；未映射）</td>
+<td>不导出；需环境变量 <code>Auth__Issuer</code> 或 API 配置</td>
+<td>JWT issuer</td>
+</tr>
+</tbody>
+</table>
+<p>注意：<code>run.ps1</code> 只映射上述键；运行 JSON 中新增的任意其他键不会自动导出。要修改未映射项，使用 API 输出目录的 <code>appsettings.Local.json</code>、对应环境变量（<code>Section__Key</code>）或源码模板后重建（重建不覆盖 runtime 配置）。</p>
+<h3 id="sec-12">4.5 Runner Host 配置与命令行</h3>
+<p>Runner Host 在 <code>CDPT.Backend\src\CDPT.Runner.Host\appsettings.json</code>（net48 项目把同一文件链接到输出，故 <strong>net8 与 net48 共用同一配置内容</strong>；修改源码模板并重建后两套 Runner 同步生效；只改某套输出目录的 <code>appsettings.json</code> 仅影响该 runtime）。</p>
+<p><strong>Runner <code>appsettings.json</code> 键：</strong></p>
+<table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>类型</th>
+<th>默认/模板值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Runner:ResultDisplay:Default</code></td>
+<td>string</td>
+<td><code>standard-measurement</code></td>
+<td>结果表显示模式：<code>standard-measurement</code>（标准测量表默认紧凑列；其他表按规则/全部列）或 <code>all</code>（所有表显示全部源列）；其他值使 Runner 启动/加载配置失败（<code>Runner:ResultDisplay:Default must be 'standard-measurement' or 'all'.</code>）</td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay:Tables</code></td>
+<td>object</td>
+<td><code>{ &quot;StandardMeasurement&quot;: { &quot;Columns&quot;: [...] } }</code></td>
+<td>按表规则字典；键大小写不敏感、不可重复；key 可为保留名 <code>StandardMeasurement</code>（匹配 OpenTAP 标准测量表）或插件声明的稳定 <code>ResultTable.Name</code>；每个表必须有非空 <code>Columns</code> 数组</td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay:Tables:&lt;name&gt;:Columns</code></td>
+<td>array</td>
+<td>见下</td>
+<td>显示列顺序；每项 <code>{ &quot;Source&quot;: 原生列名, &quot;Title&quot;: 可选显示标题 }</code>；<code>Source</code> 必须非空且在表内唯一（大小写不敏感）；<code>Title</code> 若非空不能为空白；至少 1 列</td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay:Tables:&lt;name&gt;:Columns[].Source</code></td>
+<td>string</td>
+<td>如 <code>Result name</code>、<code>Result value</code>、<code>Lower limit</code>、<code>Higher limit</code>、<code>Result unit</code>、<code>Result verdict</code>、<code>Result comment</code></td>
+<td>匹配原生列 <code>SourceName</code>/标题（忽略首尾空格与大小写）；缺失列会生成警告并跳过；全部缺失/无效时显示全部源列</td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay:Tables:&lt;name&gt;:Columns[].Title</code></td>
+<td>string?</td>
+<td>省略时沿用原生列标题</td>
+<td>仅影响显示标题，不改变列 Key/语义/业务判定</td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:UseConfiguredContext</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>是否在 Authoring Debug 启动时把 <code>Context</code> 注入为运行只读 DUT 上下文；<code>false</code> 时 <code>Context</code> 完全不解析（可保留非法内容）</td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context</code></td>
+<td>object</td>
+<td>默认的 <code>AuthoringDebugConfig</code> 示例快照（见下）</td>
+<td>Debug DUT 快照；仅当 <code>UseConfiguredContext=true</code> 时解析/校验。必填字段：<code>schemaVersion</code>（必须 <code>&quot;1.0&quot;</code>）、<code>snapshotId</code>、<code>serialNumber</code>、<code>productCode</code>、<code>source</code>（均非空字符串）、<code>retrievedAt</code>（ISO-8601 日期时间字符串）、<code>attributes</code>（JSON 对象）；<code>upstreamRevision</code> 可选，必须为字符串或 <code>null</code>。字段名读取大小写不敏感。校验失败只阻止 Debug 启动，错误以 <code>Authoring debug DUT context is invalid: ...</code> 返回；不影响 Execution 或普通编辑</td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug:Context:attributes</code></td>
+<td>object</td>
+<td>示例值（LotNo/StationType/TesterId/ProductRevision/WorkOrderNo/SwVersion/SlotId/Comment）</td>
+<td>任意 JSON 对象；插件通过 <code>RunDutContext.Required&lt;T&gt;/Optional&lt;T&gt;/TryGet&lt;T&gt;</code> 按属性名读取（值类型由 SDK 反序列化校验）</td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:Default</code>、<code>Logging:LogLevel:Microsoft.Hosting.Lifetime</code></td>
+<td>string</td>
+<td><code>Information</code></td>
+<td><strong>在 Runner Host 中不生效</strong>（Runner 不经通用 Host/IConfiguration 绑定该节；日志由 <code>nlog.config</code> 规则与 <code>CdptLogListener</code> 的 <code>--showLogs</code>/<code>minimumLogLevel</code> 控制）。保留在模板中仅为配置完整性</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Runner <code>appsettings.json</code> 示例</strong>（完整文件即源码 <code>CDPT.Backend\src\CDPT.Runner.Host\appsettings.json</code> 的模板内容：<code>Runner.ResultDisplay</code> 默认六列规则、<code>Runner.RunContext.AuthoringDebug</code> 默认 <code>UseConfiguredContext=false</code> 与示例快照、<code>Logging</code> 节；新增自定义表规则的写法如下）：</p>
+<pre><code class="language-json">{
+  &quot;Runner&quot;: {
+    &quot;ResultDisplay&quot;: {
+      &quot;Default&quot;: &quot;standard-measurement&quot;,
+      &quot;Tables&quot;: {
+        &quot;MySpectrumTable&quot;: {
+          &quot;Columns&quot;: [
+            { &quot;Source&quot;: &quot;Frequency&quot;, &quot;Title&quot;: &quot;Frequency (Hz)&quot; },
+            { &quot;Source&quot;: &quot;Amplitude&quot;, &quot;Title&quot;: &quot;Amplitude&quot; }
+          ]
+        }
+      }
+    }
+  }
+}
+</code></pre>
+<p><strong>Runner Host 命令行参数</strong>（由 API 生成；手工调试 Runner 时可用）：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session &lt;guid&gt;</code></td>
+<td>Guid</td>
+<td>必填（缺失报 <code>--session is required.</code>，选项错误退出码 2）</td>
+<td>会话标识；执行模式一个 Run 一个进程，Authoring 一个会话一个进程</td>
+</tr>
+<tr>
+<td><code>--mode &lt;execution|authoring&gt;</code></td>
+<td>string</td>
+<td><code>execution</code></td>
+<td>Authoring 模式进入 <code>AuthoringLoop</code>（编辑/调试/设置/控制）；其他值按执行模式处理（<code>Program.cs</code> 仅对 <code>authoring</code> 分支，engine 检查也在 authoring 分支内）</td>
+</tr>
+<tr>
+<td><code>--engine &lt;name&gt;</code></td>
+<td>string</td>
+<td><code>opentap</code></td>
+<td>引擎；Authoring 模式下非 <code>opentap</code> 会写 error 事件并退出码 3</td>
+</tr>
+<tr>
+<td><code>--opentap-dir &lt;path&gt;</code></td>
+<td>string</td>
+<td><code>TAP_PATH</code> 环境变量，否则 <code>C:\OpenTAP</code></td>
+<td>OpenTAP 安装目录；传给 <code>OpenTapEnvironment.Configure</code></td>
+</tr>
+<tr>
+<td><code>--plugin-dir &lt;path&gt;</code></td>
+<td>string（可重复）</td>
+<td>无（API 侧会传 <code>PackageDirectory</code> 与 <code>PluginDirectories</code> 中存在项）</td>
+<td>额外插件/包目录；<code>OpenTapEngine.AddPluginDirectory</code> 递归登记其下所有子目录用于扫描/程序集解析</td>
+</tr>
+<tr>
+<td><code>--artifacts-dir &lt;path&gt;</code></td>
+<td>string</td>
+<td><code>artifacts</code></td>
+<td>Runner 自身默认产物目录；Execution API 的 <code>run</code> 命令会传绝对 <code>artifactsDirectory</code> 覆盖此次 Run</td>
+</tr>
+<tr>
+<td><code>--test-log-dir &lt;path&gt;</code></td>
+<td>string</td>
+<td><code>%CDPT_PATH%\TestLogs</code></td>
+<td>TestRunLog 目录；API 传递 <code>Runner:TestLogDirectory</code></td>
+</tr>
+<tr>
+<td><code>--test-log-pattern &lt;pattern&gt;</code></td>
+<td>string</td>
+<td><code>{SN}_{Timestamp}.log</code></td>
+<td>TestRunLog 文件名模式（token 见 4.3 <code>Runner:TestLogFileNamePattern</code>）</td>
+</tr>
+<tr>
+<td><code>--tapplan-dir &lt;path&gt;</code></td>
+<td>string</td>
+<td><code>%TAP_PATH%\Tapplans</code></td>
+<td>Runner 端 <code>TapPlanPathGuard</code> 根；Execution API 传 <code>ExecutionPaths:TapplanDirectory</code>，Authoring 传 <code>AuthoringPaths:TapplanDirectory</code></td>
+</tr>
+</tbody>
+</table>
+<p>Runner 协议（stdio JSON-lines）：执行模式 stdin 接受 <code>run</code>、<code>abort</code>、<code>shutdown</code>、<code>ping</code>；stdout 事件 <code>planLoaded</code>/<code>stepStarted</code>/<code>stepFinished</code>/<code>result</code>/<code>log</code>/<code>runCompleted</code>/<code>runFailed</code>/<code>pong</code>，stdout 被 <code>ProtocolWriter</code> 独占，任何插件控制台输出被重定向到 stderr。Authoring 模式接受 <code>listStepTypes</code>、<code>listResourceTypes</code>、<code>selectProfile</code>、<code>plan</code>/<code>step</code>/<code>parameter</code>/<code>input-output</code>/<code>annotation</code>/<code>debug</code>/<code>settings.*</code> 等命令（详见 <code>CDPT.Runner.Adapter/Contracts/AuthoringProtocol.cs</code>）。<code>appsettings.Development.json</code> 在 Runner Host 中不被读取（仅随发布复制）。</p>
+<h2 id="sec-13">5. 认证、角色与访问模式</h2>
+<h3 id="sec-14">5.1 账号、JWT 与角色</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账号库</td>
+<td>SQLite <code>users(username TEXT PRIMARY KEY COLLATE NOCASE, password_hash, salt, role, created_at)</code>；PBKDF2-SHA256 120,000 次迭代、16 字节随机盐、32 字节哈希、固定时间比较；<code>run.ps1</code> 首次运行时初始化账号库到 <code>output\runtime\data\users.bin</code>；仓库不提供用户管理界面/API，运维直接维护该运行库（例如用受控脚本写 PBKDF2 行或替换文件）</td>
+</tr>
+<tr>
+<td>登录接口</td>
+<td>Authoring：<code>POST /api/v1/auth/login</code>（<code>{username,password}</code> → <code>{token,username,expiresAt}</code>），任意存在账号可换取 <code>aud=cdpt-authoring</code> 令牌；Execution：<code>POST /api/v1/execution/access/login</code>（<code>{username,password}</code> → <code>{token,username,expiresAt}</code>），仅 <code>Admin</code> 或 <code>ExecutionOperator</code> 成功，否则 401 <code>{error:&quot;invalid_credentials&quot;}</code>；LocalTrusted 下该接口 404。错误凭据 Authoring 返回 401 <code>{error:&quot;Invalid username or password.&quot;}</code></td>
+</tr>
+<tr>
+<td>JWT</td>
+<td>HS256、<code>iss=Auth:Issuer</code>（默认 <code>CDPT</code>）、<code>aud</code> 按 API 隔离（Authoring=<code>cdpt-authoring</code>，Execution=<code>cdpt-execution</code>）、claims：<code>sub</code>、姓名（<code>ClaimTypes.Name</code>）、<code>role</code>、<code>jti</code>；含 <code>exp</code> 过期、ClockSkew 1 分钟；<code>Auth:JwtKey</code> 至少 32 UTF-8 字节，启动 fail-fast；令牌无服务端吊销列表，登出只清浏览器并删除会话</td>
+</tr>
+<tr>
+<td>角色</td>
+<td><code>Admin</code>、<code>ExecutionOperator</code> 可调用 Execution 的每个受保护 REST/Hub（Catalog/Settings/DutInfo/Sessions 与四个 Hub）；其他角色（如 <code>Viewer</code> 等任意字符串）可登录 Authoring 并访问所有 Authoring 接口（<code>AuthoringController</code> 仅 <code>[Authorize]</code>，不注册角色策略）。Execution 登录接口本身也会拒绝非上述两角色</td>
+</tr>
+<tr>
+<td>令牌传递</td>
+<td>REST：<code>Authorization: Bearer &lt;jwt&gt;</code>；SignalR：浏览器 WebSocket 不能带 Header，JWT 经 <code>access_token</code> query（仅 <code>/hubs</code> 路径接受；REST 从不接受 query）；LocalTrusted 的 <code>access_token</code> 是 ownerToken capability，同样只对 <code>/hubs</code> 例外</td>
+</tr>
+<tr>
+<td>登出/过期</td>
+<td>前端清除本标签 token；Execution 登出调用 <code>DELETE /sessions/{id}</code> 释放 Session 并中止该 Session 的运行；JWT 过期后受保护请求 401/403，前端回到紧凑登录卡片；Authoring 401 清 token 回登录页</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-15">5.2 Execution <code>LocalTrusted</code> 模式要求</h3>
+<ul>
+<li>只能由管理员显式设置 <code>Execution:AccessMode=LocalTrusted</code>（用 <code>run.ps1</code> 时在 <code>output\runtime\appsettings.Local.json</code> 增加 <code>&quot;Auth&quot;: { &quot;AccessMode&quot;: &quot;LocalTrusted&quot;, ... }</code>，或启动前设置环境变量 <code>Execution__AccessMode=LocalTrusted</code>；亦可写入 API 输出目录 <code>appsettings.Local.json</code>）。默认始终 <code>RemoteAuthenticated</code>。启动校验：<code>Kestrel:Endpoints:*:Url</code> 与 <code>&quot;urls&quot;</code> 中所有端点必须是回环（<code>localhost</code>/<code>127.0.0.1</code>/<code>::1</code>），否则抛 <code>Execution:AccessMode=LocalTrusted requires every Kestrel endpoint to bind loopback only; found '&lt;url&gt;'.</code>；<code>Cors:AllowedOrigins</code> 每项必须为回环 origin，否则抛 <code>...only allows loopback CORS origins; found '&lt;origin&gt;'.</code>。</li>
+<li>请求校验（<code>ExecutionLocalRequestMiddleware</code> + 认证 Handler）：对端 IP 回环、Host 为回环、存在 Origin 时必须回环、<code>Sec-Fetch-Site</code> 不能为 <code>cross-site</code>；对 <code>/api</code>、<code>/hubs</code> 的非 GET/HEAD/OPTIONS/TRACE 请求必须带 <code>X-CDPT-Local-Request: 1</code>（Hub 请求可改用 <code>X-Requested-With: XMLHttpRequest</code>），否则 403 <code>{&quot;error&quot;:&quot;LocalTrusted request rejected by the loopback request guard.&quot;}</code>。前端已自动在 REST 与 Hub 带相应标记。</li>
+<li>认证：<code>POST /api/v1/sessions</code> 匿名（但需回环请求）创建 Session 并返回 <code>ownerToken</code>；后续请求以 <code>Authorization: Bearer &lt;ownerToken&gt;</code>（Hub 可用 <code>access_token</code>）映射到该 Session，claims 为 <code>sub=local-operator</code>、<code>role=ExecutionOperator</code>、<code>cdpt:session_id=&lt;id&gt;</code>；令牌不跨 Session、不签发用户 JWT。<code>GET /api/v1/execution/access</code> 对非回环请求返回 403（<code>LocalTrusted</code> 只允许回环）。</li>
+<li>若 API 重启，旧 ownerToken 失效；前端自动清理旧本地会话并重建；Authoring 不提供 LocalTrusted。</li>
+</ul>
+<h2 id="sec-16">6. 接口与端口速查</h2>
+<ul>
+<li><strong>Execution REST</strong>（远程/本地均可，除匿名入口；以下 <code>/sessions/...</code> 路径均相对 <code>/api/v1</code>）：<code>GET /health</code>；<code>GET /api/v1/execution/access</code>；<code>POST /api/v1/execution/access/login</code>；<code>GET /api/v1/catalog/profiles</code>、<code>GET /api/v1/catalog/profiles/{profileId}</code>、<code>GET /api/v1/catalog/plans?productCode=</code>；<code>GET /api/v1/settings</code>、<code>GET /api/v1/settings/bench/{profileName}</code>、<code>POST /api/v1/settings/bench/current</code>、<code>GET /api/v1/settings/components</code>、<code>GET|PUT /api/v1/settings/components/{typeName}</code>；<code>POST /api/v1/dut-info/lookups</code>；<code>POST /api/v1/sessions</code>（匿名入口，内部认证/回环校验）、<code>GET/DELETE /api/v1/sessions/{sessionId}</code>、<code>POST /api/v1/sessions/{id}/profile/select</code>、<code>POST /api/v1/sessions/{id}/plan/select</code>、<code>POST /api/v1/sessions/{id}/steps/select</code>、<code>POST /api/v1/sessions/{id}/runs</code>、<code>POST /api/v1/sessions/{id}/runs/{runId}/abort</code>、<code>POST /api/v1/sessions/{id}/runs/{runId}/pause-toggle</code>（no-op）、<code>GET /api/v1/sessions/{id}/runs/{runId}/{status|results|snapshot|logs}</code>。</li>
+<li><strong>Execution SignalR</strong>：<code>/hubs/execution</code>（<code>ClaimLease(sessionId, ownerToken)</code>）；<code>/hubs/execution/events</code>（<code>JoinSession(sessionId)</code>、<code>JoinRun(runId)</code>、<code>LeaveRun(runId)</code>）；<code>/hubs/execution/results</code>、<code>/hubs/execution/logs</code>（同 Join 方法）。服务端发送 <code>ExecutionBatch</code>（<code>ExecutionEventBatch{Stream,StartSequence,EndSequence,Events,Dropped}</code>）与单条高优先级 <code>ExecutionEvent</code>；事件类型 <code>SessionStateChanged/RunQueued/RunStarted/PlanLoaded/RunProgress/StepStarted/StepFinished/ResultPublished/UserInputRequested/WarningRaised/ErrorRaised/RunCompleted/LogLinePublished</code>。</li>
+<li><strong>Authoring REST</strong>（除登录外均需 JWT；以下 <code>/sessions/...</code> 路径均相对 <code>/api/v1/authoring</code>）：<code>POST /api/v1/auth/login</code>；<code>GET /api/v1/authoring/settings</code>、<code>GET|PUT /api/v1/authoring/settings/bench/{profileName}</code>、<code>POST /api/v1/authoring/settings/bench</code>、<code>DELETE /api/v1/authoring/settings/bench/{profileName}</code>、<code>POST /api/v1/authoring/settings/bench/current</code>、<code>GET /api/v1/authoring/settings/components</code>、<code>GET /api/v1/authoring/settings/components/available</code>、<code>POST /api/v1/authoring/settings/components</code>、<code>GET|PUT /api/v1/authoring/settings/components/{typeName}</code>、<code>GET /api/v1/authoring/settings/resource-types?kind=</code>；<code>POST /api/v1/authoring/sessions</code>、<code>GET/DELETE /api/v1/authoring/sessions/{id}</code>、<code>POST /api/v1/authoring/sessions/{id}/profile</code>、<code>GET /api/v1/authoring/sessions/{id}/step-types</code>、<code>GET /api/v1/authoring/sessions/{id}/resource-types?kind=</code>、<code>GET /api/v1/authoring/plans</code>、<code>POST /api/v1/authoring/sessions/{id}/plans/{new|open|save}</code>、<code>GET /api/v1/authoring/sessions/{id}/plan</code>、<code>POST /api/v1/authoring/sessions/{id}/plan/steps</code>、<code>GET /api/v1/authoring/sessions/{id}/plan/steps/{stepId}/xml</code>、<code>POST /api/v1/authoring/sessions/{id}/plan/steps/paste</code>、<code>DELETE/PATCH /api/v1/authoring/sessions/{id}/plan/steps/{stepId}</code>、<code>POST /api/v1/authoring/sessions/{id}/plan/steps/{stepId}/{move|move-to}</code>、<code>PUT /api/v1/authoring/sessions/{id}/plan/steps/{stepId}/parameters/{parameter}</code>、<code>PUT /api/v1/authoring/sessions/{id}/plan/steps/{stepId}/apply</code>、<code>GET/POST/PUT/DELETE /api/v1/authoring/sessions/{id}/plan/parameters[/unbind]</code>、<code>GET /api/v1/authoring/sessions/{id}/plan/input-output</code>、<code>GET /api/v1/authoring/sessions/{id}/plan/input-output/available</code>、<code>POST /api/v1/authoring/sessions/{id}/plan/input-output/{assign|unassign|input-reference}</code>、<code>PUT /api/v1/authoring/sessions/{id}/plan/steps/{stepId}/annotations</code>、<code>POST/PUT /api/v1/authoring/sessions/{id}/plan/annotations/multi</code>、<code>GET /api/v1/authoring/files</code>、<code>GET /api/v1/authoring/files/validate?path=</code>、<code>GET /api/v1/authoring/profiles</code>、<code>GET|PUT /api/v1/authoring/profiles/{profileId}</code>、<code>POST /api/v1/authoring/profiles</code>、<code>POST /api/v1/authoring/sessions/{id}/debug/{start|pause|resume|step|jump|breakpoints|abort}</code>、<code>GET /api/v1/authoring/sessions/{id}/debug/status</code>、<code>GET /api/v1/authoring/sessions/{id}/events?after=</code>。</li>
+<li>快速验证（启动后）：</li>
+</ul>
+<pre><code class="language-powershell"># 5215/health、5225/health、5173/health 应返回 200
+$body = @{ username='operator'; password='***' } | ConvertTo-Json
+$auth = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5225/api/v1/auth/login -ContentType application/json -Body $body   # 任意角色
+$exe = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5215/api/v1/execution/access/login -ContentType application/json -Body $body # 需 Admin/ExecutionOperator
+Invoke-RestMethod -Uri http://127.0.0.1:5215/api/v1/catalog/plans -Headers @{ Authorization = &quot;Bearer $($exe.token)&quot; }
+</code></pre>
+<p>错误响应：业务异常由 <code>ExceptionHandlingMiddleware</code> 输出 <code>{ &quot;error&quot;: &quot;&lt;message&gt;&quot;, &quot;code&quot;: &quot;&lt;errorCode&gt;&quot; }</code>；未处理异常为 500 <code>{ &quot;error&quot;:&quot;internal_error&quot;, &quot;errorCode&quot;:&quot;internal_error&quot;, &quot;detail&quot;:&quot;...&quot;, &quot;correlationId&quot;:&quot;...&quot;, &quot;timestamp&quot;:&quot;...&quot; }</code>；每个响应带 <code>X-Correlation-Id</code>（请求提供则透传，否则生成 32 位十六进制 GUID）。启动时如 Tapplan/Profile/Package 目录不存在，API 会记 Warning 但继续启动（运行/目录接口会失败或返回空）。</p>
+<h2 id="sec-17">7. DUT 上下文（lookup）与 NuGet SDK</h2>
+<h3 id="sec-18">7.1 行为</h3>
+<ol>
+<li>前端/客户端先 <code>POST /api/v1/dut-info/lookups</code> 提交 <code>{&quot;serialNumber&quot;:&quot;...&quot;,&quot;productCode&quot;:&quot;...&quot;}</code>（去首尾空格，均非空且 ≤256 字符）。默认 <code>OperatorInput</code> 返回新 <code>lookupId</code>、<code>expiresAt</code>、<code>snapshot</code>：<code>schemaVersion=1.0</code>、<code>snapshotId</code>（32 位 GUID）、<code>serialNumber</code>、<code>productCode</code>、<code>source=&quot;OperatorInput&quot;</code>、<code>upstreamRevision=null</code>、<code>retrievedAt</code>、<code>attributes={}</code>。配置 <code>Provider=Http</code> 时由 MES/WebAPI 返回 snapshot，CDPT 仍生成自己的 lookupId/TTL 并执行同样校验；结果仅用于预览/绑定，不写回任何 DUT 配置或上游系统。</li>
+<li><code>POST /api/v1/sessions/{id}/runs</code> 必须带 <code>dutLookupId</code>（对 HTTP 宿主；旧内存测试宿主可直接构造快照）。若请求带 <code>serialNumber/productCode</code> 必须与快照完全一致；否则 400 <code>dut_context_mismatch</code>。同一 lookup 只能绑定一次；成功绑定后完整快照只保存在活动 Run 中，终态释放。</li>
+<li>错误码/状态：<code>dut_query_invalid</code> 400（缺失/超长）、<code>dut_provider_unavailable</code> 503（provider 不存在/查询异常；Http 包括连接失败、超时、非 2xx/3xx）、<code>dut_provider_invalid_response</code> 502（无 attributes、坏 JSON/过大响应/快照字段非法或未回显请求的 SN/ProductCode）、<code>dut_lookup_not_found</code> 404、<code>dut_lookup_expired</code> 410、<code>dut_lookup_consumed</code> 409。调用方取消不会被包装为业务错误。</li>
+<li>Runner 收到 Run 命令强制要求 <code>dutContext</code> JSON 对象/字符串；缺失、非法、缺 SN/ProductCode 或 schemaVersion 非 <code>1.0</code> 时直接 <code>runFailed</code>（不执行）。Runner 在运行前通过 <code>RunContextApplier</code> 将快照写入 <code>TestPlanRun.Parameters[&quot;DutContext&quot;,&quot;CDPT&quot;]</code>（<code>System.Text.Json</code> 默认 PascalCase 序列化）及 <code>[&quot;SerialNumber&quot;,&quot;CDPT&quot;]</code>、<code>[&quot;ProductCode&quot;,&quot;CDPT&quot;]</code>，并作为 <code>CDPT.SerialNumber/ProductCode</code> 结果元数据。<code>RunContextPreparationListener</code> 校验并发布只读快照；这些值仅存在于该 Run 的参数与结果元数据中。</li>
+<li>Authoring Debug：Runner <code>appsettings.json</code> 的 <code>Runner:RunContext:AuthoringDebug</code>（见 4.5）仅作用于 Debug；<code>UseConfiguredContext=false</code>（默认）不发布任何上下文；<code>true</code> 时通过同一 <code>RunContextApplier.ApplyRunParameters</code> 发布配置快照，非法只阻止 Debug 启动。Execution 不读取此配置。</li>
+</ol>
+<h3 id="sec-19">7.2 插件读取：<code>CDPT.DutContext.Sdk</code></h3>
+<ul>
+<li>NuGet 源为 <code>output\nuget</code>（<code>build-backend.ps1</code>/<code>build.ps1 -Target backend|all</code> 生成）。包含 <code>CDPT.DutContext.Contracts.&lt;ver&gt;.nupkg</code> 与 <code>CDPT.DutContext.Sdk.&lt;ver&gt;.nupkg</code>；<code>&lt;ver&gt;</code> 取 <code>CDPT.Backend\Directory.Build.props</code> 的 <code>&lt;Version&gt;</code>。SDK/Contracts 均 <code>netstandard2.0</code>；SDK 依赖 <code>OpenTAP</code> 与 <code>System.Text.Json 8.0.5</code>（并传递 Contracts）；包内不含 <code>OpenTap.dll</code>。</li>
+<li>插件（net8 或 net48 测试库）添加：</li>
+</ul>
+<pre><code class="language-powershell"># NuGet 包由 build.ps1 输出到 &lt;repo&gt;\output\nuget（仓库根下为 output\nuget）
+$nugetSource = 'output\nuget'
+dotnet add package CDPT.DutContext.Sdk --version &lt;Directory.Build.props 的 Version&gt; --source $nugetSource
+</code></pre>
+<ul>
+<li>使用：</li>
+</ul>
+<pre><code class="language-csharp">using CDPT.DutContext.Sdk;
+using OpenTAP;
+
+public class MyStep : TestStep
+{
+    public override void Run()
+    {
+        var dut = RunDutContext.For(PlanRun);                 // 无上下文/JSON 非法/不支持 schema：抛 DutContextValueException
+        var sn = dut.SerialNumber;                            // 只读属性：SerialNumber/ProductCode/SnapshotId/SchemaVersion/Source/UpstreamRevision/RetrievedAt/Attributes
+        var batch = dut.Optional&lt;string&gt;(&quot;mes.batchNo&quot;);      // 缺失返回 default；类型不兼容抛 DutContextValueException
+        var lot = dut.RequiredString(&quot;LotNo&quot;);                // 缺失/为 null/类型不兼容抛 DutContextValueException
+        if (dut.TryGet&lt;int&gt;(&quot;RetryCount&quot;, out var retries)) { /* 存在且可转换 */ }
+    }
+}
+</code></pre>
+<ul>
+<li>SDK 是只读 API（<code>RunDutContext.For(TestPlanRun)</code>、<code>Required&lt;T&gt;</code>、<code>RequiredString</code>、<code>Optional&lt;T&gt;</code>、<code>TryGet&lt;T&gt;</code>），不能写回 DUT 配置/provider。运行期契约程序集 <code>CDPT.DutContext.Contracts.dll</code>/<code>CDPT.DutContext.Sdk.dll</code> 已随构建复制到 <code>output\backend\Runner\net8|net48</code>，并由 Runner 的插件目录/程序集解析器加载。第三方测试库按 OpenTAP 自身机制安装/部署到工位插件目录（例如 <code>%TAP_PATH%\Packages\&lt;包&gt;</code>、<code>%TAP_PATH%\Dependencies</code> 或配置的 <code>PackageDirectory</code>/<code>PluginDirectories</code>）；CDPT 后端构建不复制第三方插件。</li>
+</ul>
+<h2 id="sec-20">8. 结果显示、日志、Artifacts 与插件</h2>
+<h3 id="sec-21">8.1 配置 Execution 结果列（<code>Runner:ResultDisplay</code>）</h3>
+<ul>
+<li>配置位置：Runner Host 的 <code>appsettings.json</code>（源码 <code>CDPT.Backend\src\CDPT.Runner.Host\appsettings.json</code>，构建复制到 <code>output\backend\Runner\net8</code> 与 <code>net48</code>；两 runtime 共享同一源文件）。改源码后重新运行 <code>build.ps1</code>；或直接改对应部署目录（需保留源配置/记录变更）。</li>
+<li>生效时机：每个新启动的 Runner 进程读取；Execution 每 Run 启新进程，因此新 Run 会读取磁盘最新 <code>appsettings.json</code>；但控制 Runner（提供 <code>settings.resultDisplay</code> 默认表头/组件元数据）是 API 进程内长驻进程，<strong>初始表头在 API 重启（或控制 Runner 重启）后才反映改动</strong>；Authoring Runner 同样需重建 Session。最稳妥：改完配置后运行 <code>run.ps1 -Stop</code> 再启动。</li>
+<li>规则语义：<code>Default=standard-measurement</code> 时，标准测量表默认按内置列顺序 Name/Value/Low/High/Unit/Verdict（跳过 Comment）；若 <code>Tables</code> 中存在原生表名规则则优先；没有则用保留键 <code>StandardMeasurement</code> 规则；自定义表无规则时显示全部源列。<code>Default=all</code> 时未命中显式表规则的表显示全部源列（标准表在 <code>all</code> 下也不自动压缩）。规则中缺失的 <code>Source</code> 会被跳过并记录警告（写入 TestLog/日志流）；若全部列无效/缺失则回退为全部源列并警告。<code>Source</code> 比较基于原生列 <code>SourceName</code>（<code>Result name</code> 等）或标题，忽略首尾空格与大小写；标准角色别名仅识别 <code>Result name</code>、<code>Result value</code>、<code>Lower limit</code>、<code>Higher limit</code>、<code>Result unit</code>、<code>Result verdict</code>、<code>Result comment</code>；自定义列按原生名匹配。</li>
+<li>生效范围：只影响 CDPT Execution 实时监视（以及 Authoring Debug 的测量结果表展示默认列），不改变 OpenTAP HTML 报告、原始 <code>sourceColumns/sourceRows</code>、<code>semanticMeasurements</code>、Pass/Fail/Inconclusive 判定、<code>Last cycle step result only</code> 逻辑或后端日志。隐藏 Verdict 列时，前端颜色/最终判定/Step 状态仍来自语义数据与 Step 终态。</li>
+<li>修改后若 JSON 非法/类型错误/<code>Default</code> 非法/表名或列名重复等，Runner 启动时会失败（Execution 表现为 Run 启动失败），因此先用 <code>jq</code>/JSON 校验或保留备份；错误消息以 <code>Runner:ResultDisplay configuration is invalid JSON: ...</code> 或 <code>Runner:ResultDisplay:...</code> 开头。</li>
+</ul>
+<h3 id="sec-22">8.2 日志体系</h3>
+<table>
+<thead>
+<tr>
+<th>日志/文件</th>
+<th>位置</th>
+<th>内容/规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NLog business/request/external/exception/debug</td>
+<td><code>output\runtime\logs\{authoring,execution,runner}\&lt;类别&gt;-YYYY-MM-DD.log</code></td>
+<td>每类一个 File target；<code>archive\</code> 归档，<code>archiveAboveSize=2097152</code>（2 MiB）、<code>archiveEvery=Day</code>、<code>archiveNumbering=Sequence</code>、<code>maxArchiveFiles=10</code>、UTF-8、<code>autoReload=false</code>；Layout 为 <code>${longdate}</code>、<code>${LEVEL}</code>、<code>${logger}</code>、<code>${message}</code>（含异常堆栈）以竖线分隔。规则：<code>CDPT.Business.*</code>(Info+)→business；<code>CDPT.Request.*</code>(Info+)→request；<code>CDPT.External.*</code>(Info+)→external；<code>CDPT.Exception.*</code>(Error+)→exception；<code>CDPT.Debug.*</code>(Debug+)→debug；其余 <code>*</code>(Error+)→exception。<code>LoggingBootstrapper.Load</code> 要求输出目录旁存在 <code>nlog.config</code>，缺失抛 <code>NLog configuration was not found beside the application: ...</code>；<code>Logging:LogLevel</code> 只过滤 Microsoft.Extensions.Logging 管道，不替代 NLog 规则</td>
+</tr>
+<tr>
+<td>进程 stdout/stderr</td>
+<td><code>output\runtime\logs\{execution,authoring,frontend}-process.log</code> 与 <code>.log.err</code></td>
+<td><code>run.ps1</code> 的 <code>Start-Process</code> 重定向；每次启动覆盖；API 控制台会打印 <code>[CDPT] ... starting...</code> 与监听地址；Runner 的 stderr 由 API 以 Debug 级记录到 API 日志（<code>Runner[Session/Run] ...</code>），Runner 自身 OpenTAP 控制台输出被重定向到 stderr</td>
+</tr>
+<tr>
+<td>TestLog（每 Run）</td>
+<td><code>output\runtime\testlogs\</code>（<code>Runner:TestLogDirectory</code>）</td>
+<td>文件头含 StartedUtc/SessionId/RunId/Serial/Product/Plan/Profile/RunnerPid；逐行“时间 / 级别 / 消息”；记录 RUNNER/ENGINE/PREPLAN/PLAN/TESTPLAN/TESTSTEP START/END/RESULT/POSTPLAN/CLOSE 与 OpenTAP 日志（若创建失败仅在 stderr 提示，不影响 Run）；文件名模式见 4.3；同名自动追加序号/GUID</td>
+</tr>
+<tr>
+<td>Artifacts</td>
+<td><code>output\runtime\artifacts\&lt;sessionN&gt;\&lt;runN&gt;\</code></td>
+<td>每次 Run 由 <code>RunnerProcessBridge</code> 创建并传给 Runner 的 <code>artifactsDirectory</code>；用于 OpenTAP/插件/引擎产物；<code>ArtifactRetentionService</code> 启动时与每 6h 清理超过 <code>ArtifactsRetentionDays</code> 的一级子目录（按目录树最新写入 UTC）；≤0 禁用</td>
+</tr>
+<tr>
+<td>DUT/执行内存历史</td>
+<td>API 进程内存</td>
+<td><code>GET results</code> 从内存事件重放（事件 <code>ResultPublished</code> 等）；<code>GET logs</code> 从内存 RunLog；API 重启即失；权威持久证据为 TestLog/Artifacts/NLog</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-23">8.3 插件与 ComponentSettings 安装/可见性</h3>
+<ul>
+<li>第三方 OpenTAP 测试库/插件安装到 <code>%TAP_PATH%</code>：由 OpenTAP 包机制（<code>Packages\&lt;包名&gt;</code>、<code>Packages\CDPT.*</code>、<code>Packages\OpenTAP</code>、<code>Dependencies</code>）或自研目录提供；必须能在所选 Runner（net8 或 net48）下加载。Runner <code>OpenTapEnvironment.Configure</code> 配置 <code>OPENTAP_INIT_DIRECTORY=TAP_PATH</code>、<code>ComponentSettings.SettingsDirectoryRoot=%TAP_PATH%\Settings</code>，递归登记 <code>Packages\CDPT</code>、<code>Packages\OpenTAP</code>、<code>Packages\CDPT.*</code>、Runner 可执行目录下 <code>Packages</code>、以及 <code>--plugin-dir</code> 传入目录（Execution 为 <code>PackageDirectory</code> + <code>PluginDirectories</code>；Authoring 相同），并安装程序集解析器兼容 net48。Runner 构建不携带第三方插件，<code>Dependencies</code>/<code>Packages</code> 暂存会被清理，运行时从 TapPath 加载。</li>
+<li>ComponentSettings 菜单完全由控制 Runner 动态发现：<code>ListComponents</code> 返回已存在 XML 存档文件且可实例化的组件（排除 <code>Bench</code> 分组与 <code>OpenTap.AuthenticationSettings</code>）；<code>ListAvailableComponents</code>（仅 Authoring）返回已加载 DLL 发现但尚无 XML 的组件。Authoring 可新建缺失组件（写入默认 XML）、编辑组件参数/列表项增删（<code>Authoring</code> PUT 保存，支持失败回滚与 XML/DLL 诊断）；Execution 仅列出并保存已存在组件（<code>GET/PUT</code>）。菜单只反映现场 Runner 实际加载的插件：任何可选测试库提供的 ComponentSettings 都是普通条目，由用户按通用参数、列表项和资源编辑保存；未安装时该条目不存在，运行、报告、Debug 与 DUT 流程均不受影响。</li>
+<li>Bench Profile：OpenTAP <code>%TAP_PATH%\Settings\Bench\&lt;name&gt;</code> 目录中 XML（<code>Instruments.xml</code>/<code>DUTs.xml</code>/<code>Connections.xml</code>），Authoring 经控制 Runner 增删改资源/参数；Execution 通过控制 Runner 读取 Profile 列表与详情；每次执行激活 Profile 时 Runner 失效 Instrument/DUT/Connection 缓存并读取最新 XML。<code>CurrentProfile</code> 标记文件位于 Bench 根；<code>BenchProfileName</code> 拒绝保留名、分隔符、越界与链接。</li>
+<li>可选测试库/插件出现 Step/Resource：Authoring 的 <code>plugin-dir</code> 与 Execution 的一样来自 <code>PackageDirectory</code> + <code>PluginDirectories</code>；要在运行中看到/使用插件，必须同时装入对应 Runner runtime 可加载的位置；<code>AuthoringRunner:Runtime</code>/<code>Runner:Runtime</code> 决定加载 net8 还是 net48 插件。更新插件后建议重启 API 并新建 Authoring 会话/首次 Run 让 Runner 重新扫描。</li>
+</ul>
+<h2 id="sec-24">9. 故障排查</h2>
+<table>
+<thead>
+<tr>
+<th>现象/日志</th>
+<th>排查与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API 启动抛 <code>Auth:JwtKey is missing or shorter than 32 UTF-8 bytes...</code></td>
+<td><code>run.ps1</code> 场景检查 <code>output\runtime\appsettings.Local.json</code> 的 <code>Auth.JwtKey</code> 是否存在且长度≥32（通常是文件损坏/手工改错）；删除该文件后重新运行会让脚本重新生成 48 字节随机密钥（会使旧令牌失效）。手工启动时设置 <code>Auth__JwtKey</code> 或 API 输出目录 <code>appsettings.Local.json</code></td>
+</tr>
+<tr>
+<td>启动抛 <code>Execution:AccessMode must be ...</code> / <code>requires every Kestrel endpoint to bind loopback only</code> / <code>only allows loopback CORS origins</code></td>
+<td>检查环境变量 <code>Execution__AccessMode</code>、运行 JSON 的 <code>Auth.AccessMode</code>、API 输出目录 <code>appsettings.Local.json</code>/环境变量 <code>Kestrel__Endpoints__Http__Url</code>/<code>Cors__AllowedOrigins__0</code>；LocalTrusted 只允许回环端点与回环 origin</td>
+</tr>
+<tr>
+<td>脚本报 <code>Build output is missing: ...</code> / <code>CDPT startup timed out</code> / <code>Health check failed</code></td>
+<td>先运行 <code>script\build.ps1 -Target all</code>；查看 <code>output\runtime\logs\*-process.log(.err)</code> 与 NLog 日志；确认 <code>-BackendDirectory</code>/<code>-FrontendDirectory</code>/端口未被其他进程占用；<code>run.ps1 -Stop</code> 只终止脚本记录的 PID，遗留占用需手工处理</td>
+</tr>
+<tr>
+<td><code>TAP_PATH is not an OpenTAP installation</code> / 构建报 <code>Required OpenTAP installation file not found</code></td>
+<td><code>-TapPath</code> 未指向包含 <code>OpenTap.dll</code>、<code>OpenTap.Package.dll</code> 的 OpenTAP 目录，或 <code>$env:TAP_PATH</code> 指向错误；<code>run.ps1</code> 必须存在 <code>$TapPath\OpenTap.dll</code></td>
+</tr>
+<tr>
+<td><code>Runner runtime 'netX' is not configured in Runner:Runtimes.</code> / <code>CDPT.Runner.Host was not found...</code> / <code>Runner process did not become ready within Ns</code></td>
+<td>检查 <code>Runner:Runtimes</code>/<code>AuthoringRunner:Runtimes</code> 是否含所选 <code>Runtime</code>，路径中 <code>%CDPT_PATH%</code> 是否指向含 <code>Runner\net8</code> 或 <code>Runner\net48</code> 的 <code>output\backend</code>（<code>run.ps1</code> 会设置）；确认对应 Runner 目录存在 EXE、<code>appsettings.json</code>、<code>nlog.config</code>、<code>OpenTap.dll</code>、DutContext DLL；查看 Runner NLog（<code>output\runtime\logs\runner\external-*.log</code>）与 API 日志中 Runner stderr（Debug 级）、<code>testlogs</code>；进程被杀时检查 <code>RunTimeoutSeconds</code>（长时间无事件）或启动崩溃</td>
+</tr>
+<tr>
+<td><code>Runner options error: ...</code>（Runner stderr）/退出码 2/3</td>
+<td>传给 Runner 的参数错误（未知参数、缺 <code>--session</code>、无效 Guid）；Authoring engine 非 <code>opentap</code> 退出码 3；核对 API 配置 <code>Engine</code></td>
+</tr>
+<tr>
+<td>Run 启动返回状态 Failed 且日志 <code>Unable to start the runner: ...</code></td>
+<td>常见原因：Runner 缺失/启动超时、插件加载异常导致 Runner 退出、<code>Runner:ResultDisplay</code> 配置非法（<code>Runner:ResultDisplay configuration is invalid JSON: ...</code> 或 <code>Runner:ResultDisplay:...</code>）、<code>ExecutionPaths</code> 根目录不存在/非法、Run 命令被 Runner 拒绝（<code>Run command is missing the DUT context snapshot.</code>、<code>Unsupported DUT context schemaVersion 'x'.</code> 等）；查看 <code>output\runtime\logs\execution\exception-*.log</code>、<code>testlogs</code>、Runner 日志后修复配置并重试（前端“重试”会复用 pending start/幂等键）</td>
+</tr>
+<tr>
+<td><code>dut_lookup_required</code> / <code>dut_lookup_not_found</code> / <code>dut_lookup_expired</code> (410) / <code>dut_lookup_consumed</code> (409) / <code>dut_context_mismatch</code> (400) / <code>dut_provider_unavailable</code> (503) / <code>dut_provider_invalid_response</code> (502)</td>
+<td>先在前端点击“搜索 TapPlan”重新查询（lookup TTL 默认 300s，单次绑定）；不要重复使用同一 lookupId 或修改 SN/ProductCode 后复用旧 lookup；503 先检查 Provider 名与 Http BaseUrl/网络/TimeoutSeconds，502 检查上游响应契约与 SN/ProductCode/attributes；请求 SN/ProductCode 各≤256 字符</td>
+</tr>
+<tr>
+<td>前端一直停在登录卡片/401/403</td>
+<td><code>RemoteAuthenticated</code>：确认账号密码与角色（Execution 必须 <code>Admin</code>/<code>ExecutionOperator</code>），JWT 是否过期（<code>Auth:TokenHours</code> 默认 8h）、两 API <code>Auth:JwtKey</code>/<code>Issuer</code> 是否一致；<code>LocalTrusted</code>：确认页面经 <code>http://127.0.0.1:&lt;port&gt;</code>/<code>localhost</code> 访问且 Origin/Host 回环，反向代理不得改写 Host 为远程域名；报 403 <code>{error:&quot;LocalTrusted request rejected by the loopback request guard.&quot;}</code> 时检查代理是否保留/清理了 <code>X-CDPT-Local-Request</code>/<code>Origin</code>/<code>Sec-Fetch-Site</code>，以及是否经远程 IP 访问</td>
+</tr>
+<tr>
+<td><code>session_busy</code> (409) / <code>session_not_ready</code> (409) / <code>session_selection_changed</code> (409) / <code>idempotency_conflict</code> (409)</td>
+<td>会话已有活动 Run 或状态非 Ready：等待结束/停止/新建会话；启动前确保已选择 Profile 和 TapPlan（Catalog 中仍存在且路径可解析）；并发修改选择导致版本变化：重试同一请求（最多内部重试一次）；同幂等键换载荷：生成新幂等键/重新发起新测试</td>
+</tr>
+<tr>
+<td><code>InvalidTapPlanName</code>/<code>InvalidTapPlanPath</code>/<code>TapPlanNotFound</code>/<code>TapPlanAlreadyExists</code> (400/404/409)</td>
+<td>计划文件名只能是配置根目录下的顶层 <code>.TapPlan</code>（New/Open 必须显式 <code>.TapPlan</code>；Save/Save As 可省略扩展名但显式扩展名只能是 <code>.TapPlan</code>，大小写不敏感）；不得含 <code>\ / :</code>、<code>..</code>、保留设备名、首尾空格或尾点；Save 必须当前活动文件，Save As 必须新文件名且目标不存在；不要用链接/junction；检查 <code>AuthoringPaths:TapplanDirectory</code> 与 <code>ExecutionPaths:TapplanDirectory</code> 是否指向同一 OpenTAP <code>Tapplans</code></td>
+</tr>
+<tr>
+<td><code>InvalidProfileName</code>/<code>InvalidProfilePath</code>/<code>ProfileNotFound</code> (400/404)</td>
+<td>Bench Profile 名必须是 <code>Settings\Bench</code> 下直接子目录的单段名称，不能是 <code>Profiles</code>/<code>CurrentProfile</code>、不能含分隔符/<code>..</code>/尾点空格/设备名；目录不得为链接；检查 <code>%TAP_PATH%\Settings\Bench\&lt;name&gt;</code> 是否存在，Profile 列表会隐藏非法旧条目；Runner 激活 Profile 失败时 Run 会以 <code>Unable to activate OpenTAP Bench profile: ...</code> 失败</td>
+</tr>
+<tr>
+<td>计划中出现红色资源问题横幅/Step 红图标</td>
+<td>缺少或无效资源引用（插件未安装、资源被删除/改名）；在 Development 对应 Step 选择有效资源并点击“应用 Step”后该 Step 图标清除；关横幅只隐藏汇总，问题集合变化/重开计划会再显示；保存时若仍有问题需确认（可能清除无法解析的引用）</td>
+</tr>
+<tr>
+<td>结果表列不对/缺列/显示全部列</td>
+<td>检查实际运行使用的 Runner 目录（net8 或 net48）的 <code>appsettings.json</code> <code>Runner:ResultDisplay</code>；确认规则表名是 <code>StandardMeasurement</code>（标准测量表）或确切的插件 <code>ResultTable.Name</code>、Source 与原生列名一致；改后重启 API/Runner；查看 <code>testlogs</code>/Runner 告警中是否列缺失；JSON 严格校验失败会使 Runner 无法就绪</td>
+</tr>
+<tr>
+<td>运行日志/测量结果缺失或重复</td>
+<td>Execution 结果/日志运行中来自信号流、断线后 REST snapshot/results/logs 补偿；若 API 重启内存历史丢失，只能看 <code>testlogs</code>/NLog/Artifacts；日志显示受 Preferences 的 <code>Show run log</code>/<code>Log level</code> 过滤，日志流写满时后端可丢弃并计数；确认 <code>--showLogs</code>/<code>minimumLogLevel</code> 来自 StartRun 请求（前端设置）</td>
+</tr>
+<tr>
+<td>暂停按钮/<code>pause-toggle</code> 无效果</td>
+<td>OpenTAP 执行 Runner 暂不支持 pause；<code>RunnerProcessBridge.TogglePauseAsync</code> 是 no-op，仅记录日志。请使用停止（Abort）</td>
+</tr>
+<tr>
+<td>运行历史/会话在重启后消失</td>
+<td>设计如此：Session/Run/事件/日志/幂等/租约/DUT 票券均为 API 进程内存；磁盘只保留 TestLogs/Artifacts/NLog/账号库/计划/设置。重启时等待运行结束后再操作；不要依赖 API 内存做长期审计</td>
+</tr>
+<tr>
+<td><code>pids</code> 中的进程杀不掉/端口占用</td>
+<td><code>run.ps1 -Stop</code> 只终止记录且仍存活的 PID；进程崩溃/手工启动遗留的 Runner 或 API 需用任务管理器/<code>Get-Process</code> 按可执行文件/命令行确认后处理；不要杀无关监听进程；API 退出钩子会尝试 <code>ShutdownAllAsync</code> 清理 Runner，但异常退出可能遗留</td>
+</tr>
+<tr>
+<td><code>Plugin</code>/Step 类型缺失或 <code>XML / DLL 不匹配</code></td>
+<td>确认插件已安装到当前 <code>TAP_PATH</code> 并被所选 Runner runtime（net8/net48）加载；<code>PluginDirectories</code>/<code>PackageDirectory</code> 是否包含自研插件目录；ComponentSettings 的 <code>Diagnostics</code> 提示 obsolete 值：按提示确认保存会移除不再存在的 DLL 值；<code>Add Component</code> 只列出已发现但尚无 XML 的 ComponentSettings；插件 DLL 与 Settings XML 需保持一致</td>
+</tr>
+<tr>
+<td>登录失败/账号维护</td>
+<td>忘记密码或需新增账号时，用受控工具修改 <code>output\runtime\data\users.bin</code>（PBKDF2-SHA256 16 字节盐/120000 迭代/32 字节哈希，role <code>Admin</code> 或 <code>ExecutionOperator</code>）；修改前先停止服务并备份</td>
+</tr>
+<tr>
+<td>完全重置本地状态</td>
+<td>先 <code>run.ps1 -Stop</code>；备份后删除/重命名 <code>output\runtime</code>（会丢失账号库、JWT 密钥、Artifacts、TestLogs、NLog 日志、PID；重新启动会生成新密钥并初始化账号库）；不要删除 <code>OpenTAP</code> 设置/计划；不要提交 <code>output\runtime</code></td>
+</tr>
+<tr>
+<td>日志目录不在 <code>output/runtime</code></td>
+<td>直接 <code>dotnet</code> 运行源码项目不会应用构建时 NLog 路径改写；请用 <code>build.ps1</code> 发布到 <code>output</code> 后由 <code>run.ps1</code> 启动；检查输出目录 <code>nlog.config</code> 中 <code>${var:logDir}</code> 是否已被改写为 <code>.../runtime/logs/...</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-25">10. 自动化测试与验证</h2>
+<pre><code class="language-powershell"># 后端测试（在仓库根目录执行；xUnit；需 TAP_PATH 指向 OpenTAP 安装目录；集成测试需要其中 OpenTap.Plugins.BasicSteps 等包）
+$env:TAP_PATH = '&lt;OpenTAP 安装目录&gt;'
+dotnet test .\CDPT.Backend\CDPT.Backend.sln -c Release --artifacts-path output\.build\test-backend
+# 前端（进入 .\CDPT.Frontend）
+Set-Location .\CDPT.Frontend
+npm run type-check
+npm run test:unit          # node --test tests/unit/*.test.ts
+npm run test:browser       # Playwright；config 使用 Chromium/msedge，baseURL http://localhost:5175 并以 npm run dev -- --port 5175 --strictPort 启动 Vite
+</code></pre>
+<ul>
+<li>后端测试项目：<code>CDPT.Execution.UnitTests</code>（鉴权/Lease/事件泵/可靠性/DUT/结果等）、<code>CDPT.Execution.IntegrationTests</code>、<code>CDPT.Authoring.UnitTests</code>、<code>CDPT.Authoring.IntegrationTests</code>（计划/资源/参数/Annotation/结果投影/调试 DUT 上下文）、<code>CDPT.Contracts.Tests</code>（TapPlan/BenchProfile 路径守卫）。测试依赖本机 OpenTAP（<code>TAP_PATH</code>，默认 <code>C:\OpenTap</code>），部分 Authoring 集成测试需要活动的 Bench Profile 与已安装的测试库/演示计划（例如使用 <code>demo-live</code> Profile 中的 <code>InstDemo2</code>）；测试库可通过 OpenTAP 独立安装/移除。前端单元 <code>tests/unit/*.test.ts</code>（node:test）覆盖结果表格/归一/ledger、持久化、轮询、Annotation、组件设置、偏好迁移、启动状态、时长、DUT 解析、鉴权错误等；本次清点源码共 21 个测试文件、123 个 <code>test()/it()</code> 调用。Playwright 配置在 <code>CDPT.Frontend/playwright.config.ts</code>，浏览器用例位于 <code>tests/browser/operator-workflow.spec.ts</code>（路由与 SignalR mock）。</li>
+<li>仓库 README 记录的验证摘要（本轮未重新执行测试，实际结果以你环境中的命令输出为准）：后端 Release <strong>246</strong> 项通过；前端单元 <strong>123</strong> 项通过、类型检查与生产构建通过。构建脚本每次运行会检查每个 <code>dotnet</code> 退出码、关键产物存在、API 输出无引擎 DLL，并以 staging 原子替换输出；失败保留上一份后端产物。</li>
+<li>发布前建议手工验证：<code>run.ps1 -Mode multi</code> 三端 <code>/health</code> 200；用 Admin/ExecutionOperator 登录 Execution；DUT lookup→启动→结果/日志/停止/刷新恢复；修改 <code>Runner:ResultDisplay</code> 后重启验证表头/隐藏 Verdict 不影响判定；<code>-Mode production</code> 下 <code>/development</code> 重定向且 Authoring 未启动；<code>LocalTrusted</code> 仅回环可达且带 <code>X-CDPT-Local-Request</code> 的调度请求可用；移除可选测试库后组件菜单/核心流程仍正常。</li>
+</ul>
+<h2 id="sec-26">11. 配置深入：有效值、回退行为与组合示例</h2>
+<p>本章补充第 4 节键表的“如何选值、选错会怎样、多个模式怎样组合”。键名、默认值和优先级仍以第 4 节为准。</p>
+<h3 id="sec-27">11.1 何时校验、何时失败</h3>
+<table>
+<thead>
+<tr>
+<th>配置/操作</th>
+<th>校验时机与可接受值</th>
+<th>不合规或不可用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Execution:AccessMode</code></td>
+<td>API 构建前读取；只接受忽略大小写的 <code>RemoteAuthenticated</code>、<code>LocalTrusted</code></td>
+<td>API 启动失败：<code>Execution:AccessMode must be 'RemoteAuthenticated' or 'LocalTrusted'.</code>；未知值不会自动回退</td>
+</tr>
+<tr>
+<td><code>Auth:JwtKey</code> / <code>Execution:AccessMode=LocalTrusted</code></td>
+<td>Authoring 始终需要至少 32 UTF-8 字节的密钥；Execution 仅远程模式需要</td>
+<td>Authoring 或远程 Execution 启动失败，提示 <code>Auth:JwtKey is missing or shorter than 32 UTF-8 bytes...</code>；<code>LocalTrusted</code> Execution 不读取用户 JWT 密钥</td>
+</tr>
+<tr>
+<td><code>Kestrel:Endpoints:*:Url</code>、<code>Cors:AllowedOrigins</code></td>
+<td>回环限制仅在 <code>LocalTrusted</code> 检查；支持一个或多个端点；CORS 项必须是无 userinfo、无路径（除尾 <code>/</code>）、无查询/片段的绝对 http/https origin</td>
+<td>远程模式可用监听地址由部署决定；<code>LocalTrusted</code> 下发现任一非回环监听或任一非回环 CORS origin 会启动失败。非法 CORS 项失败信息含 <code>Cors:AllowedOrigins contains an invalid origin</code>；尾 <code>/</code> 会去掉，重复项忽略大小写去重</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Runtime</code> / <code>Runner:Runtime</code></td>
+<td>从对应 <code>Runtimes</code> 字典取键，不要求只有两项；模板提供 <code>net8</code>、<code>net48</code></td>
+<td>API 解析 Runner 路径时启动失败并指出缺失的 runtime key；即使路径字符串有效，目标 EXE 不存在也在进程启动阶段失败，不会静默切换 flavor</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:Engine</code> / <code>Runner:Engine</code></td>
+<td>只实现了 <code>opentap</code>；Authoring 值经 trim/lowercase 匹配</td>
+<td>Authoring 启动 Runner 后报 <code>Authoring engine '&lt;name&gt;' is not implemented. Supported engine: opentap.</code> 并退出码 3；Execution Runner 产生失败事件。没有其他可配置引擎</td>
+</tr>
+<tr>
+<td><code>AuthoringRunner:ProcessStartTimeoutSeconds</code>、<code>CommandTimeoutSeconds</code>；<code>Runner:ProcessStartTimeoutSeconds</code>、<code>AbortTimeoutSeconds</code>、<code>RunTimeoutSeconds</code></td>
+<td>整数秒；前三类过小值分别按最小 1/5/1/1 秒生效；<code>RunTimeoutSeconds</code> 是“无活动”看门狗，<code>&lt;=0</code> 关闭，不是总运行时长上限</td>
+<td>超时按第 4 节消息失败并清理对应 Runner；有效正数不会被静默改成别的业务含义</td>
+</tr>
+<tr>
+<td><code>ExecutionPaths:ProductCodePattern</code></td>
+<td>任意 .NET 正则，编译时不校验；可用于文件名提取</td>
+<td>非法正则在目录对象首次构造/首次使用时报错，不是友好的启动配置错误</td>
+</tr>
+<tr>
+<td><code>Execution:DutInfo:Provider</code></td>
+<td>trim 后按忽略大小写匹配 DI 中已注册的 <code>IDutInfoProvider.Name</code>；内置 <code>OperatorInput</code>、<code>Http</code></td>
+<td>未注册名称使 API 仍能启动、lookup 返回 503，不回退；<code>Provider=Http</code> 的 Http 配置非法则启动校验失败</td>
+</tr>
+<tr>
+<td><code>Runner:ResultDisplay</code></td>
+<td>Runner 启动时读取一次；严格 JSON，默认值只接受 <code>standard-measurement</code> / <code>all</code>（忽略大小写）</td>
+<td>非法 JSON、未知默认值、空 <code>Columns</code>、重复规则/来源、空 <code>Title</code> 等使该 Runner 启动失败并写 stderr <code>Runner options error</code>，退出码通常为 2</td>
+</tr>
+<tr>
+<td><code>Runner:RunContext:AuthoringDebug</code></td>
+<td><code>UseConfiguredContext</code> 是默认 false 的布尔开关；只有 true 才解析 <code>Context</code></td>
+<td><code>false</code> 时忽略 Context 内容；<code>true</code> 且缺字段/版本不对/日期不可解析时 Debug 启动失败 <code>Authoring debug DUT context is invalid: ...</code>，不影响 Execution</td>
+</tr>
+<tr>
+<td><code>Logging:LogLevel:*</code></td>
+<td>.NET 标准值 <code>Trace</code>、<code>Debug</code>、<code>Information</code>、<code>Warning</code>、<code>Error</code>、<code>Critical</code>、<code>None</code>；大小写不敏感</td>
+<td>只过滤 Microsoft 日志管线，不改变 NLog 文件规则；Runner 的 <code>Logging</code> 节不绑定。业务文件日志按 <code>nlog.config</code> 的 logger/级别规则独立输出</td>
+</tr>
+</tbody>
+</table>
+<p><code>OpenTapPaths:TapPath</code> / <code>CdptPath</code> 的值先展开 <code>%VAR%</code>；非空且展开后不含 <code>%</code> 才会覆盖进程环境变量。其余以 <code>%TAP_PATH%</code> / <code>%CDPT_PATH%</code> 开头的路径在 API/Runner 解析时使用最终环境值。空白路径回退到相应进程基目录；相对路径相对各 API 或 Runner 自身目录，而不是调用者的当前目录。</p>
+<h3 id="sec-28">11.2 三种访问/认证组合</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>APIs 配置</th>
+<th>浏览器表现</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认远程认证</td>
+<td>Execution <code>AccessMode=RemoteAuthenticated</code>；两 API 同一 <code>Auth:JwtKey</code>、<code>Auth:Issuer</code>（默认 <code>CDPT</code>）；共享 <code>Auth:DatabasePath</code>；身份服务只接受 Admin/ExecutionOperator 操作 Execution</td>
+<td>Execution 要求登录；每个标签独立 owner token；401/403/过期回到紧凑登录卡</td>
+<td><code>Auth:TokenHours&lt;=0</code> 实际按 1 小时；<code>TokenHours</code> 是两 API 各自使用同一值，修改密钥会使全部旧令牌失效</td>
+</tr>
+<tr>
+<td>显式本地工位</td>
+<td>Execution <code>AccessMode=LocalTrusted</code>；所有 Kestrel 端点必须绑定回环；CORS（若有）只能是回环 origin；只能经本机回环、Host/Origin 校验和 API 写请求头访问</td>
+<td>无登录、无 Logout，使用每会话能力 token；复制标签不会接管原会话</td>
+<td>这是受控本机便利模式，不是远程认证；不要把 <code>LocalTrusted</code> 通过非回环反向代理暴露。Authoring 仍始终使用 JWT</td>
+</tr>
+<tr>
+<td>单独本地调试 Authoring</td>
+<td>Authoring 始终远程 JWT；Execution 可独立设为 <code>LocalTrusted</code></td>
+<td>Development 仍需登录；切到 Execution 按本地规则进入</td>
+<td><code>run.ps1</code> 从 runtime JSON 的 <code>Auth.AccessMode</code> 导出 <code>Execution__AccessMode</code>；直接启动 API 时才直接设置 <code>Execution:AccessMode</code></td>
+</tr>
+</tbody>
+</table>
+<p>本地模式的跨源浏览器配置示例（<code>&lt;Authoring API 输出目录&gt;\appsettings.Local.json</code> 同理）：</p>
+<pre><code class="language-json">{
+  &quot;Execution&quot;: { &quot;AccessMode&quot;: &quot;LocalTrusted&quot; },
+  &quot;Kestrel&quot;: { &quot;Endpoints&quot;: { &quot;Http&quot;: { &quot;Url&quot;: &quot;http://127.0.0.1:5215&quot; } } },
+  &quot;Cors&quot;: { &quot;AllowedOrigins&quot;: [ &quot;http://127.0.0.1:5173&quot; ] }
+}
+</code></pre>
+<p>仅把 <code>AccessMode</code> 改为其他字符串不会变成第三种模式；非法值启动直接失败。使用 <code>run.ps1</code> 时可在 <code>output/runtime/appsettings.Local.json</code> 中添加 <code>&quot;Auth&quot;: { &quot;AccessMode&quot;: &quot;LocalTrusted&quot; }</code>，并确保页面入口本身也是 <code>http://127.0.0.1</code>/<code>localhost</code> 且端口/反向代理不改写 Host。</p>
+<h3 id="sec-29">11.3 多运行时与超时组合</h3>
+<pre><code class="language-powershell"># 在仓库根目录；OpenTAP 安装路径由环境变量提供，不写死机器路径
+$env:TAP_PATH = '&lt;OpenTAP 安装目录&gt;'
+.\script\build.ps1 -Target all -Configuration Release -Mode multi
+.\script\run.ps1 -Mode multi -ExecutionPort 5215 -AuthoringPort 5225 -FrontendPort 5173
+
+# RunContext: 示例，按实际 OpenTAP 能力选择 net48 Runner
+$env:Runner__Runtime = 'net48'
+$env:AuthoringRunner__Runtime = 'net48'
+.\script\run.ps1 -Mode multi
+</code></pre>
+<p><code>-Mode multi</code> 同时提供两个 IDE/操作入口；<code>production</code> 是生产执行入口（Authoring 不启动），<code>development</code> 是开发入口。需要其他端口、后端目录、前端目录或自定义 runner/前端输出路径时使用 <code>script/run.ps1</code> 的 <code>-ExecutionPort</code>、<code>-AuthoringPort</code>、<code>-FrontendPort</code>、<code>-BackendDirectory</code>、<code>-FrontendDirectory</code>、<code>-TapPath</code>；脚本根据自身位置解析仓库根，不依赖当前所在盘符。<code>build.ps1 -Target backend|frontend|all</code> 与 <code>-Mode</code> 独立：构建模式决定 SPA 的 API 基线及启动入口，不改变后端引擎。</p>
+<h3 id="sec-30">11.4 <code>Runner:ResultDisplay</code> 规则与完整示例</h3>
+<p>每条规则按以下顺序匹配：<strong>同名表规则</strong> → 标准测量表的保留 <code>StandardMeasurement</code> 规则 → <code>Default</code>。<code>Default=standard-measurement</code> 给没有规则的标准测量表六列（Result Name、Result、Low、High、Unit、Verdict）；<code>Default=all</code> 给全部原生列。标准表没有显式 <code>StandardMeasurement</code> 规则时由内置六列兜底；显式规则可重排/隐藏原生列或加入 Comment，也可为插件 <code>ResultTable.Name</code> 建立任意原始列规则。未知 Source 会警告并跳过；全部列都不匹配时回退全部原生列。<code>Title</code> 只改表头，隐藏 <code>Result verdict</code> 列不改变业务判定/最终 verdict。</p>
+<pre><code class="language-json">// 方案 A：紧凑标准表，同时为插件表选择列并重命名
+{
+  &quot;Runner&quot;: {
+    &quot;ResultDisplay&quot;: {
+      &quot;Default&quot;: &quot;standard-measurement&quot;,
+      &quot;Tables&quot;: {
+        &quot;StandardMeasurement&quot;: { &quot;Columns&quot;: [
+          { &quot;Source&quot;: &quot;Result name&quot;, &quot;Title&quot;: &quot;Measurement&quot; },
+          { &quot;Source&quot;: &quot;Result value&quot;, &quot;Title&quot;: &quot;Measured&quot; },
+          { &quot;Source&quot;: &quot;Lower limit&quot;, &quot;Title&quot;: &quot;Low&quot; },
+          { &quot;Source&quot;: &quot;Higher limit&quot;, &quot;Title&quot;: &quot;High&quot; },
+          { &quot;Source&quot;: &quot;Result unit&quot;, &quot;Title&quot;: &quot;Unit&quot; },
+          { &quot;Source&quot;: &quot;Result verdict&quot;, &quot;Title&quot;: &quot;Verdict&quot; }
+        ] },
+        &quot;MySpectrumTable&quot;: { &quot;Columns&quot;: [
+          { &quot;Source&quot;: &quot;Frequency&quot;, &quot;Title&quot;: &quot;Frequency (Hz)&quot; },
+          { &quot;Source&quot;: &quot;Amplitude&quot;, &quot;Title&quot;: &quot;Amplitude&quot; }
+        ] }
+      }
+    }
+  }
+}
+</code></pre>
+<pre><code class="language-json">// 方案 B：默认全部原生列；没有 Tables 规则的插件表也全部显示
+{ &quot;Runner&quot;: { &quot;ResultDisplay&quot;: { &quot;Default&quot;: &quot;all&quot;, &quot;Tables&quot;: {} } } }
+</code></pre>
+<pre><code class="language-json">// 方案 C：标准表只看名称、值、单位和判定；Comment 显式加入插件表
+{
+  &quot;Runner&quot;: { &quot;ResultDisplay&quot;: { &quot;Default&quot;: &quot;standard-measurement&quot;, &quot;Tables&quot;: {
+    &quot;StandardMeasurement&quot;: { &quot;Columns&quot;: [
+      { &quot;Source&quot;: &quot;Result name&quot; }, { &quot;Source&quot;: &quot;Result value&quot; },
+      { &quot;Source&quot;: &quot;Result unit&quot; }, { &quot;Source&quot;: &quot;Result verdict&quot; }
+    ] },
+    &quot;MyFixtureTable&quot;: { &quot;Columns&quot;: [
+      { &quot;Source&quot;: &quot;Result name&quot;, &quot;Title&quot;: &quot;Measurement&quot; },
+      { &quot;Source&quot;: &quot;Result value&quot;, &quot;Title&quot;: &quot;Measured&quot; },
+      { &quot;Source&quot;: &quot;Result comment&quot;, &quot;Title&quot;: &quot;Comment&quot; }
+    ] }
+  } } }
+}
+</code></pre>
+<p>结果列规则位于实际运行的 Runner 目录的 <code>appsettings.json</code>（<code>output/backend/Runner/net8</code> 或 <code>net48</code>）。长期存活的 Authoring/控制 Runner 启动时读取，修改后需重启 API；Execution 每次新 Run 的 Runner 启动时读取。表头/列顺序变化不影响原始语义测量、下限/上限、判定和耐久化数据。</p>
+<h3 id="sec-31">11.5 DUT Provider：OperatorInput、内置 HTTP 与自定义实现</h3>
+<p><code>Execution:DutInfo:Provider</code> 默认 <code>OperatorInput</code>；另一内置值为 <code>Http</code>，用于对接 MES/中间件的 WebAPI。两者返回同一种只读快照，前端无需区分：CDPT 都生成自己的 <code>lookupId</code>、TTL、一次性票券并绑定 Run；上游不能修改 DUT 资源、Bench、ComponentSettings 或测试业务。改成未注册名称不会自动回退，API 仍启动但 lookup 返回 503 <code>dut_provider_unavailable</code>。<code>Provider=Http</code> 时 Http 配置非法则在启动校验阶段失败。</p>
+<p><strong>内置 HTTP 配置示例</strong></p>
+<pre><code class="language-json">{
+  &quot;Execution&quot;: {
+    &quot;DutInfo&quot;: {
+      &quot;Provider&quot;: &quot;Http&quot;,
+      &quot;LookupTtlSeconds&quot;: 300,
+      &quot;Http&quot;: {
+        &quot;BaseUrl&quot;: &quot;http://mes-middleware:8080&quot;,
+        &quot;LookupPath&quot;: &quot;/api/v1/dut-info/lookups&quot;,
+        &quot;TimeoutSeconds&quot;: 5
+      }
+    }
+  }
+}
+</code></pre>
+<ul>
+<li><code>BaseUrl</code> 必填，绝对 <code>http://</code> 或 <code>https://</code> URL，可带部署路径前缀（会保留后拼 <code>LookupPath</code>），不得含凭证、查询或片段。只在可信内网使用明文 HTTP，跨网络或生产使用 HTTPS。</li>
+<li><code>LookupPath</code> 默认 <code>/api/v1/dut-info/lookups</code>，必须以 <code>/</code> 开头，不含查询、片段或反斜杠。<code>TimeoutSeconds</code> 默认 5、范围 1–120；它只限定单次上游调用。<code>LookupTtlSeconds</code> 限定签发后的票券有效期（1–86400），二者独立。</li>
+<li>未注册其他 provider、未配置上游认证头、不自动重试/轮询/跟随重定向；每次操作员查询至多向上游发出一次 POST。需要受保护的上游时通过受控 HTTPS 网关或自定义 provider。</li>
+</ul>
+<p><strong>上游请求（MES/WebAPI 需实现）</strong></p>
+<p>CDPT 调用 <code>POST {BaseUrl}{LookupPath}</code>，<code>Content-Type: application/json</code>，请求体如下：</p>
+<pre><code class="language-json">{ &quot;serialNumber&quot;: &quot;SN-001&quot;, &quot;productCode&quot;: &quot;DEMO-1000&quot; }
+</code></pre>
+<p><strong>上游成功响应</strong></p>
+<p>HTTP 任意 2xx，<code>Content-Type</code> 可为 JSON 媒体类型；响应体不超过 1 MiB：</p>
+<pre><code class="language-json">{
+  &quot;snapshot&quot;: {
+    &quot;schemaVersion&quot;: &quot;1.0&quot;,
+    &quot;snapshotId&quot;: &quot;mes-record-2026-0001&quot;,
+    &quot;serialNumber&quot;: &quot;SN-001&quot;,
+    &quot;productCode&quot;: &quot;DEMO-1000&quot;,
+    &quot;source&quot;: &quot;MES&quot;,
+    &quot;upstreamRevision&quot;: &quot;REV-42&quot;,
+    &quot;retrievedAt&quot;: &quot;2026-12-31T12:00:00+08:00&quot;,
+    &quot;attributes&quot;: { &quot;lotNo&quot;: &quot;L001&quot;, &quot;stationType&quot;: &quot;ICT&quot; }
+  }
+}
+</code></pre>
+<p><code>snapshotId</code>、<code>source</code> 非空白；<code>schemaVersion</code> 精确 <code>&quot;1.0&quot;</code>；<code>serialNumber</code>、<code>productCode</code> 按 ordinal 与请求一致；<code>retrievedAt</code> 是有效非默认 ISO‑8601 时间；<code>upstreamRevision</code> 可省略/null/字符串；<code>attributes</code> 必须为对象，可为空，不能为 null、数组或标量。CDPT 只消费 <code>snapshot</code>，忽略上游根对象额外的 <code>lookupId</code>/<code>expiresAt</code> 等字段；自己重新签发 <code>{lookupId,expiresAt,snapshot}</code>，并用 <code>LookupTtlSeconds</code> 到期。</p>
+<p><strong>HTTP 适配器的错误与边界</strong></p>
+<ul>
+<li>非 2xx（包括 3xx 重定向）、连接失败、TLS/传输失败、超过 <code>TimeoutSeconds</code>：503 <code>dut_provider_unavailable</code>；消息不包含上游响应体或凭证。调用方取消仍传播，不伪装为503。</li>
+<li>坏 JSON、响应超过 1 MiB、snapshot 为 null、schema/id/source/retrievedAt/attributes 非法、SN/ProductCode 未原样回显：502 <code>dut_provider_invalid_response</code>。</li>
+<li>快照校验成功后原样保留上游 <code>source</code>、<code>snapshotId</code>、<code>upstreamRevision</code>、<code>retrievedAt</code>、<code>attributes</code>；CDPT 不额外强制改写这些字段。</li>
+<li>若需不同于该 POST/响应约定的业务系统，或需 OAuth/mTLS/签名/重试/流控，可注册自定义 <code>IDutInfoProvider</code>，只需从 DI 返回 <code>DutContextSnapshot</code>；框架负责票券和 Run 绑定。自定义 provider 的普通异常转 503，调用方取消传播；SDK 不自动访问网络。</li>
+</ul>
+<p><code>Runner:RunContext:AuthoringDebug</code> 的 Context 与 lookup 快照同形状：<code>schemaVersion=&quot;1.0&quot;</code>、<code>snapshotId</code>、<code>serialNumber</code>、<code>productCode</code>、<code>source</code>、<code>retrievedAt</code> 必填；<code>attributes</code> 必须是对象；<code>upstreamRevision</code> 可省略或 null。<code>UseConfiguredContext=false</code> 时完全忽略 Context；为 true 时校验失败会阻止 Debug。该配置只服务 Authoring Debug，Execution 的上下文必须由 lookup 票券绑定。</p>
+<h3 id="sec-32">11.6 日志与产物配置示例</h3>
+<p>需要独立控制 .NET 日志时使用例如 <code>&quot;Logging&quot;: { &quot;LogLevel&quot;: { &quot;Default&quot;: &quot;Information&quot;, &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot; } }</code>；只影响 Microsoft 日志管线。NLog 文件输出由运行目录的 <code>nlog.config</code> 决定：业务/request/external 的 Info 级 logger、exception 的 Error 级 logger 等分别落盘，不能通过 <code>Logging</code> 把业务文件日志改成 Debug。保留天数为 <code>Runner:ArtifactsRetentionDays</code>（默认 30，<code>&lt;=0</code> 禁用；按目录最后写入时间每 6 小时/启动时清理）；每 Run 的原始产物继续按 <code>Runner:ArtifactsDirectory</code> 落盘，截断日志只影响运行日志流，不影响原始产物。</p>
+</article>
+<div class="doc-footer"><span>CDPT · 由 Markdown 生成的离线版本</span><span>CDPT 文档构建脚本</span></div>
+</main></div></body></html>

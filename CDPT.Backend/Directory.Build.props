@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- CDPT product release version shared by the backend assemblies. -->
+    <Version>0.0.1-alpha.1</Version>
+    <!-- OpenTAP build-time references and staging always come from TAP_PATH. -->
+    <TapPath Condition="'$(TapPath)' == ''">$(TAP_PATH)</TapPath>
+  </PropertyGroup>
+</Project>
